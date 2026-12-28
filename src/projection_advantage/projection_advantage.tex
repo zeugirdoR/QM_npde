@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Quantum density estimation from random projections}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad RANDOM PROJECTIONS}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Whole-density risk and physical access}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 11}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\op}{\operatorname}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\meanK}{\bar k}
+\newcommand{\ketbra}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\gain}{\gamma}
+\newcommand{\MISE}{\operatorname{MISE}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\fhat}{\widehat f}
+\newcommand{\shot}{\mathrm{shot}}
+\newcommand{\cl}{\mathrm{cl}}
+\Sec{Can a quantum advantage survive averaging?}
+\textbf{Yes, for two specified sensing problems.} In each case the loss is the expected integrated squared error of the reconstructed density. The direction is random, and we charge for its randomness. We allow the competing classical light to use a joint quantum receiver. The results below are mathematical bounds and numerical tests, with no hardware measurements.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=stealth]
+\node[draw=ink,rounded corners=3pt,minimum width=2.4cm,minimum height=1.1cm,align=center] (a) at (0,0) {Fresh hidden\\vector $X$};
+\node[draw=teal,fill=light,rounded corners=3pt,minimum width=3.1cm,minimum height=1.1cm,align=center] (b) at (3.75,0) {Interacting probes\\and a direction};
+\node[draw=ink,rounded corners=3pt,minimum width=2.2cm,minimum height=1.1cm,align=center] (c) at (7.50,0) {Log every\\outcome};
+\node[draw=teal,fill=light,rounded corners=3pt,minimum width=3.05cm,minimum height=1.1cm,align=center] (d) at (11.3,0) {Reconstruct the\\whole density};
+\draw[->,ink] (a)--(b);\draw[->,ink] (b)--(c);\draw[->,ink] (c)--(d);
+\end{tikzpicture}
+\end{center}
+\Sub{Two experiments answer different questions}
+\textbf{A. The original phase interaction.} A random direction is held for four independent observations. A joint measurement estimates both parts of its Fourier coefficient. The reconstructed object is an entire positive, smoothed density of wrapped coordinates. A discrete triangular frequency distribution replaces the earlier continuous triangular distribution. This proves a fixed-resolution result for all input laws in the stated model.
+
+\textbf{B. An oscillator implementation.} A different source interaction displaces coupled bosonic wavepackets. One random scalar projection is recorded per fresh vector. Spherical harmonics combine the projections into an estimate of the underlying density on $\R^d$. The proof covers a nonparametric class with bounded roughness and tails in every fixed dimension $d\ge2$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Two-dimensional examples & Quantum upper & Classical lower & Reduction\\
+\midrule
+A. Phase, $10^8$ windows & $1.2600\times10^{-7}$ & $1.3076\times10^{-7}$ & $\ge3.6\%$\\
+B. Displacement, $10^7$ windows & $0.003988$ & $0.005087$ & $\ge21.6\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both columns bound \emph{worst-case} risk. The quantum upper bound applies simultaneously to all laws in its class. For every allowed classical strategy some law in the same class forces at least the lower bound. The two rows have different targets, units and access models.
+
+\Boxed{\textbf{What the comparison costs.} A needs a common response of at least $0.99$ in the example and a collective measurement on four logical outputs. B needs calibrated quadrature noise variance $0.002$ in the example. These demanding values are design inputs. No conclusion about a laboratory speedup follows from either table entry.}
+\src{Pages 2--5 derive A. Pages 6--9 derive B, including a classical lower bound for integrated loss. Pages 10--11 report independent checks and conditions that remove the separation.}
+
+\newpage
+\Sec{A. A complete density at fixed resolution}
+\Sub{The original two-Droplet phase channel}
+Let a fresh hidden vector $X\in\R^d$ arrive in each window. The instrument selects one common real vector $t$, $\norm{t}_\infty\le1$. Each of two probes sees the same unitary $\exp(-\ii Z\,t^\top X/4)$ once. The source changes independently next time. The preparation applies $\hbar g(XX+YY)/2$ to $\ket{01}$ for $gT=\pi/4$, then $\diag(1,\ii)\otimes X$ to make $(\ket{00}+\ket{11})/\sqrt2$. Here $X,Y,Z$ in gates stand for Pauli operators.
+
+The relative phase of the two branches is $t^\top X$. In their logical basis the averaged output is
+\[
+ \rho_z=\tfrac12\begin{pmatrix}1&z^*\\z&1\end{pmatrix},\qquad
+ z=\gamma c_t,\qquad c_t=\E e^{\ii t^\top X}.
+\]
+The instrument has a common real coherence gain $\gamma$. A flagged loss can be replaced by a maximally mixed logical state before joint readout. This counts it as a physical trial and reduces $\gamma$. Independent erasures and visibility then multiply. The noise model assumes no additive bias, correlations or unknown direction dependence.
+
+\Sub{A triangular distribution on a frequency grid}
+Use the torus $[0,2\pi)^d$ with normalized measure $\dd\mu(y)=\dd y/(2\pi)^d$. Estimate the entire density
+\[
+ f_F(y)=\E\prod_{j=1}^d[1+\cos(X_j-y_j)]
+ =1+2\Re\sum_{k\in\mathcal K}w_k c_k e^{-\ii k^\top y}.
+\]
+The product is nonnegative and integrates to one. The set $\mathcal K$ keeps one representative of each nonzero pair $\pm k$ in $\{-1,0,1\}^d$. With $m_k$ the number of nonzero entries, $w_k=2^{-m_k}$, $M=|\mathcal K|=(3^d-1)/2$ and $W=\sum_k w_k=(2^d-1)/2$.
+
+Each coordinate of a difference of two independent fair bits has probabilities $(1/4,1/2,1/4)$. Combine opposite directions, remove the known constant term algebraically and draw $k$ with $p_k=w_k/W$. This selection is made before sensing. The same $k$ is kept for four fresh windows. All subsequent blocks choose their directions independently.
+
+\Boxed{\textbf{Why the single-frequency result needs a new proof.} Parseval gives
+$\displaystyle \E\norm{\fhat_F-f_F}_2^2=2\sum_k w_k^2\E|\widehat c_k-c_k|^2$ for the raw reconstruction. Each complex coefficient competes for observations. An estimator of one real component alone cannot certify this sum.}
+\src{This is a product of first-order Fejér kernels. It resolves main effects and interactions at the chosen scale. It cannot resolve harmonics outside the grid. The continuous product of squared sinc functions is a separate target.}
+
+\Sub{A limit of the original interaction}
+With bounded $t$, the pair accesses only $\chi(t)$ within a cube. Take a smooth density $g$ with Fourier support in a small ball about zero, for instance the normalized squared modulus of the inverse transform of a smooth compact bump. The two laws $g(x)[1\pm\tfrac12\cos(3x_1)]$ have identical transforms throughout the cube and different densities. No number of these pair measurements can recover every unwrapped density. This motivates the change in coupling in B.
+
+\newpage
+\Sec{Four copies recover both quadratures}
+\Sub{An explicit measurement with no selected outcomes}
+For a sampled $k$, store four independent logical outputs in state $\rho_z^{\otimes4}$. Decompose the four spins by total spin $j=2,1,0$, with multiplicities $1,3,2$. Within each copy of each sector use six angles $\theta=2\pi l/6$, $l=0,\ldots,5$, and effects
+\[
+ E_{j,\theta}=\tfrac16\ketbra{e_{j,\theta}},\qquad
+ \ket{e_{j,\theta}}=\sum_{b=0}^{2j}e^{\ii b\theta}\ket{j,j-b}.
+\]
+Sum over the multiplicity index. The six roots of unity kill all off-diagonal terms when summing over $\theta$, so the effects sum to the identity. The device can implement this finite measurement with a spin decomposition, an isometric embedding in six levels and a Fourier measurement. Every outcome receives a score.
+
+\Sub{The moment identities}
+Let $u=|z|^2$. In sector $j$, one multiplicity block is $(\det\rho_z)^{2-j}$ times the restriction of $\rho_z^{\otimes2j}$ to symmetric spins. Tracing this block gives the middle column. Summing its first subdiagonal gives the last column, including the multiplicities.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$j$ & $16\Prob(j)$ & $16\,\E[e^{\ii\theta}{\bf1}_j]$\\
+\midrule
+2 & $5+10u+u^2$ & $z[4+2\sqrt6(1+u)]$\\
+1 & $3(1-u)(3+u)$ & $6\sqrt2\,z(1-u)$\\
+0 & $2(1-u)^2$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $a=4/(1+\sqrt6)$ and $C=a^2/2$. Report $Z_b=a e^{\ii\theta}$ for $j=2$, $a e^{\ii\theta}/\sqrt3$ for $j=1$, and \textbf{zero} for $j=0$. The cubic terms cancel in the first moment. The second moment follows from $\Prob(2)+\Prob(1)/3=(1+u)/2$.
+\Boxed{\centering$\displaystyle
+ \E Z_b=z,\quad \E|Z_b|^2=C(1+u),\quad
+ \E|Z_b-z|^2=C-(1-C)u\le C . $}
+Thus four physical windows give a worst-case complex variance constant $4C=2.68931$ per unit of inverse sample size. Measuring the real and imaginary parts separately on half the windows each gives constant four at $z=0$. The joint readout is important to the guarantee.
+
+\src{Here one logical output uses a pair of interacting Droplets. A four-window block requires eight physical probes in total and quantum storage of the logical outputs. The finite receiver is a proposed implementation. The accompanying script constructs all 18 effects on the 16-dimensional logical space, including the zero-score sector.}
+
+\newpage
+\Sec{Random directions and calibration cost}
+\Sub{A fixed schedule}
+Use $B$ random four-window blocks and $n_c$ independent reference windows, for $n=4B+n_c$. Reference scores lie in $[-1,1]$ with mean $\gamma\ge L>0$ and are measured at known zero phase. Define $D=\max(L,\overline C_{\rm ref})$. The control can be a single logical $X$ measurement. It must share the same response as the states entering the ideal joint measurement.
+
+Let $H_k\sim\operatorname{Binomial}(B,p_k)$ count blocks assigned to $k$. Use $\widehat c_k=\overline Z_k/D$ when $H_k>0$ and zero otherwise. The direction counts are independent of sample values. A zero-score sector remains in the average, and an empty bin is charged its full error.
+
+\Sub{Risk before and after averaging}
+For $h>0$, conditioning on $H_k=h$ and using $|D-\gamma|\le|\overline C_{\rm ref}-\gamma|$ gives
+\[
+ \E[|\widehat c_k-c_k|^2\mid H_k=h]
+ \ \le\ \frac{1}{L^2}\left[\frac{C}{h}
+ +|c_k|^2\left(\frac{1-L^2}{n_c}-\frac{(1-C)L^2}{h}\right)\right].
+\]
+The independent centered block error has zero cross term with the reference error. Since $h\le B$, the term in parentheses is nonpositive if
+\[
+ n_c\ge \frac{B(1-L^2)}{(1-C)L^2}.
+\]
+For positive integer $h$, $1/h\le 1/(h+1)+3/[(h+1)(h+2)]$. Averaging the right hand side under the binomial law, or integrating its probability generating function, bounds the contribution from positive counts. Parseval now yields
+\Boxed{\centering$\displaystyle
+ R_Q\le2\sum_k w_k^2\left\{\frac C{L^2}
+ \left[\frac1{(B+1)p_k}+\frac3{(B+1)(B+2)p_k^2}\right]+(1-p_k)^B\right\}.$}
+This is a bound on the error of the entire reconstructed density. Orthogonal projection of the raw function onto the closed convex set of nonnegative unit-mass densities on the torus cannot increase its squared error.
+
+\Sub{A finite example}
+For $d=2$ the directions are $(1,0),(0,1),(1,1),(1,-1)$, with probabilities $1/3,1/3,1/6,1/6$. Choose $L=0.99$, $B=24{,}500{,}000$ and $n_c=2{,}000{,}000$. The condition requires only $1{,}518{,}126$ controls. At the chosen allocation $R_Q\le1.259960\times10^{-7}$.
+\src{The leading cost grows like $W^2/n$. The number of directions grows exponentially with dimension. This experiment gives a finite precision gain and does not remove the dimensional cost.}
+
+\newpage
+\Sec{Can classical probes pick better directions?}
+{\small
+Give the receiver any common real direction $t$ per window, chosen using classical history, with $\norm t_\infty\le1$. In the optical version the mode phases are $g_j t^\top X$, $|g_j|\le1/4$. Classical inputs are mixtures of coherent states with total expected incident dose $\le2n$ for every law. Labels, bypass references, storage and a joint quantum receiver are free. Each fresh input is independent of stored outputs conditional on history.
+
+\Sub{A hard family with no hidden aliases}
+For $\delta>0$ small use $g(x)=\prod_j[\delta\,\sinc^2(\delta x_j/2)/(2\pi)]$, with $\sinc u=\sin(u)/u$. Its Fourier support is $[-\delta,\delta]^d$. Perturb it to
+\[
+ p_\beta(x)=g(x)\left[1+2\sum_{k\in\mathcal K}
+ (\beta_{k,c}\cos k^\top x+\beta_{k,s}\sin k^\top x)\right],\quad
+ |\beta_{k,\cdot}|\le h,\quad 2\sqrt2 Mh<1 .
+\]
+It integrates to one and $c_k=\beta_{k,c}+\ii\beta_{k,s}$. A scalar projection sees the characteristic function only on the line $\R t$. The nonzero grid centers are pairwise noncollinear up to sign. For sufficiently small $\delta$ the line intersects at most one pair of shifted support boxes. This holds for real directions and any pulse intensity. Only two parameters can affect that output.
+
+\Sub{Information per window}
+At $\beta=0$, let $\ell_y(x)$ denote any receiver likelihood for a coherent pulse of mean dose $N$. For an active $k$, choose $j$ with $|k_j|=1$. The conditional Fisher information for $x_j$ is at most $4\sum_l g_l^2t_j^2 N_l\le N/4$. With $c=\cos k^\top x$, $s=\sin k^\top x$, integration by parts gives the cosine score as the conditional mean given $y$ of
+\[
+ 2(1-b)c-\frac{2b s}{k_j}\partial_j\log(g\ell_y).
+\]
+Jensen bounds its information by $2(1-b)^2+b^2(N/2+4J)$, where $J=\int g(\partial_j\log g)^2=\delta^2/3$ by Parseval. The likelihood score is centered. The remaining cross term vanishes since $\widehat g(2k)=0$. The sine bound is identical. Minimizing over $b$ and letting $\delta\downarrow0$ gives trace at most $4N/(4+N)$. At nonzero $\beta$ divide by $1-2\sqrt2 h$ since only one pair affects the likelihood. The bound holds for each coordinate's optimal measurement, hence for the quantum information trace. It adds over fresh inputs and conditional histories by the product rule and information monotonicity. Concavity in $N$ gives $4n/3$ before the divisor.
+
+\Sub{From information to density loss}
+Give the $2M$ real parameters independent priors $h^{-1}\cos^2(\pi b/(2h))$ on $[-h,h]$. Integration by parts gives mean error times joint score one per coordinate. Weight by $w_k$, sum and apply Cauchy--Schwarz. Parseval supplies the additional factor two, so even biased receivers obey
+\[
+ R_{\rm light}\ge\frac{8W^2}{(4n/3)/(1-2\sqrt2 h)+2M\pi^2/h^2}.
+\]
+The limit in $\delta$ is valid for worst-case risk over all lifts. With $h=0.008$ the example gives $1.307627\times10^{-7}$ or more. If the physical vector has only a known narrow range, or different projections can hit it simultaneously, this lower bound needs a new proof.
+\Sub{Two separable probes at the same setting}
+A product input has extreme populations $u=ac$, $v=(1-a)(1-c)$ for local populations $a,c$. Its first harmonic cannot reach a shifted box. If the second reaches one, the off-diagonal derivative between extremes has modulus at most $\sqrt{uv}$. At the baseline the two-coordinate information trace is at most $8uv/(u+v)\le1$. Revealing mixture labels and local ancillas does not raise this bound. Replacing $4n/3$ by $n$ above yields $1.73831\times10^{-7}$.
+\par}
+
+\newpage
+\Sec{B. The underlying density on real space}
+\Sub{A different source interaction}
+To estimate an unwrapped density, implement each Droplet as a localized oscillator mode. A normalized spatial envelope selects the force being sensed. For each signal mode $a$ prepare a reference mode $b$. For time $T$ apply
+\[
+ H_{\rm pair}=\ii\hbar\lambda(a^\dagger b^\dagger-ab),\qquad r=\lambda T.
+\]
+The vacuum evolves into a two-mode squeezed state. In amplitude units $q=(a+a^\dagger)/2$, $p=(a-a^\dagger)/(2\ii)$, vacuum variance is $1/4$. Transforming the two modes under this Hamiltonian reduces the variances of $q_a-q_b$ and $p_a+p_b$ to $v=e^{-2r}/2$ each. These observables commute.
+
+One physical event produces an unknown displacement vector $X\in\R^d$. Use $\lceil d/2\rceil$ pairs and set any unused last component to zero. On signal mode $j$ a force can generate
+\[
+ H_I(s)=\ii\hbar\big(\xi_j(s)a_j^\dagger-\xi_j(s)^*a_j\big),
+ \quad \int \xi_j(s)\,\dd s=X_{2j-1}+\ii X_{2j}.
+\]
+The commutator between times is scalar, so the evolution is a displacement up to an irrelevant phase. The protected reference bypasses the force. This is an additive displacement of fixed gain independent of probe power. A phase modulation of a bright carrier has different physics.
+
+\Sub{Use only one random scalar per event}
+Choose $U$ uniformly from the unit sphere, independent of the source. Measure the $U$-weighted sum of the commuting quadrature differences and sums. A balanced mixer and homodyne detectors implement these observables. A linear combiner can retain only the scalar
+\Boxed{\centering$\displaystyle Z=U^\top X+\varepsilon,\qquad
+ \varepsilon\sim\mathcal N(0,v),\qquad U\perp (X,\varepsilon).$}
+Repeat independently, recording $(U_i,Z_i)$ in every window. Gaussian detection loss is included in $v$ on page 9. The proof assumes that $v$ and the displacement gain are known. All trials contribute. No observation of the hidden $X$ is assumed.
+
+\Sub{A full-density target}
+Use Lebesgue measure and risk $\E\int_{\R^d}|\fhat-f|^2\,\dd x$. Write $G_d=(4\pi)^{-d/2}$. The class consists of all densities satisfying
+\[
+ \int\norm{\nabla f}^2\le R^2=(3d/4+8)G_d,\quad
+ \int\norm x^2 f^2\le B=dG_d,\quad \int\norm x^2 f\le d.
+\]
+\src{These illustrative radii include the hard pair on page 8. Other radii change the constants. See \href{https://arxiv.org/abs/1110.3234}{Weedbrook et al.} for Gaussian optics and \href{https://arxiv.org/abs/2402.18809}{Oh et al.} for entangled displacement sensing. The integrated-risk argument here uses its own comparison class and proof.}
+
+\newpage
+\Sec{Why the average retains directional information}
+\Sub{Estimate angular coefficients before inverting}
+Define $\chi(t)=\int e^{\ii t^\top x} f(x)\,\dd x$. Let $Y_{\ell j}$ be real orthonormal spherical harmonics under uniform probability measure on the sphere. Write $c_\ell(s)=\cos s$ for even $\ell$ and $\ii\sin s$ for odd $\ell$. For every $0\le \rho\le K$ and $\ell\le L$, estimate
+\[
+ \widehat a_{\ell j}(\rho)=
+ \frac{e^{v\rho^2/2}}{n}\sum_{i=1}^nY_{\ell j}(U_i)c_\ell(\rho Z_i).
+\]
+Conditionally on $U$, the characteristic function of $Z$ is $\chi(\rho U)e^{-v\rho^2/2}$. Antipodal parity removes the unused sine or cosine term. Thus the estimate is unbiased for the corresponding angular coefficient of $\chi(\rho U)$.
+
+Reconstruct $\widehat\chi(\rho u)=\sum_{\ell\le L,j}\widehat a_{\ell j}(\rho)Y_{\ell j}(u)$ inside the ball and set it to zero outside. Take the inverse Fourier transform with factor $(2\pi)^{-d}$. Keeping the direction label is essential. Averaging $e^{\ii\rho Z_i}$ alone retains only the spherical average and loses anisotropy.
+
+\Sub{Three contributions to the risk}
+\textbf{Radial truncation.} By Plancherel the energy beyond $K$ is at most $R^2/K^2$ since the Fourier transform of a derivative contributes a factor of frequency.
+
+\textbf{Angular truncation.} The first omitted spherical eigenvalue is $(L+1)(L+d-1)$. On a sphere of radius $\rho$ the angular derivative of $\chi$ is bounded by $\rho\norm{\nabla\chi}$. Integrating and using $\int\norm{\nabla\chi}^2/(2\pi)^d=\int\norm x^2 f^2$ bounds this bias.
+
+\textbf{Sampling.} The sum of squared harmonics of a given degree is its dimension at every $u$. Through degree $L$, the greater of the even and odd dimension sums is $H_{d,L}=\binom{L+d-1}{d-1}$. This follows by telescoping the difference of the homogeneous polynomial dimensions at degrees $\ell$ and $\ell-2$. Since $\cos^2+\sin^2=1$, the sum of coefficient variances is at most $H_{d,L} e^{v\rho^2}/n$, including the random directions.
+
+\Boxed{\centering$\displaystyle
+ R_Q\le\frac{R^2}{K^2}+\frac{BK^2}{(L+1)(L+d-1)}
+ +\frac{H_{d,L}|S^{d-1}|}{n(2\pi)^d}\int_0^K \rho^{d-1} e^{v\rho^2}\,\dd\rho . $}
+\src{Here $|S^{d-1}|=2\pi^{d/2}/\Gamma(d/2)$. See \href{https://arxiv.org/abs/1304.2585}{Dai and Xu} for spherical harmonic identities. The raw real inverse can be projected in $L^2$ onto nonnegative unit-mass functions with second moment at most $d$. This closed convex set contains the truth. Local $L^1$ convergence and the uniform tail bound $d/A^2$ outside radius $A$ preserve mass. Projection cannot increase the error.}
+
+\newpage
+\Sec{A classical lower bound for the whole density}
+\Sub{Grant every displaced mode to the receiver}
+Allow arbitrary mixtures of coherent inputs, unlimited brightness, reference modes and collective measurements. Reveal their preparation labels. A known coherent amplitude can be undone after an additive displacement, leaving the output $\ket{X_1+\ii X_2}$ on the first mode and the analogous states on the others. This reduction also applies to fresh pulses selected by classical feedback. Each event acts once on a fixed set of signal modes. Extra copies of the same displacement are excluded.
+
+Let $g$ be the standard $d$-dimensional normal density. For $k\ge4$, put $\delta=4/k$ and define
+\[
+ f_\pm(x)=g(x)[1\pm\delta\sin(kx_1)].
+\]
+Both are nonnegative and integrate to one. Their ordinary second moment is $d$. Direct Gaussian integration gives $\int\norm x^2 f_\pm^2\le dG_d$ and
+\[
+ \frac{\int\norm{\nabla f_\pm}^2}{G_d}
+ =\frac d2+\delta^2\left[\frac d4(1-e^{-k^2})+\frac{k^2}{2}\right]\le\frac{3d}4+8 .
+\]
+
+\Sub{A more informative classical observation}
+The second quadrature $X_2$ is an independent standard normal in both laws. Averaging it out at fixed $X_1=x$ produces a Gaussian state with mean $(x,0)$ and covariance $\diag(1/4,5/4)$. The identical state is prepared by taking a pure squeezed state with covariance $\diag(1/20,5/4)$ and shifting its first quadrature by
+\[
+ T=x+\mathcal N(0,1/5).
+\]
+The covariance product of the pure state is $1/16$. Giving $T$ to the receiver therefore dominates every measurement on the optical output. The other modes are independent of the sign. A simulator with independent $T_i$ can prepare the entire optical record.
+
+Under the baseline normal law, $X_1\mid T=t$ has mean $5t/6$ and variance $1/6$. Hence the likelihood ratio to the baseline for $T$ is $1\pm\delta e^{-k^2/12}\sin(5kt/6)$. Its chi-squared divergence is at most $\delta^2e^{-k^2/6}$. Put $k^2=6\log(16n)$. Tensorization and the triangle inequality through the baseline bound the total variation between the two records by $D=\sqrt{\exp(\delta^2/16)-1}$.
+
+\Boxed{\centering$\displaystyle
+ R_{\rm light}\ge \frac{\norm{f_+-f_-}_2^2}{4}(1-D)
+ =\frac{G_d\delta^2}2(1-e^{-k^2})(1-D).$}
+\src{For equal priors integrate the smaller of the two record densities. The average squared distance to two points is at least one quarter of their squared separation. This argument covers biased estimates of the entire density. No isolated-frequency query lower bound is assumed.}
+
+\newpage
+\Sec{How much noise can the experiment tolerate?}
+\Sub{Finite bounds with every window counted}
+The following calculations use the estimator on page 7 and the comparison on page 8. Here $v$ is the total variance referred to the displacement input. Values are rounded.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+$d$ & Windows & $v$ & $K$ & $L$ & Quantum upper & Classical lower & Gap\\
+\midrule
+2& $10^7$ & .002 &18.4 &303& .0039871 & .0050880 & $21.6\%$\\
+2& $10^7$ & .003 &17.6 &289& .0042058 & .0050880 & $17.3\%$\\
+2& $10^7$ & .010 &18.4 &303& .0097192 & .0050880 & Open\\
+4& $10^{16}$ & .002 &26.0 &712& .0001593 & .0001993 & $20.0\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row, the radial, angular and sampling terms are $0.002233$, $0.000583$ and $0.001171$. The third row leaves the comparison undecided at those settings. The fourth illustrates how rapidly the sufficient sample size can grow. These are sufficient examples, with no assertion that the budgets are necessary or optimal.
+
+\Sub{Squeezing, optical loss and resources}
+For symmetric transmission $\eta$ after displacement on both arms, ideal homodyne and rescaling by $1/\sqrt\eta$, vacuum entering the two loss ports gives
+\[
+ v=\frac{e^{-2r}}2+\frac{1-\eta}{2\eta}.
+\]
+At $v=0.002$ even the lossless model needs $10\log_{10}(0.5/v)=23.98$ dB of noise suppression and $2\sinh^2 r=124.002$ mean photons per pair, including the reference. With finite squeezing the efficiency must exceed $1/(1+2v)=99.60\%$ in this model. The calculation assumes deterministic Gaussian readout. Extra noise and any failed acquisitions need to be included in a new channel model.
+
+\Sub{Two distinct asymptotic statements}
+Choose $L\asymp K^2$. If $v\le K^{-2}$ the two biases are $O(K^{-2})$ and sampling costs $O(K^{3d-2}/n)$. Taking $K\asymp n^{1/(3d)}$ gives
+\Boxed{\centering$\displaystyle R_Q=O(n^{-2/(3d)}),\qquad R_{\rm light}=\Omega(1/\log n).$}
+This power-law advantage requires $O(K^2)$ photons per mode pair with suitably chosen squeezing and $1-\eta=O(K^{-2})$ with sufficiently small constant. At fixed $v>0$, choose $K^2=b\log n/v$, $0<b<1$, and $L=\lceil K^2\log n\rceil$. Then $\limsup R_Q\log n\le vR^2/b$ while $\liminf R_{\rm light}\log n\ge4G_d/3$. This still proves a constant-factor separation when $v<4/[3(3d/4+8)]$. It no longer proves a different rate.
+\src{The rate comparison counts physical exposures. Harmonic synthesis, arithmetic precision, source calibration, reference storage and optical power also matter to an implementation.}
+
+\newpage
+\Sec{What averaging can erase}
+\Sub{A two-dimensional test with an asymmetric source}
+Generate $40{,}000$ independent physical vectors from a mixture of two spherical Gaussians with standard deviation $0.63$. Their centers are $\pm(0.87,0.50)$ with respective weights $0.52$ and $0.48$. The gradient norm squared, weighted squared density and ordinary second moment are $0.22232$, $0.14410$ and $1.8007$. They meet all three conditions on page 6.
+
+For each vector, draw a new direction uniformly on the circle and record exactly one noisy scalar. Use $v=0.002$, $K=5.1$ and $L=10$. Reconstruct twice from precisely the same records. The middle image retains the angles. The right image averages the measurements without their angles and therefore keeps only the degree-zero coefficient.
+\begin{center}
+\includegraphics[width=.99\linewidth]{directions.png}
+\end{center}
+\src{A single simulated experiment on $[-3,3]^2$. Higher density is darker. All panels use the same color scale. Small negative fluctuations in the raw inverse appear at the bottom color. The error calculation uses the raw values.}
+
+\Sub{What the comparison verifies}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Squared error for this draw & Angles retained & Angles erased\\
+\midrule
+Spatial integral on the displayed square & $0.0004444$ & $0.0268814$\\
+Fourier integral inside the retained ball & $0.0005579$ & $0.0268803$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The spatial integral uses a $241$ by $241$ grid. The Fourier check integrates directly over the disk, with the Plancherel factor. A sharp radial cutoff can leave error beyond the displayed square. The two integrals need not coincide.
+\Boxed{\textbf{The statistical distinction.} Erasing the labels makes all rotations of a source observationally identical. Retaining the labels allows the same data to recover the orientation. Both images are computed classically from the simulated records. The quantum comparison comes from the physical noise and the lower bound on page 8.}
+
+\newpage
+\Sec{Verification and experimental controls}
+\Sub{What was tested numerically}
+\textbf{Phase probes.} The simulation constructed total-spin multiplets and all measurement effects as $16\times16$ matrices. Across 323 complex Bloch vectors the largest sector or moment error was $4.6\times10^{-16}$. A correlated two-dimensional sample law passed the direct kernel and Fourier comparison within $5\times10^{-16}$.
+
+With $\gamma=0.993$, the program drew all sector counts in $25{,}000$ simulated experiments for each law, using the $10^8$-window design. For uniform wrapped phases the mean integrated error was $1.2554\times10^{-7}$ with Monte Carlo standard error $4.17\times10^{-10}$. The zero-spin sector occurred in approximately $12.5\%$ of the blocks. Its records were retained. The correlated example gave $1.0830\times10^{-7}$.
+
+\textbf{Oscillators.} Numerical convolution checked the likelihood of the more informative classical measurement to within $4\times10^{-16}$ on the test grid. A separate simulation used $500$ repetitions with $1{,}024$ independent random directions per repetition, $d=2$, $K=3$, $L=7$, $v=0.04$ and standard normal truth. The predicted integrated error was $0.006227$. The observed value was $0.006178\pm0.000078$ (one Monte Carlo standard error). The large-budget table on page 9 evaluates bounds analytically and by quadrature.
+
+\Sub{How to challenge the claim}
+\textbf{Remove the direction labels.} Densities related by a rotation give the same distribution of unlabeled projections. Use an asymmetric source and a rotated copy. Only a reconstruction retaining the angles can distinguish both orientations.
+
+\textbf{Test the physical resource.} A single two-level probe with twice the allowed coupling can reproduce the original pair's phase. In the displacement experiment, allow all classical output modes and check that the imposed displacement is independent of input intensity. If independent probes can read many replicas of the same event, the benchmark changes.
+
+\textbf{Test the controls.} Blind the source values, estimate the signed gain versus direction, and log every vacancy and zero sector. For oscillator readout verify the Gaussian noise and gain on held-out displacements. The finite bounds assume a trusted receiver. They do not include a statistical certification of its imperfections.
+
+\Boxed{\textbf{Scope.} The gain comes from the probe state and its physical interaction. The Droplet envelope selects a spatial mode. These results give no advantage specific to its compact shape. Other nonclassical probes, including directional squeezing, may also help. With exact classical samples the proposed records can be simulated by adding the specified measurement noise.}
+\src{\href{https://arxiv.org/abs/1507.05586}{Kaufman et al.} demonstrate atomic exchange. \href{https://arxiv.org/abs/2502.07770}{Liu et al.} report experimental learning of a random displacement process. These are physical precedents for parts of the designs. Neither reference establishes the integrated-risk bounds in this note.}
+\end{document}

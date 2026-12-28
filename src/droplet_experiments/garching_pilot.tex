@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=20mm,top=22mm,bottom=20mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{accent}{HTML}{03665E}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={A blinded two-dimensional Ramsey mapping experiment}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}PROPOSED EXPERIMENT \quad / \quad QUANTUM METROLOGY}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Discussion draft \quad / \quad Numerical design study}
+\fancyfoot[R]{\small\sffamily\color{ink}1 of 1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\subt}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{accent}#1\par}\vspace{1pt}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}A blinded two-dimensional Ramsey mapping test\par}
+\textbf{Can interleaved exchange pulses improve a spatial phase map in the presence of real drift and loss?} Figure 5b--d of \href{https://doi.org/10.1038/s41586-026-10356-3}{Bojovi\'c et al., Nature 652, 602--608 (2026)} already demonstrates a charge-sensitive Ramsey sequence and site-resolved frequencies. The proposed extension compares three ways to recover the same unknown field at equal phase exposure and, separately, equal elapsed time.
+
+\subt{Start with one calibrated region}
+Use the double-well charge states $|{\uparrow\downarrow},0\rangle$ and $|0,{\uparrow\downarrow}\rangle$ as a logical qubit. Subject to experimental calibration, let pair exchange implement $R_x$ and a tilt of duration $\tau$ implement $R_z(\theta)$. Set $\theta$ near $\pi/2$ and keep it in $[\pi/3,2\pi/3]$. The target is $h(x,y)=\cos\theta(x,y)$, equivalently the pair of ideal port probabilities $(1\pm h)/2$.
+\[
+ W_\theta=R_x(\pi/4)R_z(\theta)R_x(\pi/4),\qquad
+ W_\theta^k=R_x(\pi/4)[R_z(\theta)R_x(\pi/2)]^{k-1}R_z(\theta)R_x(\pi/4).
+\]
+Prepare $+Y$. Read $Y$ and $(-\sqrt2 X+Z)/\sqrt3$ on separate trials. At $\theta=\pi/2$, for $k=1,2,4,8$, the ideal mean pair is $(-1/2,\,\pm\sqrt3/2)$ with alternating sign starting positive. Confirm the logical axes, achievable pulse angles, leakage and visibility before extending the sequence.
+
+\subt{Compare three protocols on the same wells}
+\textbf{Independent.} Use single-exposure shots to measure $h$ directly.\\
+\textbf{Interleaved.} Measure both components after $W_\theta^k$. With $s=\sin(\theta/2)$ and $c=\cos(\theta/2)$, the ideal means are $\cos(k\omega)$ and $(2s+c)\sin(k\omega)/\sqrt{3(1+s^2)}$, with $\cos\omega=(h-1)/2$. Unwrap successive angles and estimate $h=1+2\cos\omega$.\\
+\textbf{Coherent Ramsey.} Measure both quadratures after free evolution for $k\tau$. Interleave all three protocols across experimental runs to control drift.
+
+For a first run use 48, 40, 32 and 24 shots per quadrature at $k=1,2,4,8$, respectively. This gives 288 shots and 896 elementary tilt exposures per well for each coherent protocol. Use the same exposure budget for the independent shots. Start with existing wells and a common pulse schedule. No site-selective gates are assumed.
+
+\subt{Blind the map and keep every attempted well}
+Reserve an independent high-statistics reference scan. Withhold the site map from the reconstruction team. Score mean absolute error in $h$ by site, using uncertainty intervals based on whole experimental runs. Include preparation, control, reset and imaging in the time comparison. Predefine the region and count empty wells, leakage and losses as explicit outcomes. Score an unclassified attempt as zero in raw signed averages. Report raw errors, erasure rates and any loss correction separately.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Maximum $k$ & Exposures per well & Independent & Interleaved & Coherent Ramsey\\\midrule
+8 & 896 & .02617 & .02982 & .01734\\
+16 & 1,904 & .01798 & .01472 & .00850\\\bottomrule
+\end{tabular}
+\end{center}
+{\small Ideal mean absolute errors from 1,000 simulations per row on a synthetic $8\times8$ map with coupled spatial variation. At $\theta=\pi/2$ the interleaved eigenphase has sensitivity $|\mathrm d\omega/\mathrm d\theta|=1/\sqrt3$ compared with unity for free evolution.}
+\par\smallskip
+\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{2pt}
+\textbf{Decision.} Conventional coherent Ramsey wins in this simulation. Advance the interleaved protocol only if it improves accuracy or robustness under measured hardware conditions. A first feasibility review could use existing site-resolved records and pulse timings.
+\vspace{2pt}\end{minipage}}
+\end{document}

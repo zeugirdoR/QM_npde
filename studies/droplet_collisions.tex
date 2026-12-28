@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{array,tikz}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{accent}{HTML}{05645F}
+\definecolor{warm}{HTML}{AA4B24}
+\definecolor{pale}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Physical Droplet masks and the cost of inference}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE \quad / \quad COLLISION PHASES}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \quad / \quad Local masks and the cost of inference}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.065}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\wh}{\widehat h}
+\newcommand{\wk}{\widehat\kappa}
+\newcommand{\cz}{\mathrm{CZ}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\keybox}[1]{\par\smallskip\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{3pt}#1\vspace{3pt}\end{minipage}}\par\smallskip}
+\begin{document}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\uf}{\mathcal U}
+\newcommand{\ii}{\mathrm i}
+\Sec{Can the Droplets generate their own masks?}
+\textbf{Yes.} In a proposed neutral-atom realization, two packets acquire a conditional phase when they overlap. One fixed network of these collisions turns the bits of each observation into two entangled phase patterns. A nine-atom version needs 15 pair gates before routing, accepts every ideal measurement and has maximal interference contrast.
+
+\keybox{\textbf{The quantum advantage disappears for this implementation.} A classical parity calculation reproduces its result for every input. Even after replacing the binary phases with arbitrary collision angles along a chain, a classical calculation with 16 intermediate states suffices.}
+
+\Sub{The physical question behind the statistical model}
+Let a context $c$ contain $m$ bits and write $M=2^m$. A phase mask attaches a unit complex number to each address $x$, so that $\ket{F_c}=M^{-1/2}\sum_x F_c(x)\ket{x}$. The earlier density estimator needs only the real contrast
+\[
+ s_c=\operatorname{Re}\bra{G_c}U\ket{F_c},\qquad
+ U=H^{\otimes m}\left(\prod_{i=1}^{m/2}\cz_{2i-1,2i}\right)H^{\otimes m}.
+\]
+Here $H$ is a balanced Hadamard splitter and $\cz$ supplies a minus sign to branch $11$. The sensor reports a bit $A\in\{-1,1\}$ with mean $s_c$. The goal is to learn an unknown curve $h$ in the joint density
+\[
+ f(c,b,t)=1+b s_c h(t),\qquad |h|\le1/2,
+ \quad b\in\{-1,1\},\quad 0\le t<1.
+\]
+Densities are relative to uniform contexts, fair marks $b$ and uniform $t$. The curve may be any periodic Lipschitz function. Write $\kappa=\E_c s_c^2$. Learning $h$ requires an appreciable $\kappa$.
+
+\Sub{Why the earlier query proof needs a new test}
+The earlier lower bound allowed entry queries into independently randomized masks with specially correlated signs. Even one of its masks contains $M$ independent fair bits per context. A device specified by $B$ reliable binary control bits can select at most $2^B$ deterministic functions out of $2^M$. Reproducing a typical such mask exactly therefore takes order $M$ bits, even before storing multiple contexts.
+
+This count addresses the original ensemble. It cannot rule out a different, compact family with a hard contrast. The tests below give both machines the same geometry, control program and input bits, and count the work of constructing the masks. The original $\Omega(M^{1/4})$ entry-query bound no longer applies.
+
+\textbf{Scope.} This is a proposed engineering realization of the statistical Droplet. Contact interactions, quantum controls and the identification of a statistical root with a motional mode are extra physical assumptions. No laboratory device was operated.
+
+\newpage
+\Sec{Derive a phase from the Droplet overlap}
+\Sub{1 \quad Encode one root in a localized atomic mode}
+The self-dual variational problem minimizes $2[(w-1)^2+\beta d^2w/2]$ for $w\ge0$. Its minimizer is $[1-d^2/R^2]_+$ with $R=2/\sqrt\beta$. Choose physical distance as the discrepancy coordinate and normalize the root in three dimensions,
+\[
+ \psi_R(\mathbf r)=\left(\frac{105}{32\pi R^3}\right)^{1/2}
+       [1-|\mathbf r|^2/R^2]_+,\qquad P_R=|\psi_R|^2.
+\]
+For instance, $\int_0^1 u^2(1-u^2)^2\dd u=8/105$ gives the normalization. Use two internal states of a trapped atom as the two logical branches. State-dependent transport brings the selected branches of two distinguishable modes together and restores the original motion after the pulse.
+
+\Sub{2 \quad Project a weak contact interaction onto these modes}
+For a contact potential $g\,\delta^{(3)}(\mathbf r_i-\mathbf r_j)$, the interaction energy at center separation $d$ is
+\[
+ J(d)=g I_R(d),\qquad I_R(d)=\int P_R(\mathbf r)P_R(\mathbf r-\mathbf d)\dd^3\mathbf r.
+\]
+Assume motional excitations and exchange are negligible. Cancel single-site phases and arrange that only the $11$ branch overlaps. The projected Hamiltonian and its pulse are
+\begin{equation}
+ H_{ij}(t)=J(d(t))n_i n_j,\qquad
+ C_{ij}=e^{-\ii\phi n_i n_j},\qquad \phi=\hbar^{-1}\int J(d(t))\dd t,
+\end{equation}
+where $n_i=(\ket1\bra1)_i$ denotes the projector on site $i$. More generally replace $J$ by the conditional energy $J_{11}-J_{10}-J_{01}+J_{00}$. This is the mechanism in \href{https://arxiv.org/pdf/quant-ph/9810087\#page=1}{Jaksch et al., Eqs. 4--5}. \href{https://www.nature.com/articles/nature02008}{Mandel et al.} demonstrated coherent controlled collisions in an optical lattice.
+
+\Sub{3 \quad Set the pulse duration}
+Using $\int_0^1 u^2(1-u^2)^4\dd u=128/3465$ gives
+\[
+ \boxed{I_R(0)=\frac{35}{22\pi R^3},\qquad
+ \tau_\pi=\frac{22\pi^2\hbar R^3}{35|g|}.}
+\]
+This is the ideal full-overlap hold time for a $\pi$ phase with negligible ramps. In a device the ramp contribution must be included in (1). The following ratios come from radial integration.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$d/R$ & 0 & 0.5 & 1 & 1.5 & 2\\\midrule
+$I_R(d)/I_R(0)$ & 1 & .63396 & .14461 & .00489 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+An exactly compact profile is an idealization. A smooth trap mode can be used with its measured overlap integral, including nonzero tails. Once phases have been calibrated, the logic below is independent of the radial profile. This also limits any claim of a special speedup from the root itself.
+
+\newpage
+\Sec{Two masks from a fixed collision network}
+\Sub{4 \quad Encode a context as actual control atoms}
+Take $m=2r$ active atoms in balanced states, with address bits $(a_i,b_i)$ for each pair. Here $b_i$ is a path label, distinct from the statistical mark $b$. Store $c=(u,z)$ on $2r$ more atoms in basis states. Choose a fixed graph $E$ on the $r$ sites. Define, over binary arithmetic,
+\[
+ Q(a)=\bigoplus_{(i,j)\in E} a_i a_j,\qquad (Lz)_i=\bigoplus_{j:\,(i,j)\in E} z_j .
+\]
+A shared $\pi$ collision on each graph edge joins $a_i$ to $a_j$. Additional $\pi$ collisions connect $a_i$ to $u_i$ and $b_i$ to $z_i$. Add an arm qubit $d$ in $\ket{+}$. For each edge, apply the two phases $(-1)^{d a_i z_j}$ and $(-1)^{d a_j z_i}$. The arm values zero and one now realize
+\begin{align}
+ F_c(a,b)&=(-1)^{Q(a)+u\cdot a+z\cdot b},\nonumber\\
+ G_c(a,b)&=F_c(a,b)(-1)^{a\cdot Lz}.
+\end{align}
+Each input receives the same pulse schedule. The values on the control atoms generate the mask differences. No list of $2^m$ phases is written. A nonempty graph entangles the $a$ register.
+
+\Sub{5 \quad Compute the interference analytically}
+For each pair the $b_i$ state is $H\ket{z_i}$. In that sector the mixer $H^{\otimes2}\cz H^{\otimes2}$ acts on $a_i$ as $X^{z_i}$ and leaves $H\ket{z_i}$ unchanged. Consequently $(UF_c)(a,b)=F_c(a\oplus z,b)$. The identity
+\[
+ Q(a\oplus z)=Q(a)+Q(z)+a\cdot Lz\pmod 2
+\]
+gives
+\begin{equation}
+ U\ket{F_c}=(-1)^{Q(z)+u\cdot z}\ket{G_c},
+ \qquad\boxed{s_c=(-1)^{Q(z)+u\cdot z},\qquad \kappa=1.}
+\end{equation}
+This is a matched pair of masks with full contrast at every size. The classical competitor evaluates the exponent directly in $O(r+|E|)$ bit operations.
+
+\Sub{6 \quad Measure both arms and all paths}
+Prepare $(\ket0\ket{F_c}+\ket1\ket{G_c})/\sqrt2$. Apply a Hadamard to the arm and every active atom, and record the arm bit $w$ and all path bits $y$. Return
+\[
+ A=(-1)^{w+\sum_i y_{a_i}y_{b_i}}.
+\]
+This measures $X_{\rm arm}\otimes U$, hence $\E[A\mid c]=s_c$. The diagonal signs of the mixer can be evaluated after measurement. No controlled mixer is needed. Every bit string contributes, including those with a negative score.
+
+\newpage
+\Sec{Account for preparation, gates and losses}
+\Sub{7 \quad Compile every interaction to a two-atom collision}
+Each arm-dependent interaction used to prepare (2) is a three-bit controlled phase. It needs no native three-body force. For bits $d,x,y$, use the integer identity
+\[
+ 2dxy=dx+dy-d(x\oplus y).
+\]
+Apply phases $\pi/2$ between $d,x$ and $d,y$, compute $x\oplus y$ into $y$ by a controlled NOT, apply a $-\pi/2$ phase between $d,y$, then undo the controlled NOT. A controlled NOT is a $\pi$ collision with Hadamards on its target. A negative quarter-turn can use $3\pi/2$ modulo $2\pi$. Each three-bit sign therefore takes five two-body phases. The controls return to their initial states.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Resource & General graph & Chain with $r=2$\\\midrule
+Active, control and arm atoms & $4r+1$ & 9\\
+Common mask collisions & $2r+|E|$ & 5\\
+Arm-dependent collisions & $10|E|$ & 10\\
+Total pair phases before routing & $2r+11|E|$ & 15\\
+Readout bits per run & $2r+1$ & 5\\\bottomrule
+\end{tabular}
+\end{center}
+A chain has $|E|=r-1$. Moving the arm along a line or routing by swaps incurs extra operations. Even allowing $O(r)$ routing per gate gives polynomial cost. No quantum memory for a full observation table is required. The nine-atom count excludes a supply of spare atoms.
+
+\Sub{8 \quad Avoid exponential initialization by design}
+If each of $n$ sites loads independently with probability $p$, requiring all sites to fill in the same attempt costs $p^{-n}$ attempts on average. Instead, inspect and repair vacancies \emph{before} coherent evolution. If filled sites survive and each empty site can be retried with probability $p$, the mean total number of single-site attempts is $n/p$. After $k$ parallel rounds the failure probability is at most $n(1-p)^k$. Reservoir-based rearrangement has experimental precedent in \href{https://pubmed.ncbi.nlm.nih.gov/27811284/}{Endres et al.} The bound assumes reliable storage and local repair.
+
+\Sub{9 \quad Check scaling after the shot begins}
+Ideal readout has acceptance one. For a simple loss model, suppose any one of $g_0$ independent faults erases the signal, with per-operation probability $p_e$. Assigning a fair sign to an erased run preserves the shot count but reduces contrast by $v=(1-p_e)^{g_0}$. Resolving a fixed underlying mean by averaging now costs order $v^{-2}$ shots. Discarding every faulty shot instead gives the same exponentially small clean fraction $v$.
+
+A calibrated experiment must measure visibility as size grows. For coherent angle errors the telescoping norm bound $\|\widetilde C-C\|\le\sum_j|\delta\phi_j|$ shows that inverse-linear per-pulse precision suffices for constant worst-case circuit error. Neither this bound nor the ideal circuit guarantees scalable fault-free hardware.
+
+\newpage
+\Sec{Why less symmetric masks can still be easy}
+\Sub{10 \quad All binary pair masks on any graph}
+Without intervening rotations, $0$ and $\pi$ collision phases produce a binary polynomial of degree at most two in the address. This covers arbitrary edges and context-dependent single-site signs. The matrix elements of the mixer are
+\[
+ U_{yx}=2^{-m/2}(-1)^{D(x\oplus y)},\qquad D(v)=\sum_i v_{2i-1}v_{2i}\pmod2 .
+\]
+Thus the measured contrast is $2^{-3m/2}\sum_{x,y}(-1)^{P(x,y)}$ for a quadratic $P$. Eliminate any two variables $a,b$ appearing in a cross term using
+\[
+ \sum_{a,b=0}^1(-1)^{ab+aL+bK+R}=2(-1)^{LK+R},
+\]
+where $L,K$ are affine in the remaining variables. The exponent stays quadratic. An affine remainder sums to zero if nonconstant, or to its sign times the number of assignments otherwise. This gives an exact $O(m^3)$ classical algorithm with polynomial storage, including the sign of the interference. It handles the readout even if a controlled preparation used three-bit gates.
+
+\Sub{11 \quad Arbitrary phase angles on a chain}
+Allow complex phases within each two-bit cell and arbitrary pair phases between adjacent cells. For two masks $F,G$ the real part of
+\[
+ 2^{-3m/2}\sum_{x,y}\overline{G(y)} F(x)(-1)^{D(x\oplus y)}
+\]
+is a one-dimensional sum with cell state $v_i=(x_{2i-1},x_{2i},y_{2i-1},y_{2i})$. There are just 16 choices per cell. Combine all within-cell factors and $1/8$ into $W_i(v)$ and all joining phases into $B_i(u,v)$. Propagate
+\[
+ t_1(v)=W_1(v),\qquad t_{i+1}(v)=W_{i+1}(v)\sum_{u=1}^{16}t_i(u)B_i(u,v).
+\]
+The final answer is $\operatorname{Re}\sum_v t_r(v)$. At most $16^2$ pair operations per link suffice. Polynomial precision suffices for an additive approximation, even allowing cancellation, since the absolute sum has at most exponentially many bounded terms. In 180 tests through 12 active atoms the maximum absolute difference from a full state calculation was $3.34\times10^{-16}$ or less.
+
+\Sub{12 \quad How far the conclusion extends}
+Expanding $D(x\oplus y)$ gives $D(x)+D(y)+y\cdot Px$, with $P$ swapping partners. Absorb the first two phases into the masks and permute one set of labels. \href{https://arxiv.org/pdf/2102.06963\#page=6}{Bravyi et al., Theorem 5} give an efficient additive estimator when the resulting interaction graph can be split into two induced subgraphs of bounded treewidth. This criterion applies to the transformed graph. The argument here leaves arbitrary continuously weighted graphs and deep noncommuting evolutions open.
+
+\newpage
+\Sec{A second failure mode is vanishing contrast}
+\Sub{13 \quad No discarded runs, yet exponentially many repetitions}
+As a control, set $F=G$ and use just one contact of angle $\phi$ per independent pair. Its normalized state is $(1,1,1,e^{-\ii\phi})/2$. The probability of $11$ after two Hadamards is $(1-\cos\phi)/8$. The bridge contributes a minus sign only for that outcome. With $m/2$ independent pairs,
+\begin{equation}
+ \boxed{s=\left(\frac{3+\cos\phi}{4}\right)^{m/2},\qquad
+ \kappa=s^2.}
+\end{equation}
+At $\phi=\pi$ every pair is maximally entangled, yet $\kappa=2^{-m}$. The reciprocal is the shot scale for order-one signal-to-noise in the sample mean as $s$ shrinks. It is also the ordinary observation scale for learning a fixed nonzero shape against its negative. For those two laws the one-record relative entropy is at most $8s^2\int h^2$, by bounding it with the chi-squared divergence. Independent records add relative entropies. Thus distinguishing the signs with fixed success above chance needs $\Omega(1/s^2)$ records.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Active atoms $m$ & $s$ at $\pi$ & $1/\kappa$ at $\pi$ & $\kappa$ at $\phi=1/\sqrt m$\\\midrule
+4 & .25 & 16 & .88309\\
+8 & .0625 & 256 & .88279\\
+16 & .003906 & 65,536 & .88264\\
+32 & .00001526 & 4,294,967,296 & .88257\\
+\bottomrule
+\end{tabular}
+\end{center}
+Taking $\phi=c_0/\sqrt m$ gives $\kappa\to e^{-c_0^2/8}$. Both regimes have the classical formula (4). When $s$ is tiny, the joint density itself is already within $|s|/2$ of uniform in $L^1$. Hard recovery of a nearly invisible $h$ does not imply hard joint density estimation.
+
+\Sub{14 \quad Randomizing contacts need not help}
+Even with arbitrary pair phases, add independent fair local sign fields to $G$, independent of $F$. Then $\E[G(y)\overline{G(y')}]=\one_{y=y'}$ for the unnormalized mask entries conditional on the other phases. Unitarity gives $\E|\bra{G}U\ket{F}|^2=1/M$, so $\E\kappa\le 1/M$. In particular $\Prb(\kappa\ge1/4)\le4/M$. The special correlations of the original masks supplied the strong signal.
+
+\Sub{15 \quad Verify the ordinary inference task}
+In the matched circuit $A=s_c$ exactly, so $\E[bA\mid t]=h(t)$. With $J$ bins, form $r_j=(J/N)\sum_i b_i A_i\one_{t_i\in I_j}$, smooth periodically with $(9,16,9)/34$ and clip to $[-1/2,1/2]$. The squared Droplet weights arise at radius two. The one-bin averaging bias and sampling fluctuation bound the expected $L^1$ error by $2L/J+\sqrt{J/N}$ for an $L$-Lipschitz curve. Both implementations give the same fit record by record.
+
+\newpage
+\Sec{What a deeper collision device could establish}
+\Sub{16 \quad Allow the masks to change between path rotations}
+Interleaving local Hadamards, collisions and non-Clifford phases changes the two-mask experiment. A collision with a pinned $\ket1$ atom supplies a one-qubit phase, including $T=\mathrm{diag}(1,e^{\ii\pi/4})$ by choosing the pulse area modulo $2\pi$. The $\pi$ collision and target Hadamards give controlled NOT. These operations form a \href{https://arxiv.org/abs/quant-ph/9906054}{universal gate set}. A polynomial pulse program $C_c$ can therefore produce
+\[
+ s_c=\bra{0^n}C_c^\dagger Z_{\rm out} C_c\ket{0^n}
+\]
+by running $C_c$ once and keeping the measured output sign. The input is a product state. The displayed adjoint expresses an expectation and requires no reverse run.
+
+For the same statistical model, two independent runs $A,A'$ given $c$ give $\E[bA\mid t]=\kappa h(t)$ and $\E[AA']=\kappa$. Dividing the smoothed first moment by a lower-bounded estimate of the second works when $\kappa$ stays bounded below. To sample the fitted law, choose $c,t$ uniformly, run once, then generate a mark with mean $A\wh(t)$. No branch is selected or discarded.
+
+\Sub{17 \quad One conditional separation for learning a latent response}
+Take a decision circuit with signed expectation $s$ of magnitude at least $2/3$, obtainable by bounded-error amplification. Let $s_c=s$ for every context and $g(t)=t(1-t)$. The legal shape $h_C=g/s$ satisfies $|h_C|\le3/8$ and the observed density is exactly $1+b g(t)$. A classical reduction can generate its training records without knowing the decision. A learner recovering $h_C$ with expected $L^1$ error $0.04$ identifies the sign of $s$ from $\int\wh$, with error at most $0.24$ since $|\int h_C|\ge1/6$.
+
+Thus a general classical polynomial-time solution for this calibrated inverse problem would put bounded-error quantum computation in randomized polynomial time. This conclusion is conditional on a complexity separation. The observed law in this example is easy, so it establishes no advantage for ordinary density estimation.
+
+\Sub{18 \quad What would be needed for the observed joint density}
+A sufficient but much stronger assumption is that the sign of a uniform family of contrasts with $|s_c|\ge2/3$ cannot be predicted on 85\% of uniform contexts even by randomized polynomial-time algorithms with an NP oracle and polynomial advice. Suppose instead a polynomial classical sampler approximates (at $h=2t(1-t)$) the joint law to $L^1$ error $.01$. Fix a good finite fitted model as advice. For at least 90\% of contexts its two mark masses have combined error at most $.1/M$. The true gap has magnitude $|s_c|/(3M)\ge2/(9M)$. \href{https://courses.grainger.illinois.edu/cs598qc/sp2024/Notes/lecture12.pdf\#page=6}{Stockmeyer approximate counting} estimates both sampler masses to 2\% relative accuracy with high probability, enough to recover the sign on those contexts. No such hardness assumption has been verified for this collision device. Universality alone is insufficient.
+
+\newpage
+\Sec{A nine-atom experiment with a falsifiable fringe}
+\Sub{19 \quad Build a single edge and scan the contact time}
+Set $r=2$, $E=\{(1,2)\}$, $u=00$ and $z=11$. Sweep only the shared $a_1a_2$ collision from zero to $2\pi$. Keep the two context-controlled three-bit signs fixed. Because $U$ flips both $a$ bits in this context, the four contributions give
+\[
+ s(\theta)=\tfrac14(e^{-\ii\theta}-1-1+e^{\ii\theta})
+          =\frac{\cos\theta-1}{2},
+ \qquad \boxed{\Prb(A=+1)=\frac{1+\cos\theta}{4}.}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.66cm,y=5.3cm,font=\small\sffamily]
+\foreach \y/\txt in {0/0,.25/25,.5/50}{
+\draw[ink!30] (0,\y)--(6.2832,\y);
+\node[ink,left] at (0,\y){\txt\%};}
+\foreach \x/\lab in {0/0,1.5708/{\frac{\pi}{2}},3.14159/\pi,4.71239/{\frac{3\pi}{2}},6.28318/2\pi}{
+\draw[ink!35] (\x,0)--(\x,-.013);
+\node[below,ink] at (\x,-.012){$\lab$};}
+\draw[accent,line width=1.5pt] plot[smooth,samples=120,domain=0:6.28318] (\x,{(1+cos(\x r))/4});
+\foreach \x in {0,1.5708,3.14159,4.71239,6.28318}
+  \fill[warm] (\x,{(1+cos(\x r))/4}) circle (2.5pt);
+\node[ink,anchor=west] at (0,.60){Probability of a positive score};
+\node[ink] at (3.14159,-.205){Shared collision phase $\theta$};
+\end{tikzpicture}
+\end{center}
+At the nominal $\pi$ pulse, the positive fractions for $z=00,01,10,11$ should be $1,1,1,0$ at $u=00$. Measure all five output bits on every trial, account for losses separately and predefine the erasure rule. At five scan points, 3,000 independent shots per setting give simultaneous absolute sampling tolerance $0.030$ at over 95\% confidence by Hoeffding and a union bound. Calibrate phase and readout errors independently. Disagreement beyond combined errors challenges the gate model. Agreement verifies the interference mechanism only.
+
+\Sub{20 \quad Reproduce the checks}
+Run \texttt{python3 droplet\_collisions.py} with NumPy. The nine-atom circuit included all 15 two-body phases. Across 16 input contexts at $\pi$ and 65 scan points, the largest absolute discrepancy from the predicted probabilities or unit normalization was $2.56\times10^{-15}$ or less. Independent state calculations matched (3) for 1,364 contexts on chains of one to five pairs.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}\toprule
+Observations & Bins & Mean $L^1$ error (standard error)\\\midrule
+512 & 16 & .07382 (.00188)\\
+4,096 & 32 & .03784 (.00066)\\
+32,768 & 64 & .01997 (.00022)\\\bottomrule
+\end{tabular}
+\end{center}
+The fit used $h(t)=2t(1-t)$ and 120 simulated datasets per row. Because $|s_c|=1$, curve and joint-density errors coincide. Classical parity and the ideal circuit give identical signs. All results are simulated. A speed comparison would also charge trapping, loading, motion, error control and readout.
+
+\end{document}

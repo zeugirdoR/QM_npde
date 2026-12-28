@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Oscillator Droplets versus independent squeezing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad SQUEEZED PROBES}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Matched photon budgets}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 10}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\op}{\operatorname}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\meanK}{\bar k}
+\newcommand{\ketbra}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\gain}{\gamma}
+\newcommand{\MISE}{\operatorname{MISE}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\fhat}{\widehat f}
+\newcommand{\shot}{\mathrm{shot}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\opnorm}[1]{\lVert#1\rVert_{\rm op}}
+\newcommand{\sDens}{\mathcal P}
+\newcommand{\ms}{m_0}
+\newcommand{\mg}{m_g}
+\newcommand{\bad}{\mathcal E^c}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\normF}[1]{\lVert#1\rVert_{\rm F}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\vb}{v_{\rm B}}
+\newcommand{\vi}{v_{\rm I}}
+\newcommand{\Gz}{G_0}
+\newcommand{\ssq}{s_{\rm I}}
+\newcommand{\Four}{\mathcal I}
+\newcommand{\hlight}[1]{\textbf{\textcolor{teal}{#1}}}
+\Sec{When does coupling the oscillators help?}
+\textbf{It helps when one event must answer several questions.} With one displaced optical mode per event, an entangled signal and reference can estimate four directional features more accurately than independent squeezed Gaussian probes. The advantage has limits. For a direction known in advance, an independent squeezer has substantially lower noise.
+
+\Sub{Equal incident energy and equal optical loss}
+The budget is $8.5263$ mean photons per scheduled use across signal and reference. Transmission after the displacement is $93.1\%$. A separate acquisition failure can erase up to $1\%$ of records independently. In each comparison the proposed estimator spends $10\%$ of its slots on controls. The competing strategy receives perfect calibration and every scheduled slot for sensing.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\node[anchor=west,text=ink] at (0,2.13) {\textbf{Worst-case integrated density error at one million slots}};
+\node[anchor=west,text=gray] at (0,1.68) {Four unknown coefficients \quad / \quad units of $10^{-6}$ \quad / \quad smaller is better};
+\foreach \x/\n in {0/0,2.6/0.5,5.2/1.0,7.8/1.5}
+{\draw[gray!30] (4.12+\x,-.05)--(4.12+\x,1.37);
+\node[anchor=north,text=gray] at (4.12+\x,-.09) {\n};}
+\node[anchor=west] at (0,1.04) {Interacting pair};
+\node[anchor=west] at (0,.37) {Independent probes};
+\draw[teal,very thick,<-] (4.15,1.04)--(10.018,1.04);
+\fill[teal] (10.018,1.04) circle (2.3pt);
+\node[anchor=west,text=teal] at (10.16,1.04) {$\le 1.1342$};
+\draw[gold,very thick,->] (11.08,.37)--(12.32,.37);
+\fill[gold] (11.08,.37) circle (2.3pt);
+\node[anchor=east,text=gold] at (10.99,.37) {$\ge 1.3385$};
+\end{tikzpicture}
+\end{center}
+\Boxed{\textbf{The separated bounds imply a reduction of at least 15.2\%.} The underlying calculation gives $15.27\%$. This is a minimax comparison over a specified family of densities. It allows biased estimators, adaptive choices of squeezing and joint measurements of the independent outputs.}
+\Sub{Three distinctions matter}
+\textbf{Unknown density.} For an arbitrary density and a known optical response, a related bound gives at least $11.5\%$ improvement for four specified sine moments. Estimating the entire unrestricted density is a different problem.
+
+\textbf{Resolution.} For the earlier broad smooth class, the comparison at $10^6$ and $10^7$ slots remains open. At $10^{10}$ slots a random-angle independent estimator beats every decoder of the fixed Bell readout by at least $7.2\%$ in worst-case integrated risk.
+
+\textbf{Access.} If the physical drive can be divided over two independent probes with the same total squared gain, the independent setup exactly reproduces the joint readout. This is the first condition to check in the laboratory.
+\src{All numbers are analytical bounds or synthetic checks. This note tests a sensing advantage within a specified optical model. It establishes no speedup for processing stored classical data.}
+
+\newpage
+\Sec{Count photons before the displacement}
+Use $q=(a+a^\dagger)/2$ and $p=(a-a^\dagger)/(2\ii)$. Then $[q,p]=\ii/2$ and vacuum variance is $1/4$. A Droplet here means a localized oscillator mode. For each independent hidden vector $X$, a single signal mode undergoes $D(X_1+\ii X_2)$ once. A reference bypasses the sample. Both modes then experience vacuum loss of transmission $\eta=0.931$. Set $\ell=(1-\eta)/\eta$.
+
+\Sub{A pair with a joint readout}
+Apply $H=\ii\hbar\kappa(a^\dagger b^\dagger-ab)$ to vacuum for time $r/\kappa$, or mix orthogonally squeezed vacua on a balanced beam splitter. The resulting two-mode squeezed state has $e^{-2r}=1/19$ and total mean photon number
+\[
+ E=2\sinh^2 r=162/19.
+\]
+The observables $q_a-q_b$ and $p_a+p_b$ commute. Before loss their variances are $e^{-2r}/2$. A second balanced mixer and two homodyne detectors measure them. Referring the result back through the amplitude gain $\sqrt\eta$ gives
+\[
+ Y_{\rm B}=X+\xi,\qquad \xi\sim N(0,\vb I),\qquad
+ \vb=\tfrac12(e^{-2r}+\ell)=0.06337272.
+\]
+The detector variance before gain correction is $s=\eta\vb=0.059$. The parameters correspond to a modeled 10 dB joint noise reduction at 95\% transmission followed by 2\% extra loss.
+
+\Sub{An independent probe along a chosen axis}
+Spend all $E$ photons on one squeezed vacuum. Since $E=\sinh^2 r_s$, its noise factor is $z_s=(\sqrt{E+1}-\sqrt E)^2$. For any unit vector $u$ chosen before sensing, align the squeeze axis and homodyne phase with $u$. Then
+\[
+ Y_{\rm I}=u^\top X+\epsilon,\qquad \epsilon\sim N(0,\vi),\qquad
+ \vi=\tfrac14(z_s+\ell)=0.02545798 .
+\]
+\Boxed{The ratio $\vb/\vi=2.4893$. Even a single source with half the photon budget gives $\vb/2$. By adding independent Gaussian noise the independent receiver reproduces the entire scalar Bell record, including a random direction selected in advance. This holds at every sample size for matched known calibration and flags.}
+
+\Sub{What the energy figure covers}
+The pair requires 12.79 dB of ideal source squeezing per mode. Pooling all photons in one mode requires 15.57 dB at the source. The latter is a demanding benchmark. The count excludes pump power, local oscillators, phase locks and the externally supplied displacement. Actual source impurity must be characterized from both quadratures. A single observed noise reduction does not determine the photon cost.
+
+\Sub{What if the drive can be split?}
+For a balanced optical mixer $B$, its phase conventions can be chosen so that
+\[
+ B^\dagger(D_a(X)\otimes I) B=D_1(X/\sqrt2)D_2(X/\sqrt2).
+\]
+Equal pure losses commute with $B$. Thus two independent inputs squeezed in opposite quadratures, each driven with gain $1/\sqrt2$, give the same output after rescaling the two homodyne records by $\sqrt2$. Each uses $E/2$ photons. This requires access to both couplings. Splitting an already displaced noisy output cannot implement this change.
+
+\newpage
+\Sec{A density challenge with four directions}
+Let $\phi$ denote the standard bivariate Gaussian density. Put $u_j=(\cos(j\pi/4),\sin(j\pi/4))^\top$ for $j=0,\ldots,3$, $k=4$ and $h=0.03$. A source team hides four continuously varying amplitudes and uses
+\[
+ f_\beta(x)=\phi(x)\left[1+\sum_{j=0}^3\beta_j\sin(k u_j^\top x)\right],
+ \qquad |\beta_j|\le h.
+\]
+The factor in brackets is at least $0.88$. Its odd perturbation preserves normalization and the second moment, which is two. Write $\Gz=1/(4\pi)$. The weighted squared moment is at most $(1+4h)^2\Gz$ and the gradient energy at most $[1+4h(1+k)]^2\Gz$. These follow from the triangle inequality and place the full box inside the smooth class on page 8.
+
+\Sub{Relate the measured moments to density error}
+Define $C(t)_{ij}$ and three matrices by
+\[
+ C(t)_{ij}=\tfrac12\left[e^{-t k^2(1-u_i^\top u_j)}
+                  -e^{-t k^2(1+u_i^\top u_j)}\right],
+ \qquad G=C(1),\quad H=\Gz C(1/2),\quad L=G^{-1}HG^{-1}.
+\]
+The Gaussian characteristic function gives $M_j=\E\sin(k u_j^\top X)$ and $M=G\beta$. Since $\phi^2/\Gz$ is a Gaussian of covariance $I/2$, the exact integrated squared error is $(\hat\beta-\beta)^\top H(\hat\beta-\beta)$. Orthogonal projection onto this affine span can only decrease error for any estimator. Projection onto the box in the $H$ metric has the same property.
+
+\Sub{Spend the calibration budget}
+In detector units a live reading is $Y=AX+b+\epsilon$, with independent Gaussian noise $\epsilon\sim N(0,\Sigma)$, $\Sigma\preceq sI$. Require $\opnorm{A-I}\le1-g$, $g=\sqrt{0.90}$. Independent acquisition flags are $F\sim{\rm Bernoulli}(p)$ with $p\ge p_0=0.99$. All parameters are stable. The nominal physical point has $A=\sqrt\eta I$ and $\Sigma=sI$.
+
+Use $m_0=0.05N$ zero controls for the sample mean $\hat b$ and covariance $\hat\Sigma$. Split $m_g=0.05N$ equally among $\pm5e_1,\pm5e_2$. Divide opposite live mean differences by ten to estimate columns of $A$. Project the estimate in Frobenius norm onto the stated matrix ball by clipping singular values of the deviation from $I$. Clip the control live fraction to $[p_0,1]$ to obtain $\hat p$. Use divisors of at least one for empty control groups.
+\Boxed{For the $n=0.9N$ science slots set $w_j=k\hat A^{-\top}u_j$ and $\hat\tau_j=w_j^\top\hat\Sigma w_j$. Compute
+\[
+ \hat M_j=\frac{\exp(\hat\tau_j/2)}{n\hat p}
+       \sum_{i=1}^n F_i\sin[w_j^\top(Y_i-\hat b)],\qquad
+ \hat\beta=\operatorname{proj}^{H}_{[-h,h]^4}(G^{-1}\hat M).
+\]
+Every missing reading contributes zero. All schedules return a density.}
+\Sub{How many draws are needed?}
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Scheduled slots & Pair upper in $10^{-6}$ & Independent lower in $10^{-6}$ & Reduction\\
+\midrule
+100,000 & 11.354 & 7.298 & Inconclusive\\
+400,000 & 2.837 & 2.937 & $3.46\%$\\
+500,000 & 2.269 & 2.450 & $7.40\%$\\
+1,000,000 & 1.1342 & 1.3385 & $15.27\%$\\
+10,000,000 & 0.11338 & 0.14603 & $22.36\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{All rows use $\eta=.931$ and the full four-coefficient family. Percentages use unrounded bounds. Overlapping bounds leave the comparison undecided.}
+
+\newpage
+\Sec{A limit for any independent squeezed input}
+{\small
+The competitor may choose any fresh single-mode squeezed Gaussian state, including its angle, based on its previous classical record. It may retain quantum outputs, measure them collectively and use independent ancillas. There is no entanglement with the signal at encoding and no coherent coupling of stored outputs into later probes. We even remove the energy ceiling, grant ideal calibration and supply all $N$ slots without erasures at the same optical loss. Known displacement offsets can be undone. A mixed Gaussian can be generated by randomly displacing a pure Gaussian. Revealing that randomness only helps the competitor.
+
+\Sub{Simulate each directional perturbation with one real observation}
+At $\beta=0$, in the probe's principal axes let $z=e^{-2r_s}\in(0,1]$. In units referred to the sample, the probe noise, the averaged output covariance and the physical determinant floor are
+\[
+ V=\frac{\diag(z,1/z)+\ell I}{4},\qquad C=I+V,\qquad q_*=\frac{1}{16\eta^2}.
+\]
+The floor follows from the commutator after rescaling both quadratures by $1/\sqrt\eta$. For the derivative in direction $\beta_j$, put $u=u_j$ in the same axes. At fixed $x=u^\top X$ the perpendicular component is standard normal along this submodel. The averaged output has mean $xu$ and covariance $C-uu^\top$.
+
+Define $d_u=(1-q_*/\det C)/(u^\top C^{-1}u)$. Since $C-uu^\top$ is physical, $d_u\ge1$. By the determinant lemma, $C-d_u uu^\top$ is positive with determinant $q_*$. Observe $T=x+N(0,d_u-1)$, then prepare a Gaussian state with mean $Tu$ and this last covariance. Averaging over the extra noise recovers the exact output. Thus no measurement can have more information about $\beta_j$ than $T$ at the origin.
+
+The posterior variance of $x$ is $\lambda(u)=1-1/d_u$ at the origin. The score of $T$ is $e^{-k^2\lambda(u)/2}\sin(kT/d_u)$. Its mean square is at most $\frac12 e^{-k^2\lambda(u)}$. This bounds each diagonal entry of the symmetric logarithmic derivative quantum Fisher matrix. The simulated observation can be different for each derivative.
+
+\Sub{Uniformity over squeezing and orientation}
+Write $c=1+\ell/4$. The eigenvalues of the quadratic form $\lambda(u)$ are
+\[
+ a=1-\left(c+z/4-\frac{4q_*z}{1+4cz}\right)^{-1},\qquad
+ b=1-\left(c+1/(4z)-\frac{4q_*}{4c+z}\right)^{-1}.
+\]
+For fixed $z$, the four-axis exponential sum is largest at alignment. Up to a common factor it is $\cosh(t\cos2\theta)+\cosh(t\sin2\theta)$ with $t=k^2(b-a)/2$. Expand in even powers and use $\cos^{2m}(2\theta)+\sin^{2m}(2\theta)\le1$ for $m\ge1$. Consequently
+\[
+ \tfrac14\sum_j e^{-k^2\lambda(u_j)}
+ \le \max_{0\le z\le1}\tfrac14(e^{-8a}+e^{-8b})^2 \le \alpha=0.189.
+\]
+On each of 2,048 equal intervals, minimize $a$ at $\ell/(4c)$ clipped to the interval and $b$ at the right endpoint, using $b(0)=1$. These extrema follow by differentiation. The largest cell bound is $0.18810042$. The code rounds up to $0.189$.
+
+\Sub{Why a single high-quality quadrature is insufficient}
+In the limit of strong independent squeezing, the aligned direction becomes very informative but its conjugate is blurred. Rotating the axis redistributes the information. The sum over the four specified perturbations remains bounded even if the strategy uses different angles on each event. This is why the proof can compare against more than a particular schedule of homodyne measurements.}
+\newpage
+\Sec{From information to finite-sample error}
+\Sub{Allow adaptive probes and arbitrary receivers}
+For any fixed measurement, outcome probabilities are affine in $\beta$. Their derivatives are constant and their values are at least $(1-4h)$ times the baseline probabilities. Thus each directional Fisher bound increases by at most $1/(1-4h)$. Taking the supremum over measurements bounds the corresponding quantum Fisher diagonal.
+
+Conditional on a classical history, the stored state and the next fresh output form a product. Their single-parameter quantum Fisher informations add. In a classical record with quantum memory the information equals that of the record plus the average conditional information. Processing cannot increase it. Induction therefore gives total information trace at most $2N\alpha/(1-4h)$, including collective readout.
+
+\Sub{A finite Bayes lower bound}
+Use independent priors $\pi_h(t)=h^{-1}\cos^2(\pi t/(2h))$ on $[-h,h]$. Each contributes $\pi^2/h^2$ Fisher information. If $S$ is the score of the joint prior and data, integration by parts gives $\E[(\hat\beta-\beta)S^\top]=I$ because the prior vanishes at both ends. Cauchy--Schwarz applied to $H^{1/2}(\hat\beta-\beta)$ and $S$ gives
+\Boxed{\centering$\displaystyle
+ R_{\rm I}^{\rm density}\ \ge\
+ \frac{(\tr\sqrt H)^2}{2N\alpha/(1-4h)+4\pi^2/h^2}
+ =1.3385238\,10^{-6}\quad(N=10^6).$}
+Here $R$ denotes the minimum worst-case expected loss within the allowed strategy class. The prior average already obeys the bound. No local unbiasedness or large-sample approximation is needed.
+
+\Sub{Four features of an arbitrary unknown distribution}
+Now score $\sum_j(\hat M_j-M_j)^2$ directly. The same prior on the subfamily gives a lower bound for the broad class. Replace $\tr\sqrt H$ by $\tr G$ since $\partial M/\partial\beta=G$. At $10^6$ slots the lower bound is $8.449329\,10^{-6}$.
+
+For this extension assume the gain, offset and Gaussian variance are known. The live probability is still learned from $0.1N$ control flags. With $T=k^2\vb$, use the sine estimator on page 3 after exact optical calibration. For each direction and each $X$, additive Gaussian noise gives
+\[
+ \E[\sin^2(k u_j^\top Y_{\rm B})\mid X]\le (1+e^{-2T})/2 .
+\]
+Conditional variance plus the squared error from estimating $p$ then gives
+\[
+ R_{\rm B}^{\rm features}\le
+ \frac{4\cosh T}{0.9N p_0^2}+
+ \frac{4p_0(1-p_0)}{0.1N p_0^2}
+ =7.476523\,10^{-6}.
+\]
+This bound uses only $|M_j|\le1$. It holds for arbitrary distributions, including ones with no density. The $11.51\%$ reduction concerns these four sine moments. Inferring the entire density requires additional control of the unmeasured frequencies.
+
+\newpage
+\Sec{Pay for the optical calibration}
+{\small
+For the four-coefficient density, the receiver estimates all nuisance quantities. The following calculation bounds the error of page 3 uniformly. Define
+\[
+ Q=.95,\quad j=\frac{g}{2-g},\quad d=k\sqrt{2-\sqrt2},\quad \Delta=\frac{2k(1-g)}g,\quad
+ T=\frac{k^2s}{g^2},\quad m=Qm_0-1,\quad J=\exp\!\left(\frac{T^2}{m-2T}\right).
+\]
+Let $\mathcal E$ mean at least fraction $Q$ live in every control group. With $D_0=D_{\rm KL}({\rm Bern}(Q)\Vert{\rm Bern}(p_0))$, the failure probability is bounded by $P_*=\exp(-m_0D_0)+4\exp(-m_gD_0/4)$. This event appears only in the proof.
+
+\Sub{Science noise}
+Write $z_i=A^\top w_i$. Then $\norm{z_i-ku_i}\le\Delta$, $\norm{z_i}\ge kj$ and $\norm{z_i\pm z_l}\ge jd$ for distinct directions. For $\chi(t)=\E e^{\ii t^\top X}$, its real part is $e^{-\norm t^2/2}$ and its imaginary part is a sum of four shifted Gaussian differences, each multiplied by $\beta_l/2$. The product-to-sum identities bound the diagonal and absolute off-diagonal second moments of the uncorrected sines by
+\[
+ D=\tfrac12[1+e^{-(2kj)^2/2}+4h e^{-(2kj-k)^2/2}],\qquad
+ O=e^{-(jd)^2/2}+4h .
+\]
+For $\tau_i=w_i^\top\Sigma w_i$ the conditional law of $\hat\tau_i$ is $\tau_i\chi^2_\nu/\nu$, $\nu\ge m$ on $\mathcal E$. Its moment generating function yields $\E e^{\hat\tau_i}\le Je^T$ and $\E|e^{(\hat\tau_i-\tau_i)/2}-1|^2\le JT^2/(m-2T)$. The latter uses Jensen for the first exponential moment and $e^x-1\le xe^x$. Cauchy--Schwarz covers pairs of estimated exponentials. Dropping the nonnegative squared mean gives
+\[
+ V_*=\frac{Je^T}{np_0^2}\left[D\tr L+O\sum_{i\ne l}|L_{il}|\right].
+\]
+
+\Sub{Error of the conditional mean}
+Set $C_*=e^{-(kj)^2/2}+h[1+3e^{-(d-\Delta)^2/2}]/2$. This bounds $|\chi(z_i)|$ by retaining the largest shifted Gaussian in each difference. Let $\delta_A^2=8s/(25 Qm_g)$, $\delta_b^2=T/(Qm_0)$ and $\delta_p^2=p_0(1-p_0)/(m_0+m_g)$. For each component, telescope the gain, offset, live fraction and covariance errors. Their root mean square contributions on $\mathcal E$ are at most
+\[
+ b_A=4h e^{-1/2}k\delta_A/g,\quad
+ b_b=\delta_b e^{-(kj)^2/2}+\sqrt3 h\delta_b^2,\quad
+ b_p=C_*\delta_p/p_0,\quad b_\Sigma=\frac{C_*T}{p_0}\sqrt{\frac{J}{m-2T}}.
+\]
+The imaginary part has gradient bounded by $4h e^{-1/2}$. The phase error $o$ from the zero mean estimate has conditional variance at most $\delta_b^2$. Use $|1-\cos o|\le o^2/2$, $|\Im\chi|\le2h$ and the Gaussian fourth moment. Both projections contract estimation errors. With the box diameter covering all failures,
+\Boxed{\centering$\displaystyle R_{\rm B}^{\rm density}\le
+ V_*+4\lambda_{\max}(L)(b_A+b_b+b_p+b_\Sigma)^2
+ +16h^2\lambda_{\max}(H)P_* . $}
+At $10^6$ slots the three terms are $1.073079\,10^{-6}$, $6.10314\,10^{-8}$ and below $2\,10^{-227}$.
+
+\Sub{Effect of identical losses on both strategies}
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Transmission & $\alpha$ & Pair upper in $10^{-6}$ & Independent lower in $10^{-6}$ & Reduction\\
+\midrule
+$90.0\%$ & .165 & 1.4746 & 1.5128 & $2.52\%$\\
+$92.0\%$ & .180 & 1.2453 & 1.3989 & $10.98\%$\\
+$93.1\%$ & .189 & 1.1342 & 1.3385 & $15.27\%$\\
+$95.0\%$ & .204 & 0.9639 & 1.2486 & $22.80\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{For each row recompute $s=(\eta/19+1-\eta)/2$ and the information bound at the new transmission, with $N=10^6$. The gain uncertainty set stays fixed. The percentages use unrounded bounds.}}
+
+\newpage
+\Sec{What the simulations verified}
+\Sub{The earlier sign challenge is too easy}
+For a fair hidden sign $S$, set $f_S=\phi[1+S a\sin(k_s x_1)]$ with $k_s=8.4643$ and $a^2=17/(1+k_s^2)$. Each block has 5,000 zero controls, 5,000 gain diagnostics and 90,000 science slots. Align the independent squeezer with the first axis. The raw sign statistic is $n^{-1}\sum_i F_i\sin[k_s(Y_i-\hat b_1)]$, so the gain estimate need not enter it.
+
+Put $d_s=k_s(1-g)$, $c_0=0.25$ and $\ssq=\eta\vi$. If the phase offset error is at most $c_0$, the signed mean is bounded below using the shifted Gaussian characteristic function by
+\[
+ \mu_*=\tfrac12 p_0a e^{-\ssq k_s^2/2}\cos(c_0)
+ \left[e^{-d_s^2/2}-e^{-(2k_s-d_s)^2/2}\right]-e^{-(k_s-d_s)^2/2}>0.0903 .
+\]
+The last term bounds the Gaussian background. A Gaussian tail for the offset, the live-count bound and Hoeffding for the science average give
+\[
+ \Pr(\text{wrong sign})\le
+ 2e^{-c_0^2 Qm_0/(2k_s^2\ssq)}+e^{-m_0D_0}+e^{-n\mu_*^2/2}<2.2\,10^{-38}.
+\]
+The simulated independent receiver got \textbf{40 of 40} signs right with 40,062 missing slots in four million. A threshold of 38 correct signs cannot distinguish the two physical resources.
+
+\Sub{A matched simulation of the new density challenge}
+The two strategies each received 48 schedules of one million slots with the same hidden draws and science flags. The test point was $\beta=(.020,-.018,.014,.009)$, $A=\sqrt\eta\,R(.006)$ with $R$ a planar rotation in radians, $b=(.011,-.014)$ and $p=.99$. Draw $Z\sim\phi$ and return $Z$ with probability $[1+\sum_j\beta_j\sin(k u_j^\top Z)]/2$, otherwise return $-Z$. This generates $f_\beta$ without keeping or rejecting selected samples.
+
+The independent comparison cycled through four directions, allocating one quarter of science slots to each. It spent two scalar shots per calibration vector. The pair used all four moments of each joint science reading. Both estimates were projected in the $H$ metric.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Receiver & Missing slots & Mean error in $10^{-6}$ & Monte Carlo SE in $10^{-6}$\\
+\midrule
+Interacting pair & 480,056 & 0.779 & 0.086\\
+Independent cycle & 480,125 & 2.395 & 0.213\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Boxed{This comparison is at one density against one feasible independent schedule. The minimax guarantee instead follows from the information bound and the uniform error analysis. The numerical experiment used simulated Gaussian homodyne statistics. No laboratory data were collected.}
+\Sub{Independent numerical checks}
+With 500,000 Gaussian draws the estimated input-referred Bell variances were $0.06327$ and $0.06324$. The independent variance was $0.02541$. For 5,000 randomized squeezing settings and orientations, the conditional state construction on page 4 gave a maximum determinant discrepancy below $5\,10^{-12}$. Those spot checks supplement the uniform interval bound.
+
+\newpage
+\Sec{When a sharper projection wins}
+{\small
+Return to the two-dimensional nonparametric density class with
+\[
+ \int\norm{\nabla f}^2\le R^2=9.5\Gz,\qquad
+ \int\norm{x}^2 f^2\le B=2\Gz,\qquad \int\norm{x}^2f\le2 .
+\]
+Use worst-case mean integrated squared error. A high-frequency perturbation can survive in one well-squeezed projection after it has become difficult to see in the joint Bell record.
+
+\Sub{A lower bound for every decoder of the fixed Bell measurement}
+Use $f_\pm=\phi[1\pm a\sin(kx_1)]$ with $k\ge4$ and $a^2=17/(1+k^2)$. The second moment is two, the weighted squared moment is at most $2\Gz$ and the gradient energy is $\Gz[1+a^2(k^2+1-e^{-k^2})/2]$. Give this receiver all $N$ events with exact calibration and no erasures. The second coordinate is uninformative for this pair.
+
+For additive noise variance $v$ on the first coordinate, the likelihood ratios relative to the null are $1\pm b\sin(ky/(1+v))$, where $b^2=a^2 e^{-k^2v/(1+v)}$. Rationalizing $1-\sqrt{1-x}$ and using $\E\sin^2\le1/2$ under the Gaussian null gives the one-event affinity lower bound $A_*=1-b^2/[2(1+\sqrt{1-b^2})]$. For joint record densities $P,Q$ the equal-prior integrated Bayes loss is $\norm{f_+-f_-}_2^2/4$ times $\int 2PQ/(P+Q)$. By Cauchy--Schwarz this integral is at least $(\int\sqrt{PQ})^2$. Affinity multiplies, so
+\[
+ R_{\rm B}\ge \tfrac12\Gz a^2(1-e^{-k^2})A_*^{2N},\qquad v=\vb .
+\]
+\Boxed{With $N=10^{10}$ and $k=19.3826$ this is $0.0017207168$. Page 9 constructs an independent estimator whose risk is at most $0.00159566$. The independent strategy wins by at least $7.2\%$. This is a bound evaluated analytically at a large finite budget. The simulation on page 7 used smaller schedules.}
+
+\Sub{Can another measurement on the same pairs recover the asymptotic lead?}
+For these two densities integrate out $X_2$. Before the unknown $X_1$ shift, write the two-mode quadrature covariance in $q$ and $p$ blocks as
+\[
+ V_q=\tfrac14\begin{pmatrix}a_0&b_0\\ b_0&a_0\end{pmatrix},\qquad
+ V_p=\tfrac14\begin{pmatrix}a_0+4\eta&-b_0\\ -b_0&a_0\end{pmatrix},
+ \quad a_0=1-\eta+\eta\cosh(2r),\quad b_0=\eta\sinh(2r).
+\]
+With $D=V_q-V_p^{-1}/16$ let $v_*=(D_{11}-D_{12}^2/D_{22})/\eta=0.03331466$. The covariance with $V_q$ replaced by $V_q-\eta v_*e_1e_1^\top$ is physical by the Schur complement. Given $X_1+N(0,v_*)$, shift this Gaussian state by $\sqrt\eta$ times that observation in $q_a$. This simulates the entire pair, even for a collective receiver.
+
+Use the lower bound above with $v=v_*$ and $k^2=(1+v_*)\log N/v_*$. Then $A_*^{2N}\to1$ and $\liminf(\log N)R_{\rm pair}/\Gz\ge8.5v_* /(1+v_*)=0.27404$. Page 9 gives an independent upper constant $0.23044$. This statement concerns the specified fixed input pair. Other entangled designs remain open.
+
+\Sub{Why the two finite results can coexist}
+A minimax comparison on a four-dimensional subfamily does not order the minimax risks over its much larger parent class. At fixed resolution the joint readout provides four features per event. As the target resolution increases, the cost of removing Gaussian noise grows exponentially in the squared frequency. The lower noise of an independent projection can eventually outweigh the cost of covering many directions.}
+
+\newpage
+\Sec{An independent estimator for the broad class}
+{\small
+Use $b_D(x)=3[1-\norm x^2/8]_+^2/(8\pi)$ as a radial center. Its second moment is two and $\norm{\nabla b_D}_2^2=0.75\Gz$. Globally $-\Delta b_D\ge3(1-\norm x^2/4)/(8\pi)$ and the boundary normal derivative vanishes. Integration by parts gives $\norm{\nabla(f-b_D)}_2^2\le R_c^2=8.75\Gz$. Also $\norm f_2\le M=(2\sqrt{\Gz}R)^{1/2}$ by splitting the Fourier integral at an optimized radius and using $|\chi|\le1$.
+
+\Sub{One scalar per science event}
+Use the controls from page 3 with two separately flagged scalar exposures along the two axes per known vector. This gives $m_0=m_g=N/40$ vectors, costing $0.1N$ slots. Both exposures must be live to form a control vector. All flags enter $\hat p$. For $U$ uniform on the unit circle choose the squeeze and homodyne direction $\hat A^{-\top}U/\norm{\hat A^{-\top}U}$ before sensing. Rescale the reading by the denominator and subtract $U^\top\hat A^{-1}\hat b$ to obtain $Z$. This realizes the projected observation for isotropic raw noise $\ssq I$ with phase control relative to the local oscillator.
+
+At radius $\rho$ expand the characteristic function in real circle harmonics orthonormal under uniform probability. For each degree $l$ multiply its basis function at $U$ by
+\[
+ \frac{F}{\hat p}\exp\!\left(\tfrac{\rho^2}2 U^\top\hat A^{-1}\hat\Sigma\hat A^{-\top}U\right)
+ \begin{cases}\cos(\rho Z),&l\text{ even},\\ \ii\sin(\rho Z),&l\text{ odd}.\end{cases}
+\]
+Average over the $n=0.9N$ slots. Subtract the transform of $b_D$ at degree zero, taper each coefficient by $w_l=[1-\sqrt{(\rho/K)^2+(l/(D\rho))^2}]_+$ and restore the center. At zero use $w_0=1$ and the others zero. Invert with factor $(2\pi)^{-2}$ and project onto the closed convex density class in $L^2$. Plancherel bounds the squared taper bias by $R_c^2/K^2+B/D^2$ since the angular derivative divided by $\rho$ is part of the Fourier gradient.
+
+\Sub{The error budget}
+Set $v=\ssq/g^2$, $T=vK^2$ and use $m,J,j$ from page 6 at the new counts. Replace $p_0$ by $p_0^2$ only in the Chernoff divergence for the paired controls. For the four calibration errors define
+\[
+ C_A=\frac{K\sqrt B}{4jg}\sqrt{\frac{8\ssq}{25 Qm_g}},\quad
+ C_b=\frac{R}{j^2g}\sqrt{\frac{2\ssq}{Qm_0}},\quad
+ C_p=\frac{M\delta_p}{p_0j},\quad
+ C_\Sigma=\frac{vKR}{4p_0j^2}\sqrt{\frac{J}{m-2T}} .
+\]
+Here $\delta_p$ from page 6 conservatively uses vector counts. Let $W$ be the larger of the even and odd sums of $w_l^2$, with multiplicity one for $l=0$ and two otherwise. Then
+\[
+ R_{\rm I}\le\left(\sqrt{R_c^2/K^2+B/D^2}+\sum C_i\right)^2+
+ \frac{J}{2\pi n p_0^2}\int_0^K\rho e^{v\rho^2}W(\rho)\,\dd\rho+4M^2P_*.
+\]
+Page 10 gives the verification. For $K=22.262$, $D=50.20$, $N=10^{10}$ the integral term is below $0.000124125$. Asymptotically take $K^2=c\log N/v$, $0<c<1$, $D=K\log N$. Variance is $N^{c-1}$ times at most a polynomial in $\log N$. Letting $c$ tend to one gives $\limsup(\log N)R_{\rm I}/\Gz\le8.75v=0.23043\ldots$.
+
+\Sub{Finite budgets for the full smooth class}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$N$ & $k$ & $K$ & $D$ & Independent upper & Bell lower\\
+\midrule
+$10^6$ & 14 & 14.45 & 16 & .005320 & .002384\\
+$10^7$ & 15.5 & 16.7 & 23 & .003465 & .002265\\
+$10^{10}$ & 19.3826 & 22.262 & 50.20 & .001596 & .001720\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{These are feasible settings. Only the last row has separated bounds. The lower bound applies to all postprocessing of the specified joint readout.}}
+
+\newpage
+\Sec{Verification and a blinded experiment}
+{\small
+\Sub{Check the reverse comparison}
+On the path $\hat A^{-1}[(1-t)\hat A+tA]$ the least singular value is at least $j$. Integrating the Fourier gradient along the path, changing variables and using $\rho w_0\le K/4$ gives $C_A$. The offset phase contributes at most $\rho\norm{\hat A^{-1}(b-\hat b)}$. Changing variables for the frequency-weighted norm gives $C_b$. The transformed density norm is bounded by $M/j$, giving $C_p$. The covariance moment inequality on page 6 with $\tau\le v\rho^2$ and $\rho w_0\le K/4$ gives $C_\Sigma$. Every angular multiplier has modulus at most $w_0$. The sum of squares of normalized harmonics in a degree is its multiplicity. Applying $\cos^2+\sin^2=1$ gives the variance factor $W$.
+
+In 8,192 radial cells, bound each $w_l^2$ by its maximum at $\sqrt{lK/D}$ clipped to the cell, taking the left endpoint for $l=0$. Only $l\le KD/2$ contribute. Integrate $\rho e^{v\rho^2}$ exactly per cell. The upper bounds at 512, 2,048 and 8,192 cells are $0.00159837$, $0.00159620$ and $0.00159566$ after rounding up. These use floating-point arithmetic and analytical cell maxima.
+
+\Sub{How to run a test against independent squeezing}
+For each new block draw the four hidden amplitudes independently from page 5's prior. Generate the source behind an isolated, single displacement port. Commit the estimated coefficients after exactly $10^6$ slots before revealing any truth. Each block receives a new independent challenge. Use the loss
+\[
+ X_i=\min\{B_*,(\hat\beta_i-\beta_i)^\top H(\hat\beta_i-\beta_i)\},\qquad B_*=30\,10^{-6}.
+\]
+Every block receives a score. To bound this capped loss, repeat the integration by parts on page 5 using $d=H^{1/2}(\hat\beta-\beta)$ projected onto the ball of radius $\sqrt{B_*}$. Its Jacobian in $d$ equals the identity inside and is positive semidefinite outside. The score correlation is therefore at least $\tr\sqrt H(1-\E X_i/B_*)$. If $L_0$ is the page 5 density lower bound, then $x=\E X_i$ obeys $x\ge L_0(1-x/B_*)^2$. Solving gives $x\ge1.2309349\,10^{-6}$ to displayed precision.
+
+\Boxed{Use $L_*=1.2309\,10^{-6}$ and start at one. Multiply the running score by $(2B_*-X_i)/(2B_*-L_*)$ after every block. A predeclared pass is reaching 20. The conditional mean factor for independent probes is at most one, so the probability of ever passing is at most $5\%$ by the nonnegative supermartingale inequality.}
+The million-slot bound is an expected-risk statement. It does not give a one-block significance test or guarantee a particular number of blocks to pass. Keep the source secret, the photon flux and gain calibrated, and the erasure process independent. Phase drift, excess anti-squeezing, correlated records and signal leakage require new analysis.
+
+\Sub{Physical and statistical precedents}
+\href{https://doi.org/10.1038/s41534-021-00486-z}{Zander and Schnabel (2021)} demonstrated simultaneous displacement tracking at 10 dB. \href{https://arxiv.org/abs/2003.07095}{Assad et al. (2020)} and \href{https://arxiv.org/abs/1702.02271}{Bradshaw et al. (2017)} treat conjugate displacement estimation. \href{https://arxiv.org/abs/1110.3234}{Weedbrook et al. (2012)} review Gaussian covariance methods. \href{https://arxiv.org/abs/quant-ph/9808009}{Barndorff-Nielsen and Gill (2000)} discuss measurement Fisher information. The density bounds and proposed challenge here are separate calculations.}
+\end{document}

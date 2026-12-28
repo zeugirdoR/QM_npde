@@ -1,0 +1,218 @@
+% Companion to complex_droplet.py, prepared as a separate research note.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{array,tikz}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{accent}{HTML}{05645F}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Complex Droplet paths and the cost of density estimation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE \quad / \quad COMPLEX PATHS}
+\fancyhead[R]{\small\sffamily\color{ink}20 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \quad / \quad Quantum queries and statistical error}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.085}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\G}{\delta G_{UU}}
+\newcommand{\E}{\mathcal E}
+\begin{document}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\definecolor{warm}{HTML}{AD5126}
+\Sec{Complex Droplet paths and density estimation}
+\textbf{The result depends on how the observations are accessed.} A three-step quantum walk implements a complex, nonseparable Droplet estimator and uses all outcomes. It reduces exactly to a short classical convolution. With a reversible sampling circuit and its inverse, a separate quantum algorithm recovers a complete classical estimate of a one-dimensional Lipschitz density using $\widetilde O(\epsilon^{-2})$ queries. Ordinary independent observations require $\Theta(\epsilon^{-3})$ samples at the same $L^1$ accuracy. A classical data file still needs enough observations to capture that information.
+
+\Sub{1 \quad What changes from the pairing experiment?}
+The \href{https://arxiv.org/pdf/physics/9712041\#page=6}{1997 QM proposal} sums over pairings. The earlier optical design obtains its conditional law by requiring exactly one photon in each of $n$ training modes. Page 2 proves that any Gaussian state before counting, with any relative phases, obeys
+\[
+ \Prob(\text{one photon in every specified training mode})
+ \ \le\ \left(\frac{3\sqrt3}{2\pi}\right)^n .
+\]
+At 100 training modes even this upper bound is $5.63\times10^{-9}$. We therefore change the estimator. Each observation initiates a \href{https://arxiv.org/abs/quant-ph/0012090}{coined quantum walk}. Paths of that observation interfere, and distinct observations contribute as an empirical mixture. The proof and the simulations below apply to this new estimator. They do not implement the original hafnian law.
+
+\Sub{2 \quad Derive the three-direction amplitude}
+The self-dual Droplet with unit prior and quadratic discrepancy gives the root $a_R(d)=[1-d^2/R^2]_+$. Take the direction labels $-1,0,1$ as a three-cycle. Its graph distance is zero for equal labels and one otherwise. With $R=2$ the stay and change weights are $1$ and $3/4$. Normalize each column and choose a common phase for direction changes. This symmetric design gives
+\begin{equation}
+ C=\frac{1}{\sqrt{34}}
+ \begin{pmatrix}4&3z&3z\\3z&4&3z\\3z&3z&4\end{pmatrix},
+ \qquad |z|=1,\qquad
+ (C^\dagger C)_{12}=\frac{24\operatorname{Re} z+9}{34}.
+\end{equation}
+Thus unitarity fixes $z=(-3\pm i\sqrt{55})/8$ within this design. We use the plus sign. The radius, three directions and optical symmetry are choices. Ignorance minimization supplies the magnitudes. The cross ratio $C_{11}C_{22}/(C_{12}C_{21})=16/(9z^2)$ is nonreal and unchanged by separate input and output phase choices. No such rephasing makes this matrix real. The phase genuinely couples consecutive direction labels.
+
+\newpage
+\Sec{Why Gaussian postselection stays expensive}
+\Sub{3 \quad A bound that allows correlated modes}
+Trace out all query ports before asking for one photon per training mode. The reduced state $\rho$ is Gaussian. In vacuum-variance-one units, the single-photon quadrature wavefunction is $x$ times the vacuum wavefunction. Its probability density is $p_1(x)=x^2\varphi(x)$ for the standard normal density $\varphi$. Simultaneous position quadratures of a Gaussian state have a multivariate normal density $q$ as reviewed by \href{https://arxiv.org/pdf/1110.3234\#page=12}{Weedbrook et al., Sec.~II.E}.
+
+Positivity gives $|\rho(x,y)|\le \sqrt{q(x)q(y)}$, by Cauchy--Schwarz applied to a purification. Inserting the product single-photon wavefunction yields
+\[
+ \langle1^{\otimes n}|\rho|1^{\otimes n}\rangle
+ \le \left(\int\sqrt{q(x)\prod_{i=1}^n p_1(x_i)}\,\dd^n x\right)^2
+ \le c^n,\quad c=\sup_{\mu\in\mathbb R,\,u>0}
+ \left(\int\sqrt{p_1(x)\varphi_{\mu,u}(x)}\,\dd x\right)^2 .
+\]
+Here $\mu$ ranges over the real line and $u$ is the variance. The final bound follows by integrating one coordinate at a time. Its conditional law given the preceding coordinates is Gaussian with some mean and variance. Each integration of the affinity costs at most $\sqrt c$. Independence of the training modes is unnecessary.
+
+\Sub{4 \quad Compute the one-dimensional supremum}
+Let $t=|\mu|/\sqrt{2u(1+u)}$ and $F(t)=\Exp|Z+t|$ for $Z\sim N(0,1)$. Completing the square in the product of Gaussian roots makes the squared affinity
+\[
+ \frac{4u^{3/2}}{(1+u)^2}\,e^{-ut^2}F(t)^2 .
+\]
+For $u\ge1$, $F'(t)=2\int_0^t\varphi(x)\,\dd x\le t F(0)\le t F(t)$. The expression is maximal at $t=0$. Since $F(0)^2=2/\pi$, maximizing over $u$ gives $u=3$ and $c=3\sqrt3/(2\pi)$ on this range.
+
+For $0<u<1$, write $X=Z+t$. The conditional mean of $\operatorname{sign}X$ given $|X|=r$ is $\tanh(tr)$, an increasing function of $r$. Nonnegative covariance gives $F(t)F'(t)\le\Exp X=t$. Thus $F(t)^2\le 2/\pi+t^2$. Maximizing over $t^2$ bounds the expression by
+\[
+ \frac{4\sqrt u}{(1+u)^2}e^{2u/\pi-1}\le e^{2/\pi-1}<\frac{3\sqrt3}{2\pi}.
+\]
+The log derivative is $(u-1)^2/[2u(1+u)]+2/\pi-1/2>0$. The bound holds per preparation under Gaussian loss, displacement and squeezing. It need not be tight for photon counting. It excludes no design that changes the accepted pattern or uses non-Gaussian resources.
+
+\newpage
+\Sec{All outcomes contribute to the density}
+\Sub{5 \quad Construct the path sum}
+Divide the unit circle into $K\ge7$ equal bins. Start at observation bin $j$ with internal direction zero. Each of three steps applies $C$, then $S|j,v\rangle=|j+v\bmod K,v\rangle$. As $S$ is a permutation, $W=S(I\otimes C)$ is unitary. The amplitude for displacement $r$ and final direction $v$ is
+\[
+ A_{r,v}=\sum_{\substack{a,b\in\{-1,0,1\}\\a+b+v=r}} C_{vb}C_{ba}C_{a0},
+ \qquad w_r=\sum_v |A_{r,v}|^2 .
+\]
+The indices in the last formula denote direction labels. Paths ending in the same state add before squaring. Distinct final directions are summed as probabilities. No path record is measured along the way. For example $A_{0,0}=(64+54z^3)/34^{3/2}$. Expanding all 27 paths gives
+\begin{equation}
+ \boxed{\quad w_{-3:3}=\frac{(2304,2466,6921,15922,6921,2466,2304)}{39304}.\quad}
+\end{equation}
+These integers sum to $39304$. The normalization is exact. With an empirical bin vector $\widehat p$, define $q_j=\sum_r w_r\widehat p_{j-r}$ and report the height $\widehat f(x)=K q_j$ for $x$ in bin $j$. Drawing a uniform point inside the measured bin gives a continuous sample.
+
+\begin{center}
+\begin{tikzpicture}[x=1.52cm,y=5.3cm,font=\footnotesize\sffamily]
+\foreach \j/\c/\d in {-3/0.0586200/0.0586200,-2/0.0627417/0.1101415,-1/0.1760889/0.2090627,0/0.4050987/0.2443517,1/0.1760889/0.2090627,2/0.0627417/0.1101415,3/0.0586200/0.0586200}{
+ \fill[accent] (\j-.28,0) rectangle (\j-.02,{\c});
+ \fill[warm!75] (\j+.02,0) rectangle (\j+.28,{\d});
+ \node[below,ink] at (\j,0) {$\j$};}
+\draw[ink!60] (-3.5,0)--(3.5,0);
+\foreach \y/\lab in {.2/20,.4/40}{
+ \draw[ink!35,densely dotted] (-3.5,\y)--(3.5,\y);
+ \node[left,ink] at (-3.5,\y){\lab\%};}
+\node[ink] at (0,-.13){Displacement in bins};
+\fill[accent] (-2.2,.495) rectangle (-1.99,.535);
+\node[anchor=west,ink] at (-1.92,.515){Coherent};
+\fill[warm!75] (.28,.495) rectangle (.49,.535);
+\node[anchor=west,ink] at (.56,.515){Dephased};
+\end{tikzpicture}
+\end{center}
+
+\Sub{6 \quad Verify that the phases matter}
+The return probability is $40.51\%$. Measuring or fully dephasing the direction at every step gives $24.44\%$. Replacing just the final coin by its complex conjugate gives $17.84\%$ while every transition magnitude stays fixed. All three calculations keep every output.
+
+Once (2) is known, a classical computer obtains exactly the same distribution in $O(N+K)$ time by counting $N$ observations and applying seven shifts. A single classical draw needs only a random observation and an independent draw from (2). The phase-sensitive path sum alone therefore offers no sampling advantage.
+
+\newpage
+\Sec{What accuracy can this estimator achieve?}
+\Sub{7 \quad Bound the error for an unknown density}
+Assume independent observations from a periodic $L$-Lipschitz density $f$ on $[0,1)$. Let $p$ denote true bin probabilities, $\widehat p$ the histogram frequencies from $N$ observations, and $D$ the probability convolution in (2). Write $F_K(p)$ for the histogram with heights $Kp_j$. Then
+\[
+ \Exp\|F_K(D\widehat p)-f\|_1
+ \le \sqrt{K/N}+\frac{L}{K}\left(1+\sum_r |r| w_r\right)
+ \le \sqrt{K/N}+4L/K.
+\]
+Indeed $\Exp\|\widehat p-p\|_1\le\sum_j\sqrt{p_j(1-p_j)/N}\le\sqrt{K/N}$. Convolution contracts $\ell^1$. The ordinary histogram bias is at most $L/K$, and translating $f$ by $r/K$ changes its $L^1$ norm of error by at most $L|r|/K$. On an interval one can reflect the data onto a circle of twice the length and fold the output back. This avoids wrapping one endpoint directly to the other.
+
+At fixed $L>0$, taking $K$ of order $N^{1/3}$ gives the one-dimensional $O(N^{-1/3})$ rate. More generally $K\to\infty$ and $K/N\to0$ yield $L^1$ consistency for every integrable density on the circle, by histogram approximation and continuity of translations in $L^1$.
+
+\Sub{8 \quad Check statistical accuracy independently of readout}
+We drew 300 multinomial histograms per row from the exact bin probabilities of
+\[
+ f(x)=1+0.45\cos(2\pi x)+0.25\sin(4\pi x).
+\]
+We used $K=4N^{1/3}$. Entries are mean integrated absolute errors with 64 integration subcells per bin. The biweight uses the normalized weights $[1-(r/3.5)^2]_+^2$ at the same seven offsets. Each method sees the same histograms. No quantum readout error is included.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$N$ & $K$ & Histogram & Dephased & Coherent & Biweight\\
+\midrule
+512 & 32 & .19522 & .08040 & .09288 & .08455\\
+4,096 & 64 & .09862 & .04161 & .04823 & .04435\\
+32,768 & 128 & .04900 & .02069 & .02401 & .02208\\
+262,144 & 256 & .02454 & .01064 & .01225 & .01133\\
+\bottomrule
+\end{tabular}
+\end{center}
+In this example the coherent estimator improves upon a raw histogram, while both the dephased and ordinary biweight smoothers have lower error. The script reports standard errors. The experiment tests one density and one bandwidth rule. It provides no universal ranking of statistical performance.
+
+\newpage
+\Sec{Where the quantum query advantage enters}
+\Sub{9 \quad Specify the resource and the output}
+The task is to return a \emph{classical list} of bin probabilities defining an $L^1$ density estimate with error at most $\epsilon$ and success probability at least $2/3$. We count calls to a source. An ordinary call returns a sample. A coherent call applies a unitary $U$ whose designated register has that sample distribution when measured. Other registers may contain arbitrary workspace. Controlled $U$ and $U^\dagger$ must also be available.
+
+A concrete common input is a large unstructured table of observations. A classical query reads a chosen row. A coherent query XORs the bin of row $i$ into a target register, even on a superposition of addresses $i$. Prepare the uniform address state, apply this lookup and retain the address while applying $W^3$ to the bin and direction. The output bin distribution is exactly $D\widehat p$. The adjoint reverses these operations. No measurement of a particular address, path or direction is required.
+
+\Sub{10 \quad Recover all the bin probabilities}
+For a $K$-outcome probability oracle, \href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol197-tqc2021/LIPIcs.TQC.2021.9/LIPIcs.TQC.2021.9.pdf\#page=7}{van Apeldoorn, Corollary 10}, gives a classical vector with $\ell^1$ error $\delta$ using $\widetilde O(K/\delta)$ coherent queries, including inverses. A projection to a probability vector costs at most a constant in accuracy. A bin vector error of $\delta$ produces exactly the same $L^1$ error between its piecewise constant density and the target histogram. The tilde suppresses logarithms.
+
+For a direct population sampler take $K\ge\max(7,12L/\epsilon)$, rounded up, and $\delta=\epsilon/3$. For a table of independent observations there is also sampling error. With $N\ge324K/\epsilon^2$, Markov's inequality makes $\|\widehat p-p\|_1\le\epsilon/3$ with probability at least $5/6$. Choose oracle estimation success at least $5/6$. A union bound and page 4 now give, at fixed $L>0$,
+\begin{equation}
+ \boxed{\quad \|\widetilde f-f\|_1\le\epsilon,\quad
+       Q_{\rm coherent}=\widetilde O(\epsilon^{-2}),\qquad
+       N_{\rm table}=O(\epsilon^{-3})\text{ sufficient}.\quad}
+\end{equation}
+
+The table still embodies the ordinary statistical information requirement. Building it and providing coherent memory access can cost at least one full data pass. Controlled circuit depth, error correction, memory and the $K$ output values are real costs. Equation (3) compares source calls only. Even the identity filter can use the same readout. Its advantage comes from reversible access and amplitude estimation, independent of the nonseparable phase.
+
+\newpage
+\Sec{Why ordinary samples need more queries}
+\Sub{11 \quad A lower bound for the same density task}
+This argument uses continuous densities, so the comparison does not rely on a fixed list of isolated point masses. Define the difference of two compact Droplet profiles,
+\[
+ g(t)=[1-16(t-1/4)^2]_+^2-[1-16(t-3/4)^2]_+^2.
+\]
+It vanishes outside $[0,1]$, has zero integral, $\|g\|_\infty\le1$, $\|g'\|_\infty<7$, and $G=\int|g|=8/15$. For $m$ equal cells, independent signs $\sigma_j\in\{-1,1\}$ and fixed $a=\min(1/8,L/8)>0$, consider
+\[
+ f_\sigma(x)=1+\frac{a}{m}\sum_{j=0}^{m-1}\sigma_j g(mx-j).
+\]
+Each is a positive, periodic $L$-Lipschitz probability density. Within cell $j$, the two possible shapes have $L^1$ distance $2aG/m^2$. Decode the sign by choosing the closer local shape to an arbitrary proposed density. Every mistake costs at least $aG/m^2$ of integrated error.
+
+\Sub{12 \quad Bound how much a sample can reveal}
+Two densities differing at one sign have one-draw relative entropy at most $8a^2/m^3$. Indeed their difference has size at most $2a/m$ on length $1/m$, both are at least $1/2$, and the relative entropy is bounded by the chi-squared divergence. After $s$ independent samples, Pinsker's inequality gives total variation at most $2a\sqrt{s/m^3}$. For $s\le m^3/(256a^2)$ this is at most $1/8$.
+
+Even if every other sign were revealed, the average probability of guessing the remaining fair sign incorrectly would be at least $(1-1/8)/2=7/16$. Summing this bound gives at least $7m/16$ expected errors. Conversely let $m=\lfloor aG/(16\epsilon)\rfloor$ for sufficiently small $\epsilon$. An estimator reaching $L^1$ error $\epsilon$ with probability $2/3$ on every density would make at most $m/16$ mistakes on success and at most $m$ otherwise. This is at most $3m/8$ expected mistakes, a contradiction. Thus
+\[
+ \boxed{\quad Q_{\rm classical}=\Omega(\epsilon^{-3}) .\quad}
+\]
+The ordinary histogram upper bound on page 4 matches this order. A classical algorithm querying a table of independent randomly ordered rows sees independent samples at fresh addresses. Repeated addresses add no information. The lower bound therefore covers adaptive classical lookups too, provided the table is supplied without a precomputed index or summary. A histogram available as input changes the problem for both machines.
+
+\newpage
+\Sec{Verify precision and count every source call}
+\Sub{13 \quad A direct implementation with separate bin estimates}
+For a bin of mass $q_j$, ordinary amplitude estimation with phase grid $M$ has error at most $2\pi\sqrt{q_j(1-q_j)}/M+\pi^2/M^2$ with probability at least $8/\pi^2$, by \href{https://arxiv.org/pdf/quant-ph/0005055\#page=19}{Brassard et al., Theorem 12}. Repeating and taking medians $O(\log K)$ times makes the bounds simultaneous with high probability. Summing gives $2\pi\sqrt K/M+K\pi^2/M^2$ before normalization. Hence a simpler circuit uses $\widetilde O(K^{3/2}/\delta)$ calls for $\ell^1$ accuracy $\delta$. For $K\asymp\epsilon^{-1}$ this is $\widetilde O(\epsilon^{-5/2})$. Page 5 uses the stronger multidimensional theorem.
+
+\Sub{14 \quad Simulate both sides at equal query budgets}
+At $K=16$ the target is the exact smoothed bin vector of the test density on page 4. We isolate readout error from histogram bias. The classical method draws input labels and applies the exact seven shifts. The quantum method takes nine independent phase estimates per bin, uses their median and normalizes. Each phase estimate uses one initial preparation and $M-1$ Grover iterates costing two source calls each. The budget is $9K(2M-1)$ for both sides. Every measurement is used. Entries are mean $\ell^1$ errors over 500 simulated trials.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$M$ & Calls & Classical sampling & Binwise quantum estimate\\
+\midrule
+32 & 9,072 & .013737 & .160982\\
+128 & 36,720 & .006648 & .051791\\
+512 & 147,312 & .003449 & .011035\\
+2,048 & 589,680 & .001685 & .003384\\
+8,192 & 2,359,152 & .000860 & .000539\\
+32,768 & 9,437,040 & .000421 & .000156\\
+\bottomrule
+\end{tabular}
+\end{center}
+The observed crossover depends on the chosen probabilities, phase grid, estimator and implementation. It is neither a universal threshold nor a timing measurement. The multidimensional algorithm was used as an analytical bound only.
+
+\Sub{15 \quad Reproduction and decision}
+{\small Run \texttt{python3 complex\_droplet.py} with NumPy. The script checks all 27 paths, all eight coin conjugation choices, coherent lookup and its inverse, and the homodyne bound by quadrature. A small state-vector simulation independently checks the phase-distribution formula against the inverse quantum Fourier transform at $M=32$. The larger trials sample the exact ideal phase law on a classical computer. No device was run.
+
+For an ordinary file, compute the convolution classically. For a native reversible simulator, benchmark the cost of controlled preparation and inversion at the desired precision first. An identical quantum readout with the walk removed is the essential control for any claim of a phase-specific advantage.\par}
+\end{document}

@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Multivariate entangled Droplets with central access}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad MULTIVARIATE DENSITIES}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Entanglement and unrestricted communication}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 8}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\op}{\operatorname}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\meanK}{\bar k}
+\Sec{Multivariate entangled Droplets with central access}
+\textbf{An entangled array can evaluate a normalized compact kernel in any dimension.} Each coordinate changes the phase of one part of a shared state. Interference produces the exact squared profile in the ideal limit. The finite circuit needs a polynomial number of gates and no postselection. Once data can move freely, one classical sum reproduces the entire binary readout.
+
+\Sub{Where the computational work happens}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=stealth]
+\node[draw=ink!55,rounded corners=3pt,minimum height=1.20cm,minimum width=2.15cm,align=center,ink] (row) at (0,0) {One row\\and query};
+\foreach \y/\j in {1/1,0/2,-1/d}{
+\node[draw=teal,fill=light,rounded corners=2pt,minimum width=2.45cm,minimum height=.7cm,text=ink] (a\j) at (4,\y) {Phase from $y_{\j}^2$};
+\draw[->,ink!75] (row.east)--(a\j.west);}
+\node[draw=ink!55,minimum height=1.2cm,minimum width=2.5cm,rounded corners=3pt,align=center,ink] (return) at (8.15,0){Undo the\\preparation};
+\foreach \j in {1,2,d}{\draw[->,ink!75] (a\j.east)--(return.west);}
+\node[draw=ink!55,minimum height=1.2cm,minimum width=2.55cm,rounded corners=3pt,align=center,ink] (count) at (11.65,0){Record\\0 or 1};
+\draw[->,ink!75] (return.east)--(count.west);
+\node[teal] at (4,-1.72) {Shared frequency};
+\node[gray,align=center] at (9.9,-1.72) {All attempts count};
+\end{tikzpicture}
+\end{center}
+
+\Sub{Three comparisons give different answers}
+\textbf{Independent observations.} If the algorithm receives the same classical file as its competitors, no measurement can lower the unrestricted statistical minimax squared loss. A conditional-mean argument proves this independently of the device. For the proposed array, the classical computation is also efficient.
+
+\textbf{One fitted value with reversible row access.} A different readout uses a coherent row address and two flag qubits. For fixed density scale and constant confidence the query cost falls from order $1/\epsilon^2$ to nearly $1/\epsilon$ on a worst-case family. The only phase flips act on the flags. There is no reflection about the global data state. Preparing a coherent memory, keeping arithmetic reversible and reading many outputs remain separate costs.
+
+\textbf{An equally equipped central wave machine.} A classical wave network with one mode per row can implement the linear evolution underlying that second readout. Counting a coherent lookup as one query is different from counting memory, optical modes, energy or elapsed time. We find no general end-to-end quantum speedup for ordinary multivariate files.
+
+\Boxed{\textbf{A useful distinction.} The number of registers grows polynomially in dimension. The number of measurements needed for a small local density can still be enormous. On a fixed-radius Gaussian test, the ideal return detector needs about 6,531 attempts at dimension 8 and 2.93 million at dimension 16 for 10\% relative RMS precision.}
+\src{Pages 2--5 derive and test the entangled array. Pages 6--8 derive the alternative coherent readout, prove its conditional advantage and count the operations in a finite simulation. All tests run on a classical computer.}
+
+\newpage
+\Sec{A normalized estimator for general data}
+\Sub{Start with an arbitrary multivariate sample}
+Let $X_i\in\R^d$ be the $n$ observations. Choose weights $w_i\ge0$ summing to one and nonsingular lower triangular factors $L_i$ with positive diagonal. The squared support matrices $S_i=L_i L_i^\top$ may be dense and may differ between rows. Set
+\[
+ y_i=L_i^{-1}(x-X_i),\qquad k_i=\pos{1-\norm{y_i}^2}^2,\qquad
+ C_d=\frac{\Gamma(d/2+3)}{2\pi^{d/2}} .
+\]
+The compact Droplet estimator and its bounded score have the form
+\Boxed{\centering$\displaystyle
+ \widehat f(x)=C_d\sum_i\frac{w_i}{\det L_i} k_i
+ =\Lambda a,\quad
+ \Lambda=C_d\sum_i\frac{w_i}{\det L_i},\quad
+ p_i=\frac{C_dw_i}{\Lambda\det L_i},\quad a=\sum_i p_i k_i .$}
+Here $a\in[0,1]$. Sampling rows using $p_i$ accounts for unequal volumes. Mixing whole packets to draw positions instead uses $w_i$. Interchanging these probabilities would generally bias the result.
+
+Changing variables to $y$ cancels $\det L_i$. The unit-ball integral is
+\[
+ \int_{\R^d}\pos{1-\norm y^2}^2\,\dd y
+ =\frac{\pi^{d/2}}{\Gamma(d/2)}
+ \int_0^1 t^{d/2-1}(1-t)^2\,\dd t=\frac1{C_d}.
+\]
+Thus the full mixture integrates to one. A single component has covariance $S_i/(d+6)$. For the preceding determinant-one Hessian metric $G_i$, choose $S_i=h_i^2 G_i^{-1}$. The sampling and accuracy costs of learning such a metric must be charged separately. The derivation also works with fixed or regularized covariance shapes.
+
+\Sub{A direct position measurement}
+The pure state $\sum_i\sqrt{w_i}\ket i\ket{\psi_i}$ with $\psi_i(x)=\sqrt{C_d/\det L_i}\pos{1-\norm{y_i}^2}$ is generally entangled. Ignoring the row register gives position density $\widehat f$. A central classical processor can sample exactly the same law by drawing
+\[
+ i\sim w,\qquad t\sim\mathrm{Beta}(d/2,3),\quad z\sim N(0,I_d),
+ \qquad X_{\rm out}=X_i+L_i\sqrt t\,z/\norm z .
+\]
+A position draw alone does not supply a numerical density at $x$. The next page constructs that query using entangled coordinate registers.
+
+\src{The model applies to complete, finite continuous features in chosen coordinates. Boundaries and transformations require the corresponding support corrections or Jacobians. Row-specific shapes preserve normalization when fixed at fit time. A query-dependent bandwidth requires a separate normalization argument. See \href{https://arxiv.org/abs/physics/0010063}{Rodr\'iguez on local geometry}.}
+
+\newpage
+\Sec{How entanglement produces the compact kernel}
+\Sub{Turn the radius into a shift}
+For a chosen row let $z_j=\min(1,y_{ij}^2)$ and $t=\sum_j z_j$. This clipping leaves the kernel unchanged. On a circle of circumference $P=d+1$, let $w(s)=1_{[0,1)}(s)$ be a normalized unit-width window. For $0\le t\le d$, a shifted window has overlap $\pos{1-t}$ with the original. Let $\widetilde w_k$ be its orthonormal Fourier coefficients. Prepare
+\[
+ \ket{\Gamma}=\sum_{k\in\mathbb Z}\widetilde w_k
+ \ket{k}_1\cdots\ket{k}_d .
+\]
+For $d>1$ the common frequency entangles the registers. Each site applies a local phase generated for duration $\tau$ by $H_j=2\pi\hbar z_j\widehat k_j/(P\tau)$, with $\widehat k_j\ket k=k\ket k$. The probability of return to the prepared state is
+\[
+ \left|\sum_k|\widetilde w_k|^2 e^{-2\pi i kt/P}\right|^2
+ =|\langle w,w(\,\cdot-t)\rangle|^2=\pos{1-t}^2=k_i.
+\]
+This infinite series is an identity. The physical design below has finite registers and bounded phase angles.
+
+\Sub{A finite circuit with an explicit precision bound}
+Choose $M=2^b$, $s_j=\operatorname{round}(M z_j)$, $s=\sum s_j$ and $R=2^\ell$ with $\ell=b+\lceil\log_2(d+1)\rceil$. Then $s\le dM\le R-M$, so the shifted discrete window cannot re-enter through the periodic boundary.
+
+\textbf{1.} Put the first register in $M^{-1/2}\sum_{u=0}^{M-1}\ket u$ with $b$ Hadamards. Fourier transform it on $R$ labels. Copy the computational frequency label by controlled binary additions into $d-1$ zero registers. This creates a correlated superposition.
+
+\textbf{2.} Apply the phase $\exp(-2\pi i k s_j/R)$ at each coordinate. Undo the label copies, Fourier transform and window preparation in reverse order. Record one for the initial all-zero outcome and zero for everything else.
+\Boxed{\centering$\displaystyle
+ \Pr(1\mid i)=k_i^{(b)}=\pos{1-s/M}^2,\qquad
+ |k_i^{(b)}-k_i|\le d/M.$}
+Rounding changes the radius squared by at most $d/(2M)$ and the squared profile is 2-Lipschitz. Hence density bias from this discretization is at most $\Lambda d/M$. This is a pointwise bound. The rounded function need not integrate to exactly one.
+
+\Sub{What must be computed before a shot}
+A common dense shape can be factored once and its row centers transformed in $O(d^3+nd^2)$ work. A new query costs $O(d^2)$ to transform, followed by $O(d)$ per row. With individual dense factors, a triangular solve costs $O(d^2)$ per row and the stored factors take $O(nd^2)$ numbers. For general known weights, a classical sampling table for $p_i$ can be built in $O(n)$ work after the volumes are computed.
+
+\src{The phase layer and transforms require $d\ell$ logical mode qubits and $O(d\ell^2)$ elementary ideal gates, excluding input arithmetic, routing and rotation synthesis. With local routing, additional swaps may be needed. A single shared pointer can perform all shifts serially. The entangled layout permits parallel phases. No global state reflection or postselection is used.}
+
+\newpage
+\Sec{The central classical processor can match it}
+\Sub{An exact simulator and a lower-variance answer}
+For each chosen row, sum the local shifts $s_j$. Draw two independent integers uniformly on $\{0,\ldots,M-1\}$. Report one if both are at least $s$ and zero otherwise. This generates the same binary law as the entire entangled experiment, including at the support edge. A central wave device can equivalently pass a single window through all the shifts and measure overlap. Either method avoids a joint array of exponentially many modes.
+
+The stronger classical strategy returns $k_i$ directly. Let $B$ be an ideal binary return, with $i\sim p$ and $\E[B\mid i]=k_i$. Then
+\Boxed{\centering$\displaystyle
+ \underbrace{a(1-a)}_{\operatorname{Var}B}
+ =\underbrace{\operatorname{Var}_p(k_i)}_{\rm direct\ score}
+   +\underbrace{\sum_i p_i k_i(1-k_i)}_{\rm extra\ measurement\ noise}.$}
+For $T$ independent row draws the two variances multiply by $\Lambda^2/T$. A classical scan of every row evaluates the fitted density without Monte Carlo error. These statements have exact finite-precision versions using $k_i^{(b)}$ throughout.
+
+If a true return registers with known probability $\eta$, no dark counts occur and every loss is recorded as zero, the unbiased estimator is $\Lambda\sum_{j=1}^T B_j/(\eta T)$. Its conditional variance is $\Lambda^2(a/\eta-a^2)/T$. No click is discarded. When $a>0$, attaining relative RMS error $\rho$ requires
+\[
+ T\ge \frac{1/(\eta a)-1}{\rho^2}.
+\]
+At $a=0$ relative error is undefined. This model describes lost returns, not arbitrary decoherence or false-positive events.
+
+\Sub{What ordinary samples can tell us}
+For any randomized quantum answer $Z$ computed from a classical file $\cD$, let $g(\cD)=\E[Z\mid\cD]$. For any fixed population target $f(x)$,
+\[
+ \E(Z-f(x))^2=\E(g(\cD)-f(x))^2+\E\operatorname{Var}(Z\mid\cD).
+\]
+The same argument integrates over $x$. With the same classical observations, entanglement cannot improve the best unrestricted statistical squared risk. Computing $g$ could be expensive for other circuits. Here it is simply the ordinary kernel sum.
+
+\Sub{Scaling in samples and dimension}
+For $S_i=h^2 I$, uniform weights and a smooth positive density at an interior point, the leading bias is $h^2\Delta f(x)/(2(d+6))$, where $\Delta$ denotes the Laplacian. The classical leading variance is $R(K)f(x)/(nh^d)$, with $R(K)=48 C_d/[(d+6)(d+8)]$ by radial integration. One ideal binary read per fresh observation replaces $R(K)$ by $C_d$. Both give the usual $n^{-4/(d+4)}$ pointwise MSE order at $h\asymp n^{-1/(d+4)}$ for fixed $d$. Reading a stored file adds measurement variance on top of its statistical uncertainty.
+
+\newpage
+\Sec{Checks on multivariate data}
+\Sub{Verify the entangled circuit before compressing it}
+The simulator constructs the entire joint tensor for two to four coordinates. A two-register run with $M=8$, $R=32$, and shifts $(1,2)$ had Schmidt rank 25 and return probability $0.390625=(1-3/8)^2$. A four-register example had rank 15. Shifts at and beyond the support boundary returned probabilities below $10^{-29}$. These are coherent calculations with all outputs represented.
+
+After the labels are copied, only the $R$ basis vectors $\ket{k}^{\otimes d}$ are populated. Simulating that subspace exactly, the largest probability discrepancy through 128 coordinates was $4.7\,10^{-15}$. At $d=128,b=8$ the physical layout has 2,048 logical mode qubits. The test used 65,536 correlated amplitudes on a classical computer. No physical multiqubit experiment was performed.
+
+\Sub{Fixed-data comparison}
+Using a correlated two-component sample of 8,192 rows, the query is zero and $S=1.21d\,R_0$ with $(R_0)_{ij}=0.4^{|i-j|}$. The first coordinate has an added independent shift $\pm0.85$. The table compares the binary return variance to direct row averaging with replacement. The 12-bit deviation is measured in the normalized score $a$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Dimension & $a$ & $|a_{12}-a|$ & Ideal variance ratio & Ratio at $\eta=0.90$\\\midrule
+2 & 0.228119 & $1.80\,10^{-7}$ & 1.87 & 2.14\\
+4 & 0.161167 & $3.07\,10^{-6}$ & 2.54 & 2.87\\
+8 & 0.109310 & $2.58\,10^{-6}$ & 3.80 & 4.27\\
+16 & 0.079301 & $5.12\,10^{-6}$ & 5.95 & 6.67\\
+32 & 0.059435 & $1.51\,10^{-5}$ & 9.96 & 11.13\\
+64 & 0.045442 & $3.89\,10^{-5}$ & 16.08 & 17.95\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Sub{Two real data tables}
+For \href{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html}{Iris} and \href{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html}{Wine}, use an 80/20 random split, ignore the labels and fit a regularized covariance on the training rows. For each held-out row evaluate the joint density. The ratios below divide the average ideal binary variance by the average direct score variance. All test rows count.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Data & $d$ & Train & Queries & Outside all supports & Variance ratio\\\midrule
+Iris & 4 & 120 & 30 & 0 & 2.144\\
+Wine & 13 & 142 & 36 & 2 & 4.518\\\bottomrule
+\end{tabular}
+\end{center}
+\Sub{A fixed physical radius}
+For a fresh $X\sim N(0,I_d)$, $x=0$ and $h=2$, the return mean is $\E\pos{1-\chi_d^2/4}^2$. At dimensions 8, 16 and 32 it is approximately $0.01508$, $3.41\,10^{-5}$ and $3.85\,10^{-12}$. Under this deliberately fixed bandwidth the last case needs about $2.60\,10^{13}$ ideal binary trials for 10\% relative RMS error. Increasing the radius collects more mass but changes smoothing bias.
+
+\src{These measure errors in computing the fitted model. They do not estimate its error against a known population density. The 12-bit normalized errors were below $1.9\,10^{-5}$ on both tables. Separate checks covered unequal weights and distinct full matrices through dimension 11. Numerical mass was $1.0000000$ in one dimension and $0.9999992$ in two.}
+
+\newpage
+\Sec{Can coherent row access change the result?}
+\textbf{Yes, for the number of queries needed to estimate one fitted value.} Assume a reversible address operation $\ket i\ket0\mapsto\ket i\ket{X_i}$ and its inverse. The following construction uses the same bounded Droplet scores but replaces separate binary trials with phase estimation. It needs no reflection about the data, the uniform address, or the global prepared state.
+
+\Sub{The address and two local flags}
+Take $n=2^q\ge2$, uniform weights and a common shape. Pad other file sizes with zero scores and rescale by a factor below two. Put $u=\ket{+}^{\otimes q}$, $D=\operatorname{diag}(k_i)$, and $a=\langle u|D|u\rangle$. Define
+\[
+ V=\bigotimes_{j=1}^q\exp\!\left[-\frac{2\pi i}{q+1}\,\frac{I-X_j}{2}\right],\qquad
+ H_0=\frac{2I-V-V^\dagger}{4}.
+\]
+In the $X$ basis a string with $j$ minus signs has energy $\sin^2(\pi j/(q+1))$. Thus $u$ spans the zero eigenspace of $H_0$, with spectral gap $\gamma=\sin^2(\pi/(q+1))$.
+
+Use a path bit $p$ and a signal bit $b$. Start them at $00$ and rotate $p$ into $(\ket0+x\ket1)/\sqrt{1+x^2}$, with a real control parameter $x$ independent of the data. Complete the unitary $A_x$ by applying these controlled operations.
+
+\textbf{Path zero.} Put a Hadamard on $b$, apply $V$ conditioned on $b=1$, then apply the Hadamard again. The amplitude operator at $b=1$ is $(I-V)/2$.
+
+\textbf{Path one.} Read the row reversibly, compute its coordinate distance, rotate $b$ to $\sqrt{1-k_i}\ket0+\sqrt{k_i}\ket1$, and erase the arithmetic and row workspace. The root amplitude is simply $\pos{1-\norm{y_i}^2}$. This version computes the profile directly. It avoids preparing the full coordinate array for each lookup.
+
+Let $P=\ket{00}\bra{00}\otimes I$, $\Pi=I_p\otimes\ket1\bra1\otimes I$, and $Q_x=A_x^\dagger\Pi A_x$. Orthogonal paths eliminate cross terms. Restricted to the range of $P$,
+\Boxed{\centering$\displaystyle
+ P Q_x P=\frac{H_0+x^2D}{1+x^2},\qquad
+ W_x=(2P-I)(I-2Q_x).$}
+The first sign change examines two flags. The second uses $A_x$, a single signal-bit phase flip and $A_x^\dagger$. The clean workspace is restored. If $P Q_x P$ has eigenvalue $b_*$, the associated two-dimensional plane of $W_x$ has phases $\pm2\arcsin\sqrt{b_*}$. This follows by writing $Q_x$ on that plane with diagonal entries $b_*,1-b_*$ and off-diagonal $\sqrt{b_*(1-b_*)}$. Endpoint cases follow by continuity.
+
+\Sub{Which resource scales?}
+For a common shape the row operation can load one prewhitened $d$-vector of finite precision. A single controlled walk step includes one load and erase in $A_x$ and another pair in $A_x^\dagger$. The reversible arithmetic must compute a squared norm, clip it and synthesize a controlled rotation. Its cost is polynomial in $d$ and the retained bits. A general classical file already costs $\Omega(nd)$ numbers to ingest. Counting one indexed lookup as a query does not pay that cost.
+
+\src{The data-dependent rotation generally entangles the flags and address. Without coherent indexed access this algorithm cannot be run from independent copies of unknown records. General weights require a charged state preparation or bounded reweighting.}
+
+\newpage
+\Sec{Extract the square root without selecting a branch}
+\Sub{A small phase has the required slope}
+Let $\lambda(x)$ be the eigenvalue of $H_0+x^2 D$ that continues from zero. Write $\theta(x)=\arcsin\sqrt{\lambda(x)/(1+x^2)}$ for positive $x$. Then
+\[
+ \lambda(x)=a x^2+O(x^4),\qquad \theta'(0^+)=\sqrt a .
+\]
+To check the precision needed even for very small $a$, set $r=\sqrt\gamma/4$, $t=x^2$, and $J=I-uu^\dagger$. For complex $|x|\le r$, the perturbation norm is at most $\gamma/16$. Resolvent separation keeps a single simple eigenvalue near zero with $|\lambda|\le |t|$. Eliminating the component perpendicular to $u$ gives
+\[
+ \lambda=ta-t^2 u^\dagger D J
+ [J(H_0+tD-\lambda I)J]^{-1}_{u^\perp}JD u .
+\]
+Since $\norm{JDu}^2\le a$, we have $|\lambda/(ta)-1|\le |t|/(\gamma-2|t|)\le1/14$. Thus $\theta$ has an odd analytic extension with $|\theta|\le 2r\sqrt a$ on this disk. For $a=0$, all scores vanish. For real $0\le x\le r/2$, the eigenvalue equation bounds the perpendicular component of the normalized low eigenvector by $t/(\gamma-t)\le1/63$. The starting state $\ket{00}u$ therefore places probability at least $1-1/63^2$ on its phase plane. No projection onto $u$ is used in the apparatus.
+
+\Sub{A finite, predetermined measurement schedule}
+Use $h_*=r/(2m)$ and the standard symmetric derivative weights
+\[
+ w_j=\frac{(-1)^{j+1}(m!)^2}{j(m-j)!(m+j)!},\quad
+ A_m=\frac{2}{h_*}\sum_{j=1}^m w_j\theta(jh_*),\quad
+ H_m=\sum_{j=1}^m1/j .
+\]
+Polynomial interpolation gives exactness through degree $2m$. Because $|w_j|\le1/j$, the Cauchy tail bound at $|x|\le r/2$ gives $|A_m-\sqrt a|\le8mH_m4^{-m}\sqrt a$.
+
+At each positive node, phase estimation with $T$ bins reports a label $y$. Enter $\pi\min(y,T-y)/T$ into the median of an odd number of repetitions. Both phase signs, every side lobe and every other plane contribute. By the \href{https://arxiv.org/pdf/quant-ph/0005055\#page=19}{two-nearest-bin phase bound}, the probability of node error at most $\pi/T$ exceeds $(1-1/63^2)8/\pi^2>0.81$. Medians reduce failure without discarding trials.
+
+\Boxed{For root error $\delta$, take $8mH_m4^{-m}\le\delta/2$ and $T\ge4\pi H_m/(h_*\delta)$. Use $O(\log(m/\zeta))$ repetitions per node for failure probability $\zeta$. Clip the result to $[0,1]$ and square it. Total reversible row calls are $\widetilde O((\log n)/\delta)$, with logarithmic factors in precision and confidence suppressed.}
+\Sub{How to interpret the guarantee}
+A sufficient odd repetition count is the first odd integer above $\log(m/\zeta)/[2(p_0-1/2)^2]$, where $p_0=(1-1/63^2)8/\pi^2$. Hoeffding's bound and a union bound cover every node. A run always returns a number. This is a bounded-error query algorithm. It assumes coherence through the longest controlled power and makes no hardware robustness claim.
+
+\src{Ideal gates and phase resolution are assumed. In an implementation, budget the accumulated arithmetic and rotation error over all controlled steps. The comparison is to scalar quantum mean estimation with reversible access, as studied by \href{https://arxiv.org/abs/2208.07544}{Kothari and O'Donnell}. The two-flag derivation here is separate.}
+
+\newpage
+\Sec{Where the query advantage ends}
+\Sub{Match the requested error in density units}
+Assume $\widehat f=\Lambda a\le B$ with known bound $B$. Taking
+\[
+ \delta=(\sqrt{B+\epsilon}-\sqrt B)/\sqrt{\Lambda}
+\]
+ensures $\Lambda(2\sqrt a\,\delta+\delta^2)\le\epsilon$. For $\epsilon\ll B$, the coherent cost is $\widetilde O(\sqrt{\Lambda B}/\epsilon)$, including logarithms in the file size. Direct randomized row sampling uses $O(\Lambda B/\epsilon^2)$ at constant confidence, or an exact scan if cheaper.
+
+For a worst-case family let each row be either at the query or outside its support. Then $k_i$ is a bit. Distinguishing fractions near $p=B/(2\Lambda)$ separated by $3\epsilon/\Lambda$ requires $\Omega(\Lambda B/\epsilon^2)$ ordinary reads when $B\le\Lambda$, $\epsilon$ is small compared with $B$ and the file is sufficiently large. For randomly ordered rows, sampling without replacement gives the same order in the large-file limit. Equivalently, generate independent bits with those two means, take $n\gg\Lambda B/\epsilon^2$, and use concentration of the empirical fraction. The divergence per fresh read is $O(\epsilon^2/(\Lambda B))$. The \href{https://arxiv.org/abs/quant-ph/9804066}{approximate counting lower bound} gives a matching quantum order up to logarithms.
+
+With fixed dimension, $B=O(1)$, $h\asymp n^{-1/(d+4)}$ and $\epsilon\asymp h^2$, the coherent upper bound is $\widetilde O(\sqrt n)$ per value. It still takes $n$ observations to fit that model. Separate queries for a whole grid add output costs.
+
+\Sub{Numerical check of the complete walk}
+The simulation constructs the full $4n$-dimensional matrix. Four-node derivatives using exact eigenphases agreed with the target mean to within $6.8\,10^{-12}$ on regular, single-hit and all-hit cases for $n=8,32,64$. Exact phases are diagnostic only. The table instead samples the full finite phase distribution, with two nodes and nine repetitions each, on 32 rows with $a=0.39277726$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Bins & Row calls & Median error & 95th percentile & Error $\le0.05$\\\midrule
+256 & 18,360 & 0.33117 & 0.33117 & 0.000\%\\
+1,024 & 73,656 & 0.06481 & 0.10226 & 0.600\%\\
+4,096 & 294,840 & 0.01968 & 0.02128 & 99.875\%\\
+16,384 & 1,179,576 & 0.00107 & 0.00107 & 100.000\%\\\bottomrule
+\end{tabular}
+\end{center}
+\src{4,000 simulated estimates per row. Each controlled walk step uses four row calls counting load and inverse. Errors are in the normalized score. The settings illustrate finite behavior, not the conservative sufficient bounds. The exact classical scan reads 32 rows.}
+
+\Boxed{\textbf{Verdict.} The conditional query advantage is real in the reversible lookup model. If an optical machine can address all rows in parallel, a network with $4n$ amplitudes can implement the same linear walk and use additional modes for phase readout. Ordinary file loading, coherent memory costs and the number of requested density values prevent this proof from establishing an unrestricted practical quantum advantage.}
+\end{document}

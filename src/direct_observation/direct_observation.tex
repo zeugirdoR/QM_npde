@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Direct sensing with interacting Droplets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad DIRECT OBSERVATION}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Direct sensing and statistical risk}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 8}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\op}{\operatorname}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\meanK}{\bar k}
+\newcommand{\ketbra}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\gain}{\gamma}
+\Sec{Learning directly from a fluctuating field}
+\textbf{Two interacting Droplets can measure a feature of an unknown distribution before each fluctuation disappears.} The key is to entangle the probes before they encounter the same physical event. Their joint readout then contains a harmonic of the unknown field that a single two-level probe cannot resolve in one pass.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=stealth]
+\node[draw=ink,rounded corners=3pt,align=center,text=ink,minimum width=2.40cm,minimum height=1.18cm] (a) at (0,0) {Local spin\\exchange};
+\draw[teal,fill=light,rounded corners=4pt] (2.55,-1.06) rectangle (6.2,1.06);
+\node[teal] at (4.375,.74) {One field realization};
+\foreach \y/\nm/\lab in {.28/A/a,-.55/B/b}{
+\node[draw=teal,fill=white,minimum width=1.85cm,minimum height=.54cm,rounded corners=2pt] (p\nm) at (4.375,\y) {Phase $\phi$};
+\node[draw=ink,minimum width=1.37cm,minimum height=.59cm,rounded corners=2pt] (q\nm) at (7.85,\y) {Read $\lab$};
+\draw[->,ink] (a.east) -- (p\nm.west);
+\draw[->,ink] (p\nm.east) -- (q\nm.west);}
+\node[draw=teal,rounded corners=3pt,fill=light,align=center,text=ink,minimum width=2.75cm,minimum height=1.18cm] (e) at (11.05,0) {Log $ab$ or $0$\\every time};
+\draw[->,ink] (qA.east)--(e.west);\draw[->,ink] (qB.east)--(e.west);
+\node[gray] at (5,-1.48) {A fresh fluctuation arrives in the next sensing window.};
+\end{tikzpicture}
+\end{center}
+\Sub{The statistical question}
+For an arbitrary law $P$ of the physical phase $\phi$, choose one analysis direction $\alpha$ in advance. Estimate
+\[
+ m_\alpha=\E_P\cos 2(\phi-\alpha).
+\]
+This determines a value of a smoothed directional density and a value of a compact two-dimensional Droplet mixture. The target is a population average. No one supplies individual phase values to the receiver.
+
+\Sub{A finite comparison with calibration included}
+With $100{,}000$ scheduled windows, a common response gain of at least $0.94$ and the single-pass coupling defined on page 2, the following bounds hold for the worst-case mean squared error in $m_\alpha$. Each alternative has the full budget.
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Probe strategy & Resource per window & Worst-case error\\
+\midrule
+\textcolor{teal}{Entangled pair} & Two slots, controls included & $\le 1.28083\times10^{-5}$\\
+Classical optical field & Two incident photons on average & $\ge 1.45368\times10^{-5}$\\
+Separable two-level probes & Two ideal simultaneous probes & $\ge 1.94204\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\Boxed{\textbf{What is established.} The optical version reduces worst-case error by at least $11.8\%$ against mixtures of coherent light. The two-level version reduces it by at least $34.0\%$ against separable pairs. The comparisons allow a central receiver and biased estimates. These are mathematical bounds for specified physical channels.}
+\src{The efficiencies are design conditions. No experimental data were collected. The advantage concerns precision per scheduled exposure. It gives neither a faster classical-file algorithm nor a measurement of the entire phase distribution.}
+
+\newpage
+\Sec{How the observations enter the Droplets}
+\Sub{An atomic implementation}
+Use two independently trapped wavepackets with internal states $\ket0,\ket1$. A possible three-dimensional spatial weight is the normalized compact Droplet profile
+\[
+ w_R(r)=\frac{105}{32\pi R^3}\pos{1-\norm{r}^2/R^2}^{2},
+ \qquad \int w_R(r)\,\dd^3r=1 .
+\]
+The idealization freezes motion during sensing. A known magnetic response $\kappa$ converts a longitudinal field $B$ into a splitting $\Omega_j(t)=\kappa\int w_R(r-r_j) B(r,t)\,\dd^3r$. For an impurity in a gas, replace $\kappa B$ by the differential contact shift $g_{\rm diff}\hat n/\hbar$. The actual trap mode can be calibrated in place of $w_R$.
+
+Bring the two modes together before exposure. In a rotating frame with compensated one-body phases, use a switchable exchange interaction and local rotations,
+\[
+ H_{\rm ex}=\frac{\hbar g}{2}(X_AX_B+Y_AY_B),\qquad
+ \ket{01}\xrightarrow{gT=\pi/4}
+ \frac{\ket{01}-i\ket{10}}{\sqrt2}
+ \xrightarrow{\mathrm{diag}(1,i)\otimes X}
+ \frac{\ket{00}+\ket{11}}{\sqrt2}.
+\]
+Switch off the exchange. Separate the traps within the field's correlation length. During one simultaneous exposure of duration $\tau$,
+\[
+ H_I(t)=\frac{\hbar}{2}\sum_{j=A,B} Z_j\otimes\hat\Omega_j(t),
+ \qquad \phi_j=\int_0^\tau\Omega_j(t)\,\dd t .
+\]
+The model requires $\phi_A=\phi_B=\phi$ within a trial. The next trial uses a fresh, independent realization. No trajectory is logged before the interaction.
+
+\Sub{An optical implementation for the wave comparison}
+Each excited state $\ket z$ of emitter $j$ can transfer its amplitude to polarization $z$ of an outgoing packet. In an ideal two-channel cavity use
+\[
+ H_{\rm map}=\hbar\lambda\sum_{j,z}\big(a^\dagger_{jz}\ket g_j\!\bra z_j+
+ a_{jz}\ket z_j\!\bra g_j\big).
+\]
+A pulse $\lambda T=\pi/2$ maps $\ket{z,\mathrm{vac}}$ to $-i\ket{g,1_z}$, with the same final emitter state in both branches. The two packets traverse a fluctuating birefringent element once. A Faraday interaction $H_F=\hbar\chi(t)(N_+-N_-)\hat J_z/2$ is one example. A frozen spin component gives $\hat\phi=\hat J_z\int\chi(t)\dd t$. For the broad risk comparison allow a continuously fluctuating differential retardance.
+
+\Sub{Access to the sample}
+The only accessible outputs are the outgoing probes and any reference that bypasses the sample. Fix the exposure length and coupling for both strategies. A short isolated pulse or a moving sample can prevent a second encounter with the same fluctuation. A slow field in an open laboratory might allow repeated interrogation and would need a different comparison.
+
+\src{\href{https://arxiv.org/abs/1507.05586}{Kaufman et al.} demonstrated exchange and separation. \href{https://arxiv.org/abs/2105.03331}{Adam et al.} used impurity Ramsey sensing. \href{https://arxiv.org/abs/quant-ph/0403096}{Smith et al.} discuss Faraday probing and backaction. The mapping Hamiltonian is an ideal engineering proposal. Pair production, transfer and lost photons all count.}
+
+\newpage
+\Sec{From a joint phase to a density value}
+\Sub{A quantum source can supply the observations}
+For a commuting, nondemolition coupling let $\hat\phi$ be the integrated source observable in the interaction picture. Write $G=(Z_A+Z_B)/2$. The interaction is $U=\exp(-iG\otimes\hat\phi)$. On tracing out a fresh source in state $\rho_S$, the only occupied probe block, in order $\ket{00},\ket{11}$, is
+\[
+ \rho_{AB}=\frac12
+ \begin{pmatrix}1&\chi_2^*\\ \chi_2&1\end{pmatrix},\qquad
+ \chi_2=\tr(\rho_S e^{2i\hat\phi})=\int e^{2i\phi}\,\dd P(\phi).
+\]
+Here $P$ is the spectral probability measure of $\hat\phi$ in $\rho_S$. An ordinary fluctuating field gives exactly this formula by averaging over its realizations. Source populations in the measured basis are unchanged. Coherences between eigenphases $x,y$ acquire a factor $\cos(x-y)$ after ignoring the pair. Repeated measurements of a single frozen source need not supply independent draws.
+
+Measure $X$ on $A$ and $X\cos 2\alpha+Y\sin 2\alpha$ on $B$. The two signs $a,b$ satisfy
+\[
+ \Prob(a,b\mid\phi)=\tfrac14[1+ab\cos 2(\phi-\alpha)],\qquad
+ \E[ab]=\Re(e^{-2i\alpha}\chi_2)=m_\alpha .
+\]
+A second setting $\alpha=\pi/4$ recovers the sine moment alongside $\alpha=0$ at additional cost. If the source evolves noncommutatively, the coherence becomes $\tr(U_{11}\rho_S U_{00}^\dagger)$ for the two conditional evolutions. It need not describe the distribution of a single time-integrated observable.
+
+\Sub{Two exact density interpretations}
+On the axial circle $0\le\alpha<\pi$, smoothing with the normalized kernel $(2/\pi)\cos^2(\phi-\alpha)$ gives $f_K(\alpha)=(1+m_\alpha)/\pi$. Its squared error is the error in $m_\alpha$ divided by $\pi^2$. This fixed resolution loses all higher angular harmonics.
+
+For the earlier elliptical Droplet, put $s=\operatorname{atanh}(1/4)$, $D_\theta=Z\cos\theta+X\sin\theta$, $M_\theta=e^{-sD_\theta}$ and $C=3/(\pi h^2)$. The kernel $k_\theta(z)=C\pos{1-z^\top M_\theta z/h^2}^2$ integrates to one since $\det M_\theta=1$. At $z_\alpha=h(\cos\alpha,\sin\alpha)/\sqrt{2\cosh s}$ its two brackets for $\theta=2\phi\pm\pi/4$ are $1/2+\cos(2\phi-2\alpha\pm\pi/4)/8$. Squaring and averaging gives
+\Boxed{\centering$\displaystyle
+ \E_P\frac{k_{2\phi+\pi/4}(z_\alpha)+k_{2\phi-\pi/4}(z_\alpha)}{2}
+ =C\left(\frac{33}{128}+\frac{\sqrt2}{16}m_\alpha\right).$}
+The eccentricity and query radius are fixed. This measurement does not fit an unknown Hessian.
+
+\Sub{A multivariate extension with tunable coupling}
+Suppose a physical vector $x\in\R^p$ can drive both probes through $2\phi=t^\top x$. Set $2\alpha=t^\top y$ for a query $y$. Draw each $t_j$ as the difference of two independent uniforms on $[-a,a]$, independently of $x$. Averaging the ideal parity over $t$ and $x$ gives a normalized density value after scaling,
+\[
+ (a/\pi)^p\,\E_{t,x}\cos(t^\top(x-y))
+ =\E_x\prod_{j=1}^p\frac a\pi\,\op{sinc}^2(a(x_j-y_j)).
+\]
+\src{Here $\op{sinc}(u)=\sin(u)/u$ with value one at zero. This follows by multiplying the two uniform characteristic functions per coordinate. Programmable linear coupling is an extra hardware capability. The fixed-direction advantage proof does not transfer automatically to this average.}
+
+\newpage
+\Sec{Every scheduled attempt has a score}
+\Sub{An estimator that pays for its calibration}
+Choose the setting $\alpha$ and a response floor $0<L<1$ before acquisition. Randomly interleave $n_s=nL^2$ sensing windows with $n_c=n(1-L^2)$ matched reference windows. Use integer counts as in the example below. In a reference window impose a known relative phase with $\cos 2(\phi-\alpha)=1$, keeping the same transmission and readout.
+
+Record $ab$ for a registered pair and zero for every failed preparation, failed mapping, loss or missing detector result. There are no retries. Let $S$ denote a sensing score and $C_0$ a reference score. Assume independent windows, a stable linear response and no additive offset,
+\[
+ |S|,|C_0|\le1,\qquad \E S=\gain m,\qquad \E C_0=\gain\ge L,\qquad m=m_\alpha .
+\]
+For pair availability $b_0$, independent per-probe efficiency $\eta$ and surviving parity visibility $V$, the response is $\gain=b_0\eta^2 V$. All three numbers can be unknown. The theorem needs the response floor and matching reference channel. The electronics must distinguish missing outcomes from valid signs.
+
+\Boxed{\centering$\displaystyle
+ \widehat m=\frac{\bar S}{D},\qquad D=\max\{L,\bar C_0\},\qquad
+ \bar S=\frac{\sum_{i=1}^{n_s}S_i}{n_s},\qquad
+ \bar C_0=\frac{\sum_{i=1}^{n_c}C_{0i}}{n_c} . $}
+The floor bounds the division even if the entire reference record is zero. Since $\gain\ge L$, clipping the denominator towards $\gain$ gives $|D-\gain|\le|\bar C_0-\gain|$. The two records are independent, so the cross term involving $\bar S-\gain m$ has zero expectation. Hence
+\begin{align*}
+ \E(\widehat m-m)^2
+ &=\E\frac{\Var(\bar S)+m^2(D-\gain)^2}{D^2}\\
+ &\le \frac1{L^2}\left(\frac{1-\gain^2m^2}{n_s}
+             +\frac{m^2(1-\gain^2)}{n_c}\right)\\
+ &\le \frac{1}{nL^4}.
+\end{align*}
+The last line follows by replacing $\gain$ by $L$ and substituting both counts. It holds for every phase law, even if the ratio is biased. Clipping the final estimate to $[-1,1]$ can only improve squared error.
+
+\Sub{A testable operating point}
+For $L=0.94$ and $n=100{,}000$, use $88{,}360$ sensing and $11{,}640$ reference attempts. The illustrative choice $b_0=0.99$, $\eta=0.98$, $V=0.99$ gives $\gain=0.941288$. At those preparation and visibility levels the required efficiency per arm is at least $97.93\%$ to the displayed precision.
+\src{A gain below the floor can introduce a persistent bias. Calibration windows estimate the gain, but the proof alone does not certify a real instrument. Phase-dependent losses or unmatched controls require a different error analysis.}
+
+\newpage
+\Sec{What two separable probes can learn}
+\Sub{A smooth family that makes the comparison decisive}
+By shifting the phase origin take $\alpha=0$. To lower-bound the worst-case error over all $P$, it suffices to study one smooth family inside that class. Use
+\[
+ p_m(\phi)=\frac{1+2m\cos 2\phi}{4\pi},\qquad 0\le\phi<4\pi,\qquad |m|\le d<1/2 .
+\]
+It has $\E\cos2\phi=m$ and $\E e^{i\phi}=0$. The $4\pi$ period includes a possible optical sign relative to a bypass reference. The receiver may know the entire family. The unknown quantity is its coefficient $m$. A physical phase confined to a narrow known interval would define a different problem.
+
+\Sub{The information in the two extremes}
+Each of two simultaneous probes undergoes $e^{-iZ\phi/2}$ once. Give them perfect transmission and any joint receiver. It suffices to consider pure products with their own local ancillas. For mixtures, revealing the preparation label can only help. Let $a,c$ be the two input probabilities for the $+1$ eigenstate of $Z$ and set
+\[
+ u=ac,\qquad v=(1-a)(1-c).
+\]
+The eigenvalues of $(Z_A+Z_B)/2$ are $1,0,-1$. Phase averaging removes coherence across a difference of one. Across a difference of two it multiplies the input coherence by $m$. The zero sector is independent of $m$ and the extreme sectors form the unnormalized block
+\[
+ R_m=\begin{pmatrix}u&m\sqrt{uv}\\m\sqrt{uv}&v\end{pmatrix}.
+\]
+Known input phases have been absorbed into the sector vectors. The normalized block has Bloch vector $\mathbf r=(2m\sqrt{uv},0,u-v)/(u+v)$. Its quantum Fisher information is $\norm{\mathbf r'}^2+(\mathbf r\cdot\mathbf r')^2/(1-\norm{\mathbf r}^2)$. Multiplying by its fixed weight yields
+\[
+ \F_{\rm sep}(m)=\frac{4uv}{(u+v)(1-m^2)}
+ \le \frac{1}{2(1-m^2)}.
+\]
+Indeed $4uv/(u+v)\le 2\sqrt{uv}$ and $a(1-a),c(1-c)\le1/4$. Vanishing weights follow by continuity. Balanced products attain the information bound.
+
+\Boxed{\textbf{Why exchange helps.} A balanced product puts only half its probability in the two extreme sectors. A Bell pair puts all of it there. Its ideal parity has probabilities $(1\pm m)/2$ and Fisher information $1/(1-m^2)$. The difference survives allowing a joint receiver on both product outputs.}
+\Sub{An explicit ambiguity}
+The smooth laws $p_{0.1}$ and $p_{-0.1}$ have identical first harmonics. A single two-level probe, even with a passive ancilla, gives the same averaged output for both. The ideal Bell parity is positive with probabilities $0.55$ and $0.45$ respectively. Two product probes also distinguish the laws, at the smaller information rate derived above.
+
+\src{The comparison here is for two fixed two-level probe slots per window. Additional passes, a different level splitting or entanglement between the incident probes change this resource model. The optical comparison on page 6 permits arbitrary photon-number fluctuations.}
+
+\newpage
+\Sec{A bound for classical light}
+\Sub{Allow bright pulses, references and joint readout}
+Classical light means a nonnegative Glauber--Sudarshan mixture of multimode coherent states. Reveal the mixture label and grant arbitrary bypass references. Each incident mode senses the same $\phi$ once, with generator eigenvalue $g_j$ per photon satisfying $|g_j|\le1/2$. For a coherent pulse with amplitudes $z_j$ and total incident mean photon number $N$, the fixed-phase information of any measurement is bounded by
+\[
+ I_\phi\le 4\Var\Big(\sum_jg_j\hat n_j\Big)=4\sum_jg_j^2|z_j|^2\le N .
+\]
+This uses independent Poisson occupations. Bypass modes have $g_j=0$. This includes the optical phase relative to a reference. Giving one rail the full phase $\phi$ and the other zero changes the optical benchmark.
+
+\Sub{Turn that limit into information about the distribution}
+Let $L_y(\phi)$ be the conditional likelihood of a measurement result $y$, $c=\cos 2\phi$, $s=\sin 2\phi$, $D=1+2mc$ and $q_y=\int p_m L_y\,\dd\phi$. Write $\langle\cdot\rangle$ for uniform phase averaging. Then $q_y'=\langle 2cL_y\rangle=-\langle s\,\partial_\phi L_y\rangle$ by integration by parts. For any real $t$ the score can be written as
+\[
+ \partial_m\log q_y=\E_m\left[
+ \frac{2(1-t)c-t s\,\partial_\phi\log L_y}{D}\ \bigg|\ y\right].
+\]
+Squaring and applying conditional Jensen bounds the information by the second moment inside the expectation. The cross term vanishes because the fixed-phase score has mean zero. Using $I_\phi\le N$ gives
+\[
+ I_m\le (1-t)^2 A+t^2 NB,\qquad
+ A=\Big\langle\frac{4c^2}{D}\Big\rangle=\frac4{r(1+r)},\quad
+ B=\Big\langle\frac{s^2}{D}\Big\rangle=\frac1{1+r},
+\]
+where $r=\sqrt{1-4m^2}$. The integrals follow from $\langle D^{-1}\rangle=1/r$. Take $t=A/(A+NB)$. The bound holds for every measurement, hence also for quantum Fisher information of the averaged coherent output,
+\Boxed{\centering$\displaystyle
+ \F_{\rm light}(m,N)\le \frac{4N}{(1+r)(4+rN)} . $}
+The right side is increasing and concave in $N$. Concentrating the budget into rare, intense pulses does not raise the upper bound at fixed average dose. At $m=0$ and $N=2$ it gives $2/3$. A numerical check for equal coherent rails gives $0.45594$ for that particular input.
+\src{\href{https://arxiv.org/abs/quant-ph/9808009}{Barndorff-Nielsen and Gill} discuss the characterization of quantum Fisher information as a supremum over measurements. The phase-to-distribution inequality above is derived here.}
+
+\newpage
+\Sec{A guarantee for biased estimators}
+\Sub{The receiver can keep all its outputs}
+Both comparisons allow storage, classical adaptation between independent windows and collective quantum measurements. The next incident probe is freshly prepared conditional on classical history. It cannot be coherently coupled to a retained output before its exposure. For the optical case require total expected incident dose at most $2n$ for every law. The separable case uses two simultaneous slots in each window.
+
+To see why information adds, keep a classical transcript $h$ with conditional quantum memory $\rho_h$. Its information is the classical Fisher information of $h$ plus the average quantum Fisher information of $\rho_h$. Appending a fresh averaged probe conditional on $h$ adds its conditional information by the product rule. Processing or measuring the enlarged memory cannot increase it. Iterate and apply concavity to the optical doses over windows and histories. Thus total information is at most $nF_*$, with
+\[
+ F_{\rm sep,*}=\frac{1}{2(1-d^2)},\qquad
+ F_{\rm light,*}=\frac{8}{(1+r_d)(4+2r_d)},\quad r_d=\sqrt{1-4d^2}.
+\]
+Both ideal competitors may spend every window interrogating the unknown source.
+
+\Sub{From information to worst-case error}
+Use the auxiliary prior $\pi_d(m)=d^{-1}\cos^2(\pi m/(2d))$ on $[-d,d]$. Its endpoint values vanish and its information is $\pi^2/d^2$. If $T$ is the complete measurement record, integration by parts in the joint density $p(T,m)$ gives
+\[
+ \E[(\widehat m(T)-m)\,\partial_m\log p(T,m)]=1 .
+\]
+The prior and likelihood scores have zero cross moment. Cauchy--Schwarz now gives the van Trees bound for \emph{any} estimate, with no unbiasedness condition,
+\Boxed{\centering$\displaystyle
+ \sup_P \E_P(\widehat m-m_\alpha)^2
+ \ \ge\ \int_{-d}^d \MSE_m(\widehat m)\,\pi_d(m)\,\dd m
+ \ \ge\ \frac{1}{nF_*+\pi^2/d^2} . $}
+At $d=0.10$ the two information ceilings are $0.505051$ and $0.678037$ rounded up. The prior adds $0.009870$ per window at $n=100{,}000$. The quantum error bound is smaller whenever $L^4>F_*+\pi^2/(nd^2)$ with the allocation on page 4. The stronger optical requirement is $L>0.910715$ to the displayed accuracy, subject to integer allocation.
+
+\Sub{Why the gain is a constant factor}
+Even seeing the exact phase in every window gives information at most $4/[r_d(1+r_d)]$ per draw in this family. The same prior then forces error of order $1/n$. Conversely, ideal product probes prepared along $X$ and measured along $X$ give $\E[2ab-1]=m$ at $\alpha=0$, with variance at most four. A classical coherent pulse also achieves this rate. Send amplitude $\sqrt2$ through the $+1/2$ mode. An ideal heterodyne outcome $z=\sqrt2\,e^{-i\phi/2}+\xi$ has circular Gaussian noise $\xi$. Then $\Re(z^4)/4$ is unbiased for $m$ with finite, uniformly bounded variance. All three strategies have the same sample-size exponent.
+\src{For background see \href{https://www.stat.berkeley.edu/~aditya/resources/STAT212aOCT23Lecture9.pdf}{the Bayesian Cramér--Rao inequality}. The prior is a proof device for a worst-case bound. The estimator on page 4 uses no prior.}
+
+\newpage
+\Sec{How to test the proposed advantage}
+\Sub{Bench test before an unknown sample}
+Use a fluctuating birefringent element driven by a hidden random waveform. In a validation run a separate logger retains ground truth for scoring after the estimates are locked. Vary $m$ in the smooth family on page 5 and include other laws. In the subsequent sensing run remove the logger. Use identical exposure windows and count every incident probe, including failed transfers that still reach the sample.
+
+\textbf{Check the common phase.} In a fixed-phase scan the parity should oscillate at twice the single-probe frequency. Destroy the $\ket{00}$--$\ket{11}$ coherence and the equatorial parity fringe should vanish. Then delay one beam by more than the correlation time. The response changes from $\Re\E e^{2i\phi}$ to $\Re[(\E e^{i\phi})^2]$ at $\alpha=0$. For the smooth test family the latter is zero. Any residual offset needs an error budget.
+
+\textbf{Check the response model.} Blindly interleave matched controls. Test the signed fringe across phases, slot-dependent losses, timing correlations and drift. The guarantee assumes that the same response multiplies the reference and unknown signals. Validate the lower gain separately with uncertainty. A low gain or a failed control invalidates the claim for that run. Retain the run in the record.
+
+\Sub{Reproducible numerical checks}
+The simulator evolved the exchange pulse, a two-mode transfer and a coherent three-level source. Its reduced-state and compact-density checks agreed with the formulas to within $10^{-12}$. One synthetic continuous-phase run at $m=0.09$ produced $4{,}235$ sensing zeros and $563$ control zeros. The fixed-count estimate was $0.08825$. The table uses $100{,}000$ independent simulated experiments at each target with the illustrative gains on page 4.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+True $m$ & $0$ & $0.09$ & $0.40$ & $-0.75$ & $1$\\
+\midrule
+MSE in units of $10^{-5}$ &1.202&1.205&1.089&0.790&0.458\\
+Monte Carlo standard error in same units &0.0054&0.0054&0.0049&0.0036&0.0024\\
+\bottomrule
+\end{tabular}
+\end{center}
+Keeping the $0.94$ floor when the true gain was only $0.85$ gave MSE $0.00917$ at $m=1$. This stress test shows why the response assumption matters.
+
+\Boxed{\textbf{Decisive limits.} A single probe passing twice through the same frozen field accumulates the identical phase $2\phi$. Direct access to each $\phi$ permits a classical sample average. The comparison therefore needs a physical single-pass channel and hidden observations. The compact envelope sets the spatial weighting. Entanglement supplies the measured coherence.}
+\src{\href{https://arxiv.org/pdf/2402.16220\#page=3}{Finkelstein et al., Fig. 3} report the atomic parity frequency ratios. \href{https://arxiv.org/abs/1707.08977}{Slussarenko et al.} demonstrate optical phase metrology with losses counted. These precedents concern components of the proposal. They do not test the distributional risk bounds derived here.}
+\end{document}

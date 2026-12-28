@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Local interactions for Droplet geometry}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad LOCAL INTERACTIONS}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Local synthesis and statistical limits}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 7}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\op}{\operatorname}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sR}{\mathcal R}
+\Sec{Can a few local Droplets generate the metric?}
+\textbf{Yes for a restricted source. No sample advantage follows.} A two-mode population, a two-level meter and a motional packet can synthesize the nonlinear spectral squeeze using only neighboring interactions. The pulses are fixed in advance. No reflection about a prepared data state, measurement feedback or selection of successful runs enters the synthesis.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \x/\label in {0/{Two-mode cloud},5/{Local meter},10/{Target packet}}{
+\draw[ink!60,rounded corners=4pt] (\x-1.72,-1.14) rectangle (\x+1.72,1.17);
+\node[ink,below] at (\x,-1.24){\label};}
+\foreach \i in {0,...,6}{\fill[teal] (-1.17+.39*\i,.37) circle (.134);}
+\foreach \i in {0,...,2}{\fill[gold] (-.39+.39*\i,-.36) circle (.134);}
+\draw[gray!70,dashed] (5,0) circle (.79);
+\draw[gray!50] (4.06,0)--(5.94,0) (5,-.94)--(5,.94);
+\draw[->,very thick,teal] (5,0)--(5.56,.56);
+\fill[teal] (5,0) circle (.06);
+\draw[gray,dashed] (10,0) circle (.79);
+\begin{scope}[shift={(10,0)},rotate=27]
+\foreach \i in {36,35,...,1}{
+\pgfmathsetmacro{\level}{8+86*(1-(\i/36)^2)^2}
+\fill[teal!\level!white] (0,0) ellipse ({1.07*\i/36} and {.583*\i/36});}
+\draw[teal,thick] (0,0) ellipse (1.07 and .583);
+\end{scope}
+\draw[<->,ink,thick] (1.79,0)--(3.21,0) node[midway,above,font=\footnotesize\sffamily]{contact};
+\draw[<->,ink,thick] (6.79,0)--(8.21,0) node[midway,above,font=\footnotesize\sffamily]{drive};
+\end{tikzpicture}
+\end{center}
+\src{The three systems may occupy adjacent or overlapping traps. The cloud stores a population difference. It can contain many particles. A fixed number of statistical samples cannot supply the same information at arbitrary precision.}
+
+\Sub{The statistical target}
+For a pilot at $z$, set $u=(X-z)/b$. An inside row contributes signed coordinate amplitudes $u_j$ and slack amplitude $\sqrt{1-\norm u^2}$. Outside rows occupy an orthogonal port. Write $T$ for the coordinate block of their average state $\rho$. Away from boundary hits, differentiating the normalized biweight kernel gives
+\[
+ B=2T-\rho_{00}I,\qquad
+ \widehat H_b=\frac{4 C_d}{b^{d+2}}B,\qquad C_d=\frac{\Gamma(d/2+3)}{2\pi^{d/2}}.
+\]
+For a positive precision matrix $G$ with $\det G=1$, the leading bias is proportional to $\tr(G^{-1}B)$ when the pilot replaces the true Hessian. In two dimensions, for nonsingular $B$, use
+\[
+ G_*=\frac{|B|}{\sqrt{\det |B|}},\qquad
+ K=\log G_*=\dev\log|B|,\qquad \dev C=C-I\,\tr(C)/d.
+\]
+For definite curvature, arithmetic--geometric mean gives the unique minimum of the absolute trace. For opposite signs this choice cancels the trace. The criterion refers to the fitted pilot. Recovering an unknown population Hessian still requires statistical estimation.
+
+\Boxed{\textbf{The resource that matters is how data enter.} Reusable populations let the meter accumulate phase. Fresh independent pilots support an approximate local construction at increasing copy cost. For a classical density value on the family below, independent samples require $\Theta(\epsilon^{-2})$ even if processed coherently.}
+\src{The statistical criterion follows \href{https://arxiv.org/pdf/physics/0010063\#page=20}{C. C. Rodr\'iguez, \emph{Optimal Recovery of Local Truth}, section 5}. The local pulse construction and numerical tests here are proposals.}
+
+\newpage
+\Sec{Two neighboring interactions}
+\Sub{1 \quad Turn the population difference into a phase}
+Take balanced offsets $\pm e_1/2$ in fraction $p$ of the pilot pairs and $\pm e_2/2$ otherwise, with $1/4\le p\le3/4$. Allow the physical axes to be rotated by $\phi/2$. Write $X,Y,Z$ for Pauli matrices, $D_\phi=\cos\phi\,Z+\sin\phi\,X$ and $t=p-1/2$. Directly,
+\[
+ T=\tfrac18(I+2tD_\phi),\quad \rho_{00}=\tfrac34,\quad
+ B=-\tfrac12(I-tD_\phi),\qquad K=-\operatorname{atanh}(t)D_\phi .
+\]
+Store the two counts in modes with conserved occupations $n_1,n_2$ and known total $N$. With $\hat t=(\hat n_1-\hat n_2)/(2N)$, the first link is
+\[
+ H_{DM}=\frac{\hbar}{\tau}\hat t\otimes A_\phi,\qquad
+ A_\phi=\cos\phi\,X-\sin\phi\,Z.
+\]
+A short-range differential shift $\sum_j g_j\int \hat n_j(r)\hat s_A(r)\,\dd r$ gives this form. Project the densities onto fixed overlapping orbitals $w_j,w_M$. The two coefficients are $g_j\int |w_j|^2|w_M|^2\dd r$. Choose them equal and opposite with magnitude $\hbar/(2N\tau)$, removing common shifts. In a number sector, one interval gives $U=e^{-it A_\phi}$.
+
+\textbf{Encoding cost.} For aligned data $\phi=0$ is fixed. For rotated data the corresponding orientation must already be present in the coupling axis. The populations alone contain no orientation information. Loading a file into these modes costs work. If $N$ varies, the coupling or interval calibration must account for it.
+
+\Sub{2 \quad Couple the meter to the packet's quadrupole}
+Use dimensionless target quadratures $[x_i,\pi_j]=i\delta_{ij}$ in an isotropic trap of frequency $\omega$. For $a=Z,X$ define
+\[
+ Q_a=\tfrac14(x^\top a\pi+\pi^\top a x),\qquad
+ V_a(s)=\hbar\kappa\sin(2\omega s)\,a_M\otimes x^\top a x .
+\]
+This is a state-dependent local curvature. One model is a pinned meter with a finite-range pair potential proportional to $a_M\otimes x^\top a x\,e^{-\norm x^2/(2L^2)}$ in relative coordinates. The quadratic term dominates for packet widths small compared with $L$. Rotate the quadrupole by $45^\circ$ and the meter basis to switch from $Z$ to $X$.
+
+In the trap frame $x(s)=x\cos\omega s+\pi\sin\omega s$. Multiplication by $\sin(2\omega s)$ averages the pure squares to zero and leaves $Q_a$. For a weak resonant drive the effective link is $\hbar\kappa\,a_M\otimes Q_a$. Drive phase sets the sign. The population link is switched off during these kicks.
+\Sub{A classical comparison with the same input}
+Both links preserve every count sector. The joint unitary is of the form $\sum_n |n\rangle\langle n|\otimes V_n$, where $n$ labels the two counts. Ignoring the cloud gives exactly $\sum_n q_n V_n \sigma V_n^\dagger$ for initial meter and packet state $\sigma$ and count probabilities $q_n$. A classical counter with access to the same populations can draw or read $n$ and compute the ideal metric directly. Phases between different count sectors cannot improve this readout.
+\src{The quadrupole is an engineered interaction. A diagonal occupation shift by itself does not supply it. Related ingredients include \href{https://pubmed.ncbi.nlm.nih.gov/36179201/}{single-impurity Ramsey spectroscopy} and \href{https://arxiv.org/abs/1911.05810}{Drechsler et al.'s controlled-squeezing proposal}.}
+
+\newpage
+\Sec{Generate the logarithm with local pulses}
+\Sub{An echo selects the unknown orientation}
+Initialize the meter in $\ket{+Y}$. Since $YA_\phi Y=-A_\phi$, a fixed local $\pi$ rotation reverses the population evolution, $YUY=U^\dagger$. For $a=Z,X$, let $P_{ka}=U^{-k}aU^k$. The Pauli algebra gives
+\[
+ U^kYU^{-k}=Y\cos(2kt)+D_\phi\sin(2kt),\quad
+ \frac{P_{ka}+YP_{ka}Y}{2}=d_a\sin(2kt)\,Y,
+ \qquad (d_Z,d_X)=(\cos\phi,\sin\phi).
+\]
+The second equality follows by keeping just the $Y$ component of the traceless matrix $P_{ka}$. To implement the first term, evolve for $k$ intervals, apply the $a_M\otimes Q_a$ kick and undo the evolution. Conjugate this sequence by the same fixed meter rotation for the second term. Short alternating pulses add the two generators. No outcomes are averaged or rejected.
+
+\Sub{Choose all strengths before the run}
+Set $y=\sin(2t)$. On the promised interval $\arcsin y=2t$, hence
+\[
+ S(t)=\operatorname{atanh}t=F(y),\qquad F(y)=\operatorname{atanh}\big(\tfrac12\arcsin y\big).
+\]
+Write the odd Taylor polynomial through degree $L$ as $\sum_{m\le L}a_m y^m$. Expanding powers of sine gives
+\[
+ S_L(t)=\sum_{\substack{k\le L\\ k\ {\rm odd}}} c_k\sin(2kt),\qquad
+ c_k=(-1)^{(k-1)/2}\sum_{\substack{m=k\\m\ {\rm odd}}}^L
+ 2^{1-m}\binom{m}{(m-k)/2}a_m .
+\]
+Both Taylor series have nonnegative coefficients. The largest tail on this interval is exactly $\operatorname{atanh}(1/4)-S_L(1/4)$. It is $4.83\,10^{-5}$ at $L=7$ and $1.58\,10^{-6}$ at $L=11$. The weights use neither $t$ nor $\phi$.
+
+\Boxed{\centering$\displaystyle \sum_{k,a}\frac{c_k}{2}(P_{ka}+YP_{ka}Y)\otimes Q_a
+ = S_L(t)\,Y\otimes Q_{D_\phi}.$}
+
+On $\ket{+Y}$, the ideal summed evolution is $\exp[-i S_L Q_{D_\phi}]$. Since $i[Q_D,x]=Dx/2$, it maps $x$ to $e^{S_L D_\phi/2}x$, approaching $G_*^{-1/2}x$. The normalized compact root $\psi_0(x)=\sqrt{3/\pi}\,[1-\norm x^2]_+$ becomes $\psi_0(G_*^{1/2}x)$. The determinant stays one.
+
+\Sub{What replaces the global operation}
+The unknown parameter enters only through the interaction time accumulated under $H_{DM}$. Long and short contacts produce different sine harmonics. The nonlinear response comes from their predetermined weights. A single density-dependent phase with no intervening mixing would leave the populations fixed and could not perform this synthesis.
+
+\src{The equality in the box concerns the summed generators. Their separate finite pulses generally fail to commute. The next page charges that approximation. This is driven evolution at a prescribed time, with a fixed local rotation in place of any reflection about a data state.}
+
+\newpage
+\Sec{What the finite pulse sequence achieved}
+\Sub{Full meter and two-dimensional packet}
+For each odd $k$, order the four terms as $P_{kZ},YP_{kZ}Y,P_{kX},YP_{kX}Y$, each paired with its own $Q_a$. Use half steps on the first three, a full step on the fourth, then reverse the first three half steps. A full step has signed area $c_k/(2m)$. Repeat $m$ times. The sums for different harmonics commute. On a fixed spatial grid the symmetric product formula has error $O(m^{-2})$ for fixed $L$. This bound need not be uniform as the momentum cutoff grows.
+
+With $q=(L+1)/2$ harmonics, the unsimplified schedule uses $7mq$ quadrupole kicks and $14m\sum_{k\ {\rm odd}}k=14mq^2$ contact intervals including reversal. Local basis rotations, switching, packet preparation and readout take additional time.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrcrrr@{}}
+\toprule
+$n_1/N$ & $\phi$ & $L$ & Intervals & Joint fidelity & Metric error & Meter leakage\\
+\midrule
+147/200 & 0.81 & 7 & 1,792 & 0.999924 & 0.0751\% & $9.91\,10^{-7}$\\
+147/200 & 0.81 & 11 & 4,032 & 0.999921 & 0.0751\% & $1.16\,10^{-6}$\\
+50/200 & 1.19 & 11 & 4,032 & 0.999931 & 0.0658\% & $9.80\,10^{-7}$\\
+134/200 & 2.30 & 11 & 4,032 & 0.999948 & 0.0539\% & $5.65\,10^{-7}$\\
+100/200 & 0 & 11 & 4,032 & 1.000000 & 0.0003\% & $<10^{-20}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{Simulated on a $129^2$ spatial grid with $m=8$ and angles in radians. Joint fidelity is squared overlap with the ideal packet times the initial meter state. Metric error is relative Frobenius error. The $L=11$ sequence uses 336 kicks. All meter outcomes contribute to the spatial probability.}
+
+The two-component wavefunction evolves under sparse, skew-Hermitian finite differences on $[-1.65,1.65]^2$. The reference metric enters only the comparison. In the continuum $\E[xx^\top]=G_*^{-1}/8$, so invert eight times the unconditional second moment to reconstruct the metric. The total probability was one to twelve displayed decimal places.
+
+\Sub{What limits the accuracy}
+At $p=147/200$ and $\phi=0.81$, the joint norm difference from the exact $L=11$ exponential on a $65^2$ grid was $0.01973,0.00546,0.00138,0.000345$ for $m=2,4,8,16$. Doubling $m$ eventually reduced this error fourfold. Increasing $L$ alone barely changed the final metric at fixed grid and $m$.
+
+\Boxed{\textbf{Scope of verification.} These are rotating-frame simulations of an engineered effective Hamiltonian. Their fidelity excludes calibration drift, finite-range corrections, off-resonant terms, motional heating and atom loss. A large cloud is treated in a conserved number sector. No many-body ground-state preparation or laboratory speedup has been demonstrated.}
+\src{The accompanying code also tests a distinct two-system source with $t=\sin(2\theta)/2$. Its exact odd harmonic coefficients are $2(-1)^{(k-1)/2}(2-\sqrt3)^k/k$, obtained by expanding the two logarithms in $\operatorname{atanh}$. That version assumes a native phase source.}
+
+\newpage
+\Sec{A route for arbitrary multivariate pilots}
+\textbf{A few systems at a time suffice if fresh pilots keep arriving.} This alternative uses the original pilot matrix directly. Give a probe a path qubit and a $d$-level axis. Couple it to a neighboring pilot with the dimensionless exchange
+\[
+ W=2\sum_{j,k=1}^d\ket j\bra k\otimes\ket k\bra j-I\otimes\ket0\bra0,\qquad
+ H_{\rm link}=\hbar\nu\ket1\bra1_{\rm path}\otimes W .
+\]
+This is a path-dependent internal exchange on two sites. It is zero on the outside port. Its mean is $B$, since $\tr_{\rm pilot}[W(I\otimes\rho)]=2T-\rho_{00}I$. Mode-selective exchange is an engineering assumption. Its local dimension and number of transitions grow with $d$.
+
+\Sub{From a weak encounter to the spectral function}
+Initialize the probe in $\ket{+}_{{\rm path}}\ket v$. For area $\delta=\nu\Delta s$, the path coherence propagates on the axis by
+\[
+ D_\delta=\tr_{\rm pilot}[e^{-i\delta W}(I\otimes\rho)]
+ =\big[1+(\cos 2\delta-1)\tr T+(e^{i\delta}-1)\rho_{00}\big]I-i\sin(2\delta)T .
+\]
+After $n$ fresh encounters, $D_{u/n}^{\,n}=e^{-iuB}+O(u^2/n)$ at fixed $u$. The mean path $X$ signal tends to $v^\top\cos(uB)v$ and the $Y$ signal to $-v^\top\sin(uB)v$. Used pilots may be retained coherently or ignored unconditionally. No measurement is required.
+
+For a gap $|\lambda(B)|\ge\gamma>0$, the damped cosine integral gives
+\[
+ K_\eta=-\int_0^\infty e^{-\eta u}\dev\cos(uB)\frac{\dd u}{u}
+ =\tfrac12\dev\log(B^2+\eta^2 I),\qquad
+ \norm{K_\eta-\dev\log|B|}=O(\eta^2/\gamma^2).
+\]
+Differentiate the scalar integral with respect to an eigenvalue and remove the common constant with $\dev$. Quadrature implements a finite approximation. For a symmetric $C=\cos(uB)$, use $v=e_i$ for $C_{ii}$ and $v_\pm=(e_i\pm e_j)/\sqrt2$ for $C_{ij}=(v_+^\top Cv_+-v_-^\top Cv_-)/2$.
+
+\Sub{Drive the target without reading out the matrix}
+For each coefficient, couple the path weakly by $\exp(-i a X_{\rm path}\otimes Q_E)$, using $E=e_i e_i^\top-I/d$ or $e_i e_j^\top+e_j e_i^\top$. Tracing the probe gives the commutator with $a\langle X\rangle Q_E$ to first order. Sum signed weights for $-K_\eta$ and repeat with fresh probes at reduced strength. At finite cutoff the accumulated second-order noise vanishes in the weak limit.
+
+\Sub{Limits of the construction}
+The limits are ordered. First choose damping, then a finite time range and quadrature, then enough pilot encounters and target kicks for those weights. The omitted large-time integral is bounded in norm by $2e^{-\eta U}/(\eta U)$ past $U$. Near a zero eigenvalue the required time range grows. A finite apparatus realizes a regularized shape. The process uses continually renewed inputs and is not a closed three-particle evolution.
+
+\src{For definite curvature this yields the normalized absolute Hessian in all dimensions. For $r$ positive and $s$ negative eigenvalues, both nonzero and known, add $\tfrac12\log(r/s)\dev\sgn B$ to $K$. Obtain the sign from $(2/\pi)\int_0^\infty e^{-\eta u}\sin(uB)\,\dd u/u$ as $\eta\downarrow0$. The positive and negative blocks then cancel in the bias trace. For a 2D saddle the correction vanishes.}
+
+\newpage
+\Sec{Why fresh data cannot give the speedup}
+\Sub{The cost of the exchange construction}
+For a rotated peak with eigenvalues $(-0.75,-0.25)$, the operator error of $D_{2/n}^{\,n}$ against $e^{-2iB}$ fell from $0.0260$ at $n=128$ to $0.000412$ at $n=8{,}192$. For a saddle $(-0.30,0.70)$ it fell from $0.0415$ to $0.000661$. The inverse-copy law is visible.
+
+The next check evaluates the cosine filter including finite encounters. Relative errors compare $e^{K_\eta}$ as realized by the discrete filter to the undamped target, before the additional weak kicks for transferring it to the packet.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\eta$ & Encounters per path & Time nodes & Peak error & Saddle error\\\midrule
+0.1000 & 2,048 & 7,000 & 3.051\% & 1.904\%\\
+0.0500 & 8,192 & 14,000 & 0.800\% & 0.486\%\\
+0.0250 & 32,768 & 28,000 & 0.202\% & 0.122\%\\
+0.0125 & 131,072 & 56,000 & 0.051\% & 0.030\%\\\bottomrule
+\end{tabular}
+\end{center}
+\src{An intentionally simple midpoint rule with spacing $0.02$ through $14/\eta$. The last row would use over seven billion pilot encounters per direction and transfer round. The simulator uses matrix powers. These counts describe this implementation, not lower bounds on all algorithms. See \href{https://arxiv.org/abs/1608.00281}{Kimmel et al.} for sample-based Hamiltonian simulation.}
+
+\Sub{A fixed number of independent pilots cannot give the exact packet}
+In the aligned family, $\rho_p=\operatorname{diag}(3/4,p/4,(1-p)/4,0)$. For every interior $p$, any fixed number of copies is a mixture of the same basis strings with positive weights. A fixed physical channel maps those strings to fixed output states. If their mixture is pure at even one interior $p$, every component must be that same pure state. The exact required pure packet varies with $p$, a contradiction. This argument includes arbitrary ancillas and coherent local interactions. It excludes exact deterministic preparation from these copies.
+
+Even $M$ coherent label copies cannot produce the exact family deterministically. Their inputs span at most $M+1$ dimensions. The compact roots for distinct $p$ are linearly independent. Order them by support radius along the first axis and examine successive positive-area caps covered only by the outermost remaining ellipse. A unitary dilation with pure packet outputs must produce each root times an environment vector, preserving this independence. Choosing $M+2$ values of $p$ contradicts the input dimension.
+
+\Sub{A lower bound for approximate numerical inference}
+At evaluation offset $e_1/\sqrt2$ and $h=1$, let $g=\sqrt{(1-t)/(1+t)}$ and $f_*(p)=(3/\pi)(1-g/2)^2$. Differentiation gives $0.43<f_*'<0.60$ on the promised interval. The cases $p_\pm=1/2\pm4\epsilon$ therefore differ by more than $2\epsilon$ for sufficiently small $\epsilon$.
+
+Even the more informative pure label states $\sqrt p\ket1+\sqrt{1-p}\ket2$ have squared overlap $(1-64\epsilon^2)^M$ for $M$ copies. Dephasing and adding slack recovers $\rho_p$. Binary discrimination with success $2/3$ requires trace distance at least $1/3$, hence
+\[
+ M\ \ge\ \frac{\log(9/8)}{-\log(1-64\epsilon^2)}=\Omega(\epsilon^{-2}).
+\]
+Classical label averaging matches this order. The result is for an additive-error scalar answer from independent samples. A single approximate quantum packet is a different output.
+
+\newpage
+\Sec{What repeated phase access can buy}
+\Sub{A separate sensing experiment}
+For a fixed aligned population, $k$ local contact intervals on $\ket{+Y}$ give expectations $\langle Y\rangle=\cos(k\alpha)$ and $\langle Z\rangle=\sin(k\alpha)$, where $\alpha=2t$. The experiment below reads the meter directly. No squeezing is needed. Let $k=2^j$ for $0\le j\le J$ and collect $R_j=64+36(J-j)$ shots in each basis. All settings are predetermined. After the run, unwrap each measured angle to the nearest phase consistent with the preceding estimate, then divide by $2^j$.
+
+Both component errors are at most $1/3$ except with probability $4e^{-R_j/18}$ by Hoeffding's inequality. Their combined error is then below $1/2$, giving an angular error below $\pi/6$. Unwrapping succeeds inductively. The sum of failure bounds is below $0.134$. Thus $Q=2\sum_j2^j R_j=\Theta(2^J)$ intervals yield scalar error $O(1/Q)$ at constant confidence. A first failure at stage $j$ changes the final estimate by $O(2^{-j})$, so the same rate holds in RMS since $4e^{-36/18}<1$. A telescoping bound on $Q$ unitaries gives distinguishability at most $Q|\Delta t|$, matching the order for an unknown continuous coupling.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Budget $Q$ & Coherent phase & One pass & Decaying phase & Classical labels\\\midrule
+1,184 & 0.006438 & 0.006780 & 0.007041 & 0.006592\\
+5,840 & 0.001616 & 0.003088 & 0.002205 & 0.002954\\
+24,896 & 0.000404 & 0.001485 & 0.001353 & 0.001438\\
+101,552 & 0.000102 & 0.000743 & 0.002345 & 0.000714\\
+408,608 & 0.000025 & 0.000373 & 0.002231 & 0.000358\\\bottomrule
+\end{tabular}
+\end{center}
+\src{RMS error of $f_*$ in 20,000 simulated trials per row with uniform $t\in[-1/4,1/4]$. Budget counts exposure intervals or independent labels, as appropriate. One pass uses $Q$ separate single-interval $Z$ measurements. Decaying phase uses visibility $e^{-k/64}$ with the same unoptimized schedule. All outcomes count. This noise model tests the meter alone. See \href{https://arxiv.org/abs/0809.3308}{Higgins et al.} for nonadaptive multipass estimation.}
+
+\Boxed{\textbf{The comparison changes the input resource.} A two-mode classical wave with the same phase and shot statistics gives the same Ramsey likelihood. If a file supplies the populations, tallying the labels already gives $p$. If they arise from $N$ random labels, uncertainty in the population fraction remains of order $N^{-1/2}$. A superposition of counts generally entangles the packet with the count sectors. No general quantum advantage follows.}
+
+\Sub{The experiment worth trying first}
+Use the aligned cloud, vary $p$ through $1/4,1/2,3/4$ and record every target position. The predicted ratio $\E[x_1^2]/\E[x_2^2]=(1+t)/(1-t)$ is $3/5,1,5/3$. Reverse the imbalance and verify that the long axis swaps. Disable the quadrupole as a control. Compare the measured aspect ratio with a direct population count and measure fringe visibility across the actual pulse duration. This tests the interaction separately from any computational claim.
+\Sub{Resolving the nonlinear part costs more}
+For aligned packets set $\widehat S=\tfrac12\log(\overline{x_1^2}/\overline{x_2^2})$. In circular coordinates $u$ the moments are $\E[u_i^2]=1/8$, $\E[u_i^4]=3/80$ and $\E[u_1^2u_2^2]=1/80$. Linearizing the log ratio gives $\operatorname{Var}(\widehat S)\simeq0.8/M$ for $M$ independent positions. At $t=1/4$, the exact $S=0.255413$ differs from a linear squeeze $S=t$ by only $0.005413$. A nominal five-standard-error separation needs about $683{,}000$ positions with perfect calibration. A simulation of 1,000 trials at $M=4{,}096$ gave RMS error $0.01390$, close to the predicted $0.01398$.
+
+\end{document}

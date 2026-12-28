@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={What can multivariate Droplets prove?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad STATISTICAL ADVANTAGE}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Mathematical guarantees and reproducible tests}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\Sec{What can multivariate Droplets prove?}
+\textbf{The clearest use of the full distribution is to show several plausible outcomes at once.}
+For a response concentrated near $-2$ and $+2$, a mean near zero can be misleading. A single prediction interval can include a long gap where outcomes never occur.
+
+\Sub{A prediction with two separate ranges}
+In a synthetic example with three predictors, the calibrated Droplet at $x=(0,0,0)$ returns
+\[
+ [-2.059,-1.943]\ \cup\ [1.911,2.088].
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.16cm,y=0.83cm,font=\small\sffamily]
+\foreach \x in {-2,-1,0,1,2}{
+ \draw[gray!30] (\x,-.15)--(\x,2.5);
+ \node[gray,below] at (\x,-.15){$\x$};}
+\node[anchor=east,ink] at (-2.37,2.15){Possible outcomes};
+\node[anchor=east,ink] at (-2.37,1.22){Single interval};
+\node[anchor=east,ink] at (-2.37,.3){Droplet set};
+\foreach \x in {-2,2}{\fill[ink] ({\x-.1},1.99) rectangle ({\x+.1},2.31);}
+\fill[gold!85] (-2.042914,1.06) rectangle (2.242009,1.38);
+\fill[teal] (-2.059,.14) rectangle (-1.943,.46);
+\fill[teal] (1.911,.14) rectangle (2.088,.46);
+\draw[gray] (-2.44,-.15)--(2.44,-.15);
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\src{The first row shows the two bands allowed across all predictors. The middle row is a calibrated interval around the training mean. The bottom row uses the fitted density at the stated input.}
+
+\Boxed{\textbf{Finite-sample result.} In the two-band model on page 2, any single interval with 90\% marginal coverage must have expected length at least 3.04. The calibrated Droplet has length at most 1.60 and at least 90\% marginal coverage. This gives a reduction of at least 47\% under the stated assumptions.}
+\Sub{How much comes from the kernel?}
+We fitted 80 synthetic rows, calibrated on 399 fresh rows and tested on 4,000 more. Each method targeted 90\% marginal coverage. The three density models used the same component covariance.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Observed coverage & Mean set length\\\midrule
+Mean-centered interval & 91.50\% & 4.285\\
+Gaussian density set & 89.18\% & 0.285\\
+Epanechnikov density set & 90.03\% & 0.311\\
+\textbf{Droplet density set} & \textbf{90.40\%} & \textbf{0.301}\\\bottomrule
+\end{tabular}
+\end{center}
+Length uses the first 100 test inputs. Coverage uses every test row. The guarantee averages over calibration and future draws, so any single split can fall below 90\%. All three density methods avoid the gap. The large gain comes from allowing disconnected predictions.
+\src{Page 3 proves a kernel-specific advantage for estimating density gradients. Page 4 evaluates real prediction tasks. Page 5 distinguishes statistical accuracy from quantum query cost.}
+
+\newpage
+\Sec{How the conditional estimator works}
+For $n$ observations $Z_i\in\R^d$ and a common positive definite squared-radius matrix $S$, the normalized Droplet is the classical multivariate biweight kernel estimate
+\[
+ \widehat f(z)=\frac{\Gamma(d/2+3)}{2n\pi^{d/2}\sqrt{\det S}}
+ \sum_{i=1}^n[1-(z-Z_i)^\top S^{-1}(z-Z_i)]_+^2.
+\]
+\Sub{Conditioning preserves a simple mixture}
+Observe coordinates $A$ at $x$. Let $B$ contain the $r$ remaining coordinates. Write
+\begin{align*}
+ s_i&=[1-(x-Z_{iA})^\top S_{AA}^{-1}(x-Z_{iA})]_+, &
+ w_i&\propto s_i^{2+r/2},\\
+ m_i&=Z_{iB}+S_{BA}S_{AA}^{-1}(x-Z_{iA}), &
+ T&=S_{BB}-S_{BA}S_{AA}^{-1}S_{AB}.
+\end{align*}
+Completing the square and integrating the free coordinates gives the power $2+r/2$. Multiply weights by any observed categorical likelihoods and normalize. A zero total means the evidence is outside fitted support. Each active component has center $m_i$ and shape $s_iT$. With $\mu=\sum_iw_i m_i$, the fitted conditional covariance is
+\[
+ \sum_i w_i\left[(m_i-\mu)(m_i-\mu)^\top+\frac{s_iT}{r+6}\right].
+\]
+Each coordinate has a rescaled symmetric beta law within each component, with both parameters $(r+5)/2$. This gives conditional quantiles without Monte Carlo. For $r=1$, each component is a quartic on its interval. The software finds the density ranges by solving a polynomial between successive endpoints.
+\Sub{Calibrate the density cutoff}
+For a scalar $Y$, use the score $s(x,y)=\widehat f(y\mid x)$, defined as zero at unsupported $x$. Keep all fitting and tuning independent of $m$ exchangeable calibration rows and the test row. Let $t$ be the $k$th smallest calibration score, $k=\lfloor\alpha(m+1)\rfloor$, with $t=0$ if $k=0$. Return $C(x)=\{y:s(x,y)\ge t\}$. Exchangeability of ranks bounds the chance of exclusion by $k/(m+1)\le\alpha$. Ties are conservative. Coverage is marginal over inputs and calibration.
+
+\Sub{Proof of the length advantage}
+Take independent, identically distributed rows with $X\in[-1,1]^p$, $p\ge1$. Given any $x$, $Y$ falls with equal probability in $[-2.1,-1.9]$ or $[1.9,2.1]$. Fix training data covering both bands and use $S=\operatorname{diag}(16pI_p,0.3^2)$. Every possible outcome has a same-band row at squared distance at most $1/4+(0.2/0.3)^2<1$. Thus $k\ge1$ gives $t>0$. The set lies in $[-2.4,-1.6]\cup[1.6,2.4]$, of total length 1.6.
+
+Any single interval touching only one band has coverage at most $1/2$ given its input and calibration. To reach 90\% on average it must touch both with probability at least $0.8$. It then spans at least $3.8$, giving $\E|I|\ge0.8(3.8)=3.04$. Both guarantees use the same fixed training condition.
+\src{Related work on density-based conformal sets includes \href{https://www.jmlr.org/papers/v23/20-797.html}{Izbicki, Shimizu and Stern (2022)}. The implementation uses one pooled cutoff.}
+
+\newpage
+\Sec{Where the Droplet kernel is optimal}
+\textbf{Target.} Estimate the gradient $\nabla f$ of a smooth joint density from independent samples. This measures how the density changes with the coordinates. A useful gradient can guide searches for peaks, although peak location and classification have different losses.
+
+\Sub{An exact variational statement}
+Take nonnegative probability kernels $K\in H^1(\R^d)$, centered with covariance $I$. Write $R_1(K)=\int\norm{\nabla K}^2$. Set $a=d+6$ and $B(u)=c[1-\norm{u}^2/a]_+^2$, with $c$ chosen to normalize mass. Radial integration gives $\E_B\norm{U}^2=d$, hence covariance $I$.
+\Boxed{\textbf{Theorem.} The Droplet $B$ uniquely minimizes $R_1$ over this entire class, including nonspherical competitors.}
+\textbf{Proof.} Inside the ball, $-\Delta B=L(u)=4c[d/a-(d+2)\norm{u}^2/a^2]$. Outside, $-\Delta B=0$ and $L<0$. The normal derivative vanishes on the boundary, so there is no surface term. Since the mass and second moments match, $\int L(K-B)=0$. Thus
+\[
+ \int\nabla B\cdot\nabla(K-B)=\int(-\Delta B-L)(K-B)\ge0.
+\]
+The integrand on the right is zero inside and nonnegative outside. Expanding $R_1(K)$ gives $R_1(K)-R_1(B)\ge\norm{\nabla(K-B)}_2^2$. Equality requires that $K-B$ be constant and integrable, hence zero.
+\Sub{What this means for estimation}
+For fixed $d$, $f\in H^3$, isotropic bandwidth $h\to0$, and $nh^{d+2}\to\infty$, the leading mean integrated squared gradient error is
+\[
+ \mathrm{AMISE}_{1}(h)=\frac{h^4}{4}\norm{\nabla\Delta f}_2^2+
+ \frac{R_1(K)}{nh^{d+2}}.
+\]
+The bias follows by expanding the kernel Fourier transform to second order. Integrated variance is the displayed variance term minus $\norm{K_h*\nabla f}_2^2/n$. The bias term is common to the class. Optimizing $h$ separately raises roughness ratios to the power $4/(d+6)$. For density itself, use $R_0(K)=\int K^2$ and exponent $4/(d+4)$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Six dimensions, optimized leading risk & Droplet / Gaussian & Droplet / Epanechnikov\\\midrule
+Density & 0.83385 & 1.01323\\
+Density gradient & \textbf{0.79042} & \textbf{0.92977}\\\bottomrule
+\end{tabular}
+\end{center}
+For $v=d/2$, $R_0(B)/R_0(G)=6\Gamma(v+3)[2/(v+3)]^v/[(v+3)(v+4)]$ and $R_0(E)/R_0(G)=2\Gamma(v+2)[2/(v+2)]^v/(v+2)$. For gradient ratios against $G$, multiply the first by $2(v+4)/[3(v+3)]$ and keep the second unchanged.
+\src{This is a classical kernel property. See \href{https://www.mvstat.net/tduong/research/publications/duong-2015-stat-prob-lett.pdf}{Duong (2015)} and \href{https://mvstat.net/tduong/research/publications/chacon-duong-wand-2011-stat-sinica.pdf}{Chac\'on, Duong and Wand (2011)}. The result is specific to integrated density-gradient error.}
+
+\newpage
+\Sec{What survives at finite sample sizes?}
+\Sub{A known six-dimensional distribution}
+Consider the equal mixture of $N(-2e_1,I_6)$ and $N(2e_1,I_6)$ with 1,000 independent rows. We can compute expected integrated squared error without random training runs. Let $j=0$ for density and $j=1$ for gradient. With Fourier transforms $F$ of $f$ and $P$ of the kernel, the exact risk equals
+\[
+ \frac{R_j(K)}{nh^{d+2j}}+\int_{\R^d}\frac{\norm{u}^{2j}|F(u)|^2}{(2\pi)^d}
+ \left[|1-P(hu)|^2-\frac{|P(hu)|^2}{n}\right]\dd u .
+\]
+We integrated this expression numerically and selected each bandwidth using the true risk. Normalizing by the integrated squared true density or gradient makes a comparison within each row straightforward.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Relative expected error & Gaussian & Epanechnikov & Droplet\\\midrule
+Density & 0.20828 & \textbf{0.18726} & 0.18785\\
+Density gradient & 0.37408 & 0.36083 & \textbf{0.33787}\\\bottomrule
+\end{tabular}
+\end{center}
+The Droplet reduces gradient error by 9.7\% versus Gaussian and 6.4\% versus Epanechnikov. The bandwidths use knowledge unavailable on ordinary datasets. These numbers quantify one fully specified model.
+\Sub{Four real prediction tasks}
+Three repeats of five outer folds gave held-out predictions. In each training fold, three inner folds selected every model's settings. Preprocessing used only the corresponding fit rows. Classification uses the sum of squared class-probability errors per row (Brier score). Regression uses root mean squared error in original units. Lower is better within each column.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Iris & Wine & Wisconsin & Diabetes\\
+Sample size $\times$ predictors & $150\times4$ & $178\times13$ & $569\times30$ & $442\times10$\\\midrule
+Droplet & 0.09849 & 0.06883 & 0.09500 & \textbf{54.683}\\
+Gaussian kernel & 0.09165 & 0.07478 & 0.05916 & 55.070\\
+Epanechnikov kernel & 0.08760 & 0.06704 & 0.10372 & 54.956\\
+Logistic or ridge regression & \textbf{0.04846} & \textbf{0.03234} & \textbf{0.04351} & 54.874\\
+Nearest neighbors & 0.07248 & 0.06730 & 0.05948 & 57.416\\
+Random forest & 0.06764 & 0.05663 & 0.06544 & 56.864\\\bottomrule
+\end{tabular}
+\end{center}
+Logistic regression led all three classification tasks. The 0.35\% gap between the Droplet and ridge regression on Diabetes is too small to claim a reliable win from these overlapping splits. At unsupported inputs, compact kernels used the training mean or class frequencies. This occurred on 79 of 1,707 Droplet predictions for Wisconsin. High-dimensional sparsity remains a practical limitation.
+\src{Data come from \href{https://scikit-learn.org/stable/datasets/toy_dataset.html}{scikit-learn's bundled datasets}. The archive includes the tuning grids, exact splits by seed, fold losses and fallback counts. These are statistical benchmarks with no clinical interpretation.}
+
+\newpage
+\Sec{Does quantum computation add an advantage?}
+\textbf{One precise task admits a separation.} Fix the already fitted kernel, category rules and evidence. Estimate one fitted conditional probability to additive error $\epsilon$ with success probability at least $2/3$. Let $0\le w_i\le1$ be the unnormalized evidence weight after stripping off the common scale. Let $g_i\in[0,1]$ be the component probability of the requested event. Write
+\[
+ D=\frac1n\sum_i w_i\ge p>0,\qquad A=\frac1n\sum_i w_i g_i,\qquad q=A/D.
+\]
+Assume a known $p$, no precomputed index or summaries, and an oracle returning row $i$. The quantum algorithm may query this oracle coherently and reversibly. Count row queries only. For $0<p\le1/8$, $0<\epsilon\le1/16$ and $n$ sufficiently large compared with $1/(p\epsilon^2)$, the worst-case query costs are
+\Boxed{\centering Classical randomized $\displaystyle\Theta\!\left(\frac{1}{p\epsilon^2}\right)$\qquad
+Quantum coherent $\displaystyle\Theta\!\left(\frac{1}{\sqrt p\,\epsilon}\right)$.}
+\Sub{Upper bounds}
+A classical sample mean for either quantity has variance at most $D$ per draw. Chebyshev's inequality and a union bound give both estimates to error $\epsilon D/4$ in $O(1/(p\epsilon^2))$ draws. For the quantum algorithm, prepare a uniform row index, compute the score, rotate a flag with that success probability, and uncompute. Amplitude estimation with $M$ queries up to constants bounds each error by
+\[
+ 2\pi\sqrt{D}/M+\pi^2/M^2.
+\]
+Choosing $M=O(1/(\epsilon\sqrt p))$ suffices after a constant number of repetitions. In either case, the ratio error is at most $(\epsilon/2)/(1-\epsilon/4)<\epsilon$. There is no postselection on rare evidence.
+\Sub{Why both costs are necessary}
+Use one input coordinate with unit support radius, condition at zero and turn off label smoothing. A center at zero gives weight one, and a center at two gives zero. For a classical lower bound, let each row be active independently with probability $2p$. Active labels are Bernoulli with parameter $1/2\pm2\epsilon$ and inactive rows are identical across the two cases. For sufficiently large $n$, concentration gives $D\ge p$ and fitted fractions within $\epsilon/2$ of the two parameters with high probability. Each new row contributes $O(p\epsilon^2)$ relative entropy, even for adaptive queries. Distinguishing with constant advantage requires the stated number of reads.
+
+For the quantum bound, fix $b=\lceil pn\rceil$ known active rows with label zero. Among the remaining rows, let $t$ hidden ones denote active rows with label one. Distinguishing $t=b$ from $t=b+\lceil16\epsilon b\rceil$ is necessary because $q=t/(b+t)$ differs by more than $2\epsilon$. The approximate-counting lower bound gives $\Omega(\sqrt{bn}/(\epsilon b))$ queries.
+\src{See \href{https://arxiv.org/pdf/quant-ph/0005055\#page=19}{Brassard et al., Theorem 12} and \href{https://arxiv.org/pdf/quant-ph/9804066\#page=3}{Nayak and Wu, Corollary 1.2}. Loading memory, fitting, arithmetic precision and repeated output queries can erase the gain. The proof gives no reduction in statistical error for a fixed file. No quantum hardware was used.}
+\end{document}

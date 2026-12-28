@@ -1,0 +1,858 @@
+{
+  "action": [
+    0.8836880751073475,
+    0.5182850765636884,
+    0.5179152543897242,
+    0.5177219423649724,
+    0.5175320927232205,
+    0.5173495744645284,
+    0.5171739104094708,
+    0.5170044391071722,
+    0.5168405704256768
+  ],
+  "alpha": 0.01,
+  "beta": 0.49,
+  "environment": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "law": "ridge",
+  "normalization": "exp(-i theta_radians P)",
+  "ordering": "zero-based indices, chronological pulse order, low signal bit first",
+  "periods": 3,
+  "pulses": [
+    {
+      "index": 0,
+      "pauli": "Y",
+      "period": 0,
+      "theta_radians": -0.06932870443878773,
+      "wires": [
+        4
+      ]
+    },
+    {
+      "index": 1,
+      "pauli": "Y",
+      "period": 0,
+      "theta_radians": 0.017227453293998496,
+      "wires": [
+        5
+      ]
+    },
+    {
+      "index": 2,
+      "pauli": "Y",
+      "period": 0,
+      "theta_radians": -0.10730966309360335,
+      "wires": [
+        6
+      ]
+    },
+    {
+      "index": 3,
+      "pauli": "Y",
+      "period": 0,
+      "theta_radians": -0.09604391402445615,
+      "wires": [
+        7
+      ]
+    },
+    {
+      "index": 4,
+      "pauli": "Y",
+      "period": 0,
+      "theta_radians": -0.09328679239364131,
+      "wires": [
+        0
+      ]
+    },
+    {
+      "index": 5,
+      "pauli": "Y",
+      "period": 0,
+      "theta_radians": 0.04612978591960473,
+      "wires": [
+        1
+      ]
+    },
+    {
+      "index": 6,
+      "pauli": "Y",
+      "period": 0,
+      "theta_radians": -0.02796365184494891,
+      "wires": [
+        2
+      ]
+    },
+    {
+      "index": 7,
+      "pauli": "Y",
+      "period": 0,
+      "theta_radians": 0.08108324318514706,
+      "wires": [
+        3
+      ]
+    },
+    {
+      "index": 8,
+      "pauli": "Z",
+      "period": 0,
+      "theta_radians": 0.10716962793579568,
+      "wires": [
+        4
+      ]
+    },
+    {
+      "index": 9,
+      "pauli": "Z",
+      "period": 0,
+      "theta_radians": 0.06926933492122012,
+      "wires": [
+        5
+      ]
+    },
+    {
+      "index": 10,
+      "pauli": "Z",
+      "period": 0,
+      "theta_radians": 0.06694326648417892,
+      "wires": [
+        6
+      ]
+    },
+    {
+      "index": 11,
+      "pauli": "Z",
+      "period": 0,
+      "theta_radians": -0.07774340711856544,
+      "wires": [
+        7
+      ]
+    },
+    {
+      "index": 12,
+      "pauli": "Z",
+      "period": 0,
+      "theta_radians": 0.09447971702265819,
+      "wires": [
+        0
+      ]
+    },
+    {
+      "index": 13,
+      "pauli": "Z",
+      "period": 0,
+      "theta_radians": 0.1094176201606502,
+      "wires": [
+        1
+      ]
+    },
+    {
+      "index": 14,
+      "pauli": "Z",
+      "period": 0,
+      "theta_radians": 0.08384309275412652,
+      "wires": [
+        2
+      ]
+    },
+    {
+      "index": 15,
+      "pauli": "Z",
+      "period": 0,
+      "theta_radians": 0.007156481868992143,
+      "wires": [
+        3
+      ]
+    },
+    {
+      "index": 16,
+      "pauli": "ZZ",
+      "period": 0,
+      "theta_radians": 0.11102868819357911,
+      "wires": [
+        4,
+        5
+      ]
+    },
+    {
+      "index": 17,
+      "pauli": "ZZ",
+      "period": 0,
+      "theta_radians": 0.10473200012558175,
+      "wires": [
+        5,
+        6
+      ]
+    },
+    {
+      "index": 18,
+      "pauli": "ZZ",
+      "period": 0,
+      "theta_radians": 0.11938070285713759,
+      "wires": [
+        6,
+        7
+      ]
+    },
+    {
+      "index": 19,
+      "pauli": "ZZ",
+      "period": 0,
+      "theta_radians": 0.08064992246634757,
+      "wires": [
+        0,
+        1
+      ]
+    },
+    {
+      "index": 20,
+      "pauli": "ZZ",
+      "period": 0,
+      "theta_radians": 0.005265338487312326,
+      "wires": [
+        1,
+        2
+      ]
+    },
+    {
+      "index": 21,
+      "pauli": "ZZ",
+      "period": 0,
+      "theta_radians": -0.018319542606185586,
+      "wires": [
+        2,
+        3
+      ]
+    },
+    {
+      "index": 22,
+      "pauli": "XX",
+      "period": 0,
+      "theta_radians": -0.02142103063771538,
+      "wires": [
+        0,
+        4
+      ]
+    },
+    {
+      "index": 23,
+      "pauli": "XX",
+      "period": 0,
+      "theta_radians": 0.0671486476184361,
+      "wires": [
+        1,
+        5
+      ]
+    },
+    {
+      "index": 24,
+      "pauli": "XX",
+      "period": 0,
+      "theta_radians": -0.08064747763294823,
+      "wires": [
+        2,
+        6
+      ]
+    },
+    {
+      "index": 25,
+      "pauli": "XX",
+      "period": 0,
+      "theta_radians": 0.03801360319300143,
+      "wires": [
+        3,
+        7
+      ]
+    },
+    {
+      "index": 26,
+      "pauli": "Y",
+      "period": 1,
+      "theta_radians": 0.06457919649578354,
+      "wires": [
+        4
+      ]
+    },
+    {
+      "index": 27,
+      "pauli": "Y",
+      "period": 1,
+      "theta_radians": 0.035829638069877594,
+      "wires": [
+        5
+      ]
+    },
+    {
+      "index": 28,
+      "pauli": "Y",
+      "period": 1,
+      "theta_radians": -0.034602166750411376,
+      "wires": [
+        6
+      ]
+    },
+    {
+      "index": 29,
+      "pauli": "Y",
+      "period": 1,
+      "theta_radians": -0.02908054028380472,
+      "wires": [
+        7
+      ]
+    },
+    {
+      "index": 30,
+      "pauli": "Y",
+      "period": 1,
+      "theta_radians": -0.07331080282307367,
+      "wires": [
+        0
+      ]
+    },
+    {
+      "index": 31,
+      "pauli": "Y",
+      "period": 1,
+      "theta_radians": -0.0004338882892464307,
+      "wires": [
+        1
+      ]
+    },
+    {
+      "index": 32,
+      "pauli": "Y",
+      "period": 1,
+      "theta_radians": 0.1188068613691662,
+      "wires": [
+        2
+      ]
+    },
+    {
+      "index": 33,
+      "pauli": "Y",
+      "period": 1,
+      "theta_radians": 0.03723145117188599,
+      "wires": [
+        3
+      ]
+    },
+    {
+      "index": 34,
+      "pauli": "Z",
+      "period": 1,
+      "theta_radians": 0.06114157433508516,
+      "wires": [
+        4
+      ]
+    },
+    {
+      "index": 35,
+      "pauli": "Z",
+      "period": 1,
+      "theta_radians": 0.07643723693742405,
+      "wires": [
+        5
+      ]
+    },
+    {
+      "index": 36,
+      "pauli": "Z",
+      "period": 1,
+      "theta_radians": -0.043756011426977895,
+      "wires": [
+        6
+      ]
+    },
+    {
+      "index": 37,
+      "pauli": "Z",
+      "period": 1,
+      "theta_radians": -0.04578950574611391,
+      "wires": [
+        7
+      ]
+    },
+    {
+      "index": 38,
+      "pauli": "Z",
+      "period": 1,
+      "theta_radians": 0.03687562196892842,
+      "wires": [
+        0
+      ]
+    },
+    {
+      "index": 39,
+      "pauli": "Z",
+      "period": 1,
+      "theta_radians": 0.0258457140744879,
+      "wires": [
+        1
+      ]
+    },
+    {
+      "index": 40,
+      "pauli": "Z",
+      "period": 1,
+      "theta_radians": 0.04996592046232044,
+      "wires": [
+        2
+      ]
+    },
+    {
+      "index": 41,
+      "pauli": "Z",
+      "period": 1,
+      "theta_radians": -0.06480599437850167,
+      "wires": [
+        3
+      ]
+    },
+    {
+      "index": 42,
+      "pauli": "ZZ",
+      "period": 1,
+      "theta_radians": -0.10090568223445295,
+      "wires": [
+        4,
+        5
+      ]
+    },
+    {
+      "index": 43,
+      "pauli": "ZZ",
+      "period": 1,
+      "theta_radians": 0.0006665369148580334,
+      "wires": [
+        5,
+        6
+      ]
+    },
+    {
+      "index": 44,
+      "pauli": "ZZ",
+      "period": 1,
+      "theta_radians": -0.1285471602177035,
+      "wires": [
+        6,
+        7
+      ]
+    },
+    {
+      "index": 45,
+      "pauli": "ZZ",
+      "period": 1,
+      "theta_radians": -0.037951002604465385,
+      "wires": [
+        0,
+        1
+      ]
+    },
+    {
+      "index": 46,
+      "pauli": "ZZ",
+      "period": 1,
+      "theta_radians": -0.020848251120408605,
+      "wires": [
+        1,
+        2
+      ]
+    },
+    {
+      "index": 47,
+      "pauli": "ZZ",
+      "period": 1,
+      "theta_radians": -0.030206063775422957,
+      "wires": [
+        2,
+        3
+      ]
+    },
+    {
+      "index": 48,
+      "pauli": "XX",
+      "period": 1,
+      "theta_radians": 0.003947444742351979,
+      "wires": [
+        0,
+        4
+      ]
+    },
+    {
+      "index": 49,
+      "pauli": "XX",
+      "period": 1,
+      "theta_radians": 0.06373160407620768,
+      "wires": [
+        1,
+        5
+      ]
+    },
+    {
+      "index": 50,
+      "pauli": "XX",
+      "period": 1,
+      "theta_radians": -0.045433876642951496,
+      "wires": [
+        2,
+        6
+      ]
+    },
+    {
+      "index": 51,
+      "pauli": "XX",
+      "period": 1,
+      "theta_radians": 0.025249226807633227,
+      "wires": [
+        3,
+        7
+      ]
+    },
+    {
+      "index": 52,
+      "pauli": "Y",
+      "period": 2,
+      "theta_radians": -0.0023067013140077204,
+      "wires": [
+        4
+      ]
+    },
+    {
+      "index": 53,
+      "pauli": "Y",
+      "period": 2,
+      "theta_radians": -0.052431382667152665,
+      "wires": [
+        5
+      ]
+    },
+    {
+      "index": 54,
+      "pauli": "Y",
+      "period": 2,
+      "theta_radians": 0.1401434566004032,
+      "wires": [
+        6
+      ]
+    },
+    {
+      "index": 55,
+      "pauli": "Y",
+      "period": 2,
+      "theta_radians": 0.129115390713867,
+      "wires": [
+        7
+      ]
+    },
+    {
+      "index": 56,
+      "pauli": "Y",
+      "period": 2,
+      "theta_radians": 0.01601879904766554,
+      "wires": [
+        0
+      ]
+    },
+    {
+      "index": 57,
+      "pauli": "Y",
+      "period": 2,
+      "theta_radians": -0.05190966714426354,
+      "wires": [
+        1
+      ]
+    },
+    {
+      "index": 58,
+      "pauli": "Y",
+      "period": 2,
+      "theta_radians": -0.03751804056881136,
+      "wires": [
+        2
+      ]
+    },
+    {
+      "index": 59,
+      "pauli": "Y",
+      "period": 2,
+      "theta_radians": 0.08363541495158427,
+      "wires": [
+        3
+      ]
+    },
+    {
+      "index": 60,
+      "pauli": "Z",
+      "period": 2,
+      "theta_radians": 0.04196833093272664,
+      "wires": [
+        4
+      ]
+    },
+    {
+      "index": 61,
+      "pauli": "Z",
+      "period": 2,
+      "theta_radians": 0.015871610083408778,
+      "wires": [
+        5
+      ]
+    },
+    {
+      "index": 62,
+      "pauli": "Z",
+      "period": 2,
+      "theta_radians": 0.06428188856106222,
+      "wires": [
+        6
+      ]
+    },
+    {
+      "index": 63,
+      "pauli": "Z",
+      "period": 2,
+      "theta_radians": -0.10524530500006582,
+      "wires": [
+        7
+      ]
+    },
+    {
+      "index": 64,
+      "pauli": "Z",
+      "period": 2,
+      "theta_radians": 0.05919903015577017,
+      "wires": [
+        0
+      ]
+    },
+    {
+      "index": 65,
+      "pauli": "Z",
+      "period": 2,
+      "theta_radians": -0.03458432380829133,
+      "wires": [
+        1
+      ]
+    },
+    {
+      "index": 66,
+      "pauli": "Z",
+      "period": 2,
+      "theta_radians": 0.11216286161981003,
+      "wires": [
+        2
+      ]
+    },
+    {
+      "index": 67,
+      "pauli": "Z",
+      "period": 2,
+      "theta_radians": -0.08755031164600016,
+      "wires": [
+        3
+      ]
+    },
+    {
+      "index": 68,
+      "pauli": "ZZ",
+      "period": 2,
+      "theta_radians": -0.11042715420657705,
+      "wires": [
+        4,
+        5
+      ]
+    },
+    {
+      "index": 69,
+      "pauli": "ZZ",
+      "period": 2,
+      "theta_radians": -0.02279161825321446,
+      "wires": [
+        5,
+        6
+      ]
+    },
+    {
+      "index": 70,
+      "pauli": "ZZ",
+      "period": 2,
+      "theta_radians": -0.04040783018821435,
+      "wires": [
+        6,
+        7
+      ]
+    },
+    {
+      "index": 71,
+      "pauli": "ZZ",
+      "period": 2,
+      "theta_radians": -0.06931925234381422,
+      "wires": [
+        0,
+        1
+      ]
+    },
+    {
+      "index": 72,
+      "pauli": "ZZ",
+      "period": 2,
+      "theta_radians": 0.024023592087819463,
+      "wires": [
+        1,
+        2
+      ]
+    },
+    {
+      "index": 73,
+      "pauli": "ZZ",
+      "period": 2,
+      "theta_radians": 0.1104717802176217,
+      "wires": [
+        2,
+        3
+      ]
+    },
+    {
+      "index": 74,
+      "pauli": "XX",
+      "period": 2,
+      "theta_radians": 0.09145228218315372,
+      "wires": [
+        0,
+        4
+      ]
+    },
+    {
+      "index": 75,
+      "pauli": "XX",
+      "period": 2,
+      "theta_radians": 0.08211585085711076,
+      "wires": [
+        1,
+        5
+      ]
+    },
+    {
+      "index": 76,
+      "pauli": "XX",
+      "period": 2,
+      "theta_radians": -0.06706692927572587,
+      "wires": [
+        2,
+        6
+      ]
+    },
+    {
+      "index": 77,
+      "pauli": "XX",
+      "period": 2,
+      "theta_radians": -0.025697094598965017,
+      "wires": [
+        3,
+        7
+      ]
+    }
+  ],
+  "signal": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "signal_probabilities": [
+    0.06392756670445675,
+    0.06063274810975201,
+    0.06118369661761545,
+    0.06461312093539512,
+    0.06497766606390849,
+    0.062208228512081645,
+    0.060767390414161335,
+    0.06362737104424301,
+    0.06315141340933124,
+    0.0599041687210016,
+    0.059609736119903486,
+    0.06295859778026659,
+    0.06475515664022635,
+    0.06199230728796635,
+    0.06140295977852547,
+    0.06428787186116547
+  ],
+  "training_folds": [
+    [
+      93,
+      57,
+      17,
+      83,
+      67,
+      108,
+      70,
+      23,
+      22,
+      59,
+      108,
+      58,
+      70,
+      26,
+      55,
+      108
+    ],
+    [
+      118,
+      46,
+      29,
+      53,
+      72,
+      106,
+      66,
+      17,
+      20,
+      68,
+      117,
+      65,
+      60,
+      20,
+      55,
+      112
+    ],
+    [
+      103,
+      63,
+      24,
+      58,
+      60,
+      119,
+      59,
+      17,
+      16,
+      61,
+      109,
+      63,
+      66,
+      23,
+      64,
+      119
+    ],
+    [
+      100,
+      69,
+      26,
+      70,
+      76,
+      110,
+      55,
+      19,
+      20,
+      56,
+      111,
+      68,
+      62,
+      32,
+      57,
+      93
+    ]
+  ],
+  "training_sweeps": 8
+}

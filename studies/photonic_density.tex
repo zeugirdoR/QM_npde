@@ -1,0 +1,264 @@
+% Companion to droplet_photon.py, prepared as a separate research note.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{array,tikz}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{accent}{HTML}{05645F}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Photonic density estimation with Droplet kernels}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE \quad / \quad PHOTONIC COMPUTING}
+\fancyhead[R]{\small\sffamily\color{ink}20 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \quad / \quad Analytic results and simulations}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\G}{\delta G_{UU}}
+\newcommand{\E}{\mathcal E}
+\begin{document}
+\newcommand{\haf}{\operatorname{haf}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\definecolor{warm}{HTML}{AC5227}
+\Sec{Can light sum the paths of a density estimator?}
+\textbf{Yes, for the pairing proposal on page 6 of the 1997 paper.} A squeezed-light interferometer can add the amplitudes of every compatible pairing and return a sample from a conditional density on a grid. There are two obstacles. Strict pairing can erase a populated cluster, and selecting the required photon record can cost exponentially many shots. A modification that allows single observations resolves the parity obstruction. Its binned version admits a consistency proof and a much simpler optical implementation.
+
+\Sub{1 \quad Identify the sum that needs interference}
+Use $X_1,\ldots,X_n$ for the observations and $X_0=x$ for a proposed new value. In \href{https://arxiv.org/pdf/physics/9712041\#page=2}{Rodr\'iguez (1997), Eqs.~(1)--(3)}, each vertex $j$ independently chooses $i_j\ne j$. At fixed bandwidth $h$ the full sum factors exactly,
+\[
+ \Phi_{\rm all}(x,X)=\sum_{i_0,\ldots,i_n}\prod_{j=0}^n K_h(X_j-X_{i_j})
+ =\prod_{j=0}^n\left(\sum_{k\ne j}K_h(X_j-X_k)\right).
+\]
+This costs $O(n^2)$ kernel evaluations. After precomputing the training row sums, each new $x$ costs $O(n)$ evaluations. The training rows each contain $K_h(X_j-x)$. Dropping them changes the predictor. The MCMC bandwidth example later in the paper concerns this unrestricted construction.
+
+The \href{https://arxiv.org/pdf/physics/9712041\#page=6}{page 6 QM proposal} discusses squaring a sum over maximally disconnected two-cycles. Its example of two three-cycles distinguishes this reading from squaring all directed paths. Take $n$ odd and set $A_{ii}=0$. A two-cycle contributes the two directed factors
+\[
+ A_{ij}=K_h(X_i-X_j)K_h(X_j-X_i).
+\]
+For even real $K_h$ this is $K_h^2$. The amplitude is a hafnian, the sum over all perfect matchings $M$ of the $n+1$ labelled vertices. Its conditional density at fixed $h$ is
+\begin{equation}
+ \Psi_h(x)=\sum_M\prod_{\{i,j\}\in M}A_{ij}=\haf A(x),\qquad
+ p_h(x\mid X)=\frac{|\Psi_h(x)|^2}{\int|\Psi_h(y)|^2\,\dd y}.
+\end{equation}
+This requires a positive finite denominator. Each matching pairs the probe to exactly one observation. If $A$ now denotes the $n\times n$ training block, expansion along the probe gives
+\[
+ \boxed{\quad \Psi_h(x)=\sum_{i=1}^n c_i A(X_i,x),\qquad c_i=\haf(A_{-i}).\quad}
+\]
+Here $-i$ removes row and column $i$. The classical cost of the matching sum is concentrated in these reusable coefficients. Photodetection can sample the squared amplitude directly.
+
+\newpage
+\Sec{A programmable photonic sampler}
+\Sub{2 \quad Choose the pair amplitude explicitly}
+With constant prior and quadratic discrepancy, the self-dual Droplet root has the form
+\[
+ a_R(u)=[1-\|u\|^2/R^2]_+,\qquad R=2/\sqrt\beta
+ \quad\text{when } D(u)=\|u\|^2/2 .
+\]
+For the proposed device choose $A_{ij}=a_R(X_i-X_j)$ for distinct vertices. This choice makes the one-observation density proportional to the ordinary biweight Droplet $a_R^2$. In the directed notation on page 1 it corresponds to $K\propto\sqrt{a_R}$. Using $K=a_R$ on each directed edge instead gives $A=a_R^2$. Both are implementable. A sign change of a real even directed kernel cancels in its two-cycle. Interference with a relative minus sign requires programming it into the pair amplitude or using suitable complex directed factors.
+
+\Sub{3 \quad Load all queries into one optical network}
+Choose candidate locations $y_q$ with positive quadrature weights $w_q$, $q=1,\ldots,m$. Use one mode per observation and one per candidate. Put
+\begin{equation}
+ C_{iq}=\sqrt{w_q}\,A(X_i,y_q),\qquad
+ W=\begin{pmatrix}A&C\\ C^\top&0\end{pmatrix},\qquad
+ B=\lambda W,\quad 0<\lambda<1/\|W\|_2.
+\end{equation}
+A Takagi factorization $B=U\operatorname{diag}(\tanh r_k)U^\top$ specifies single-mode squeezers and a passive interferometer. Use the convention
+\[
+ |B\rangle=\det(I-BB^\dagger)^{1/4}
+  \exp\!\left(\tfrac12\sum_{ij}B_{ij}a_i^\dagger a_j^\dagger\right)|0\rangle.
+\]
+In the exponential, selecting a creation operator once at each occupied mode pairs all those modes in every possible way. The factorial and factors of two cancel the reorderings of the pairs. This is the pure-state \href{https://arxiv.org/abs/1612.01199}{Gaussian boson sampling identity}.
+
+\textbf{Accept} one photon in each training port and exactly one photon in the entire query bank. Number resolution is required. The probability for the accepted record with query $q$ is
+\[
+ P_q=\sqrt{\det(I-BB^\dagger)}\,\lambda^{n+1}w_q|\Psi_h(y_q)|^2 .
+\]
+All candidates share the same determinant and gain. Conditional on acceptance,
+\[
+ \boxed{\qquad P(q\mid{\rm accept})=
+ \frac{w_q|\Psi_h(y_q)|^2}{\sum_k w_k|\Psi_h(y_k)|^2}.\qquad}
+\]
+Programming a different circuit per query can distort this ratio. Samples give event probabilities and expectations. Recovering every small bin probability costs additional shots.
+
+\textbf{An eight-port density test.} Use three observations $(-0.5,0,0.5)$, $R=1.25$, and five equal-weight locations $(-1,-0.5,0,0.5,1)$. The three leave-one-out coefficients are $0.84,0.36,0.84$. The predicted port probabilities are $(0.08011,0.23974,0.36030,0.23974,0.08011)$, with ideal acceptance $1.4823\%$ at the optimized scalar gain. This is a grid distribution. The next experiment isolates interference.
+
+\newpage
+\Sec{The first hardware experiment}
+\Sub{4 \quad Make one output go dark}
+Use five modes, three training ports and two query ports. Place the observations at the vertices of a unit equilateral triangle. The queries are the two tips of regular tetrahedra on opposite sides of its plane. Each relevant distance is one. With $R=\sqrt2$ and $\lambda=0.4$ all nonzero pair magnitudes are $0.2$. With $\mathbf 1$ the three-vector of ones, program
+\[
+ B=0.2\begin{pmatrix}
+ \mathbf1\mathbf1^\top-I_3 & v_\phi & \mathbf 1\\
+ v_\phi^\top&0&0\\ \mathbf1^\top&0&0
+ \end{pmatrix},\qquad
+ v_\phi=(1,e^{i\phi},e^{-i\phi})^\top.
+\]
+The maximum absolute row sum is $0.8$, so the state is physical. Reprogram the relative pair phases inside $B$. A phase plate on the final query output alone would multiply every path by the same phase and leave its probability unchanged.
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily,line width=1.15pt,>=stealth]
+\begin{scope}[xshift=-3.9cm]
+\draw[->,accent] (0,0)--(1.65,0);
+\draw[->,accent] (1.65,0)--(.825,1.429);
+\draw[->,accent] (.825,1.429)--(0,0);
+\node[ink] at (.825,-.39) {A \quad three amplitudes cancel};
+\end{scope}
+\begin{scope}[xshift=1.05cm]
+\draw[->,warm] (0,.62)--(1.65,.62);
+\draw[->,warm] (1.65,.62)--(3.30,.62);
+\draw[->,warm] (3.30,.62)--(4.95,.62);
+\node[ink] at (2.475,-.39) {B \quad three amplitudes add};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The three perfect matchings give amplitudes proportional to $1+2\cos\phi$ and $3$. Thus
+\[
+ P(A\mid{\rm accept})=\frac{(1+2\cos\phi)^2}{9+(1+2\cos\phi)^2}.
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Ideal}&\multicolumn{2}{c}{80\% uniform efficiency}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Phase & A share & Accepted shots & A share & Accepted shots\\
+\midrule
+$0^\circ$ &50.00\% &1.787\%&50.00\%&0.876\%\\
+$60^\circ$ &30.77\%&1.335\%&31.98\%&0.647\%\\
+$90^\circ$ &10.00\%&1.047\%&12.08\%&0.501\%\\
+$120^\circ$&0.00\%&0.948\%&2.33\%&0.451\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Suggested protocol.} Randomize the phase order. Collect at least 1,000 accepted events per setting, report every attempted shot, and compare binomial intervals with a loss model fixed by independent calibration. An incoherent sum of the three equal path intensities gives 50\% at both endpoints in the ideal test. At 80\% efficiency, the dark setting needs about 222,000 trials for 1,000 accepted events on average. Uniform loss also admits events with extra emitted photons. The predictions include these events but omit dark counts and mode mismatch. A fringe tests coherent addition. It cannot establish computational advantage or density accuracy.
+
+\newpage
+\Sec{A statistical problem with perfect pairs}
+\Sub{5 \quad A compact horizon can erase a cluster}
+Take three identical observations at zero and two at three, with $R=1$. Training edges across groups vanish. A query near zero can pair with one of the three observations, leaving an even count in each group. A query near three leaves an odd count in both groups. All its matching amplitudes vanish. On the two equal-weight grid points the prediction is $(1,0)$, although both locations are populated.
+
+In general every component disconnected from the probe must admit a perfect matching. Several odd components can make the whole score vanish. Wider kernels can soften this issue, at the cost of changing the statistical resolution.
+
+\Sub{6 \quad Allow a single observation to contribute}
+A modification of the 1997 estimator uses the \href{https://www.nature.com/articles/s41534-025-01062-5}{singletons and pairs of displaced Gaussian boson sampling}. For a training subset $S$, define $Z(\varnothing)=1$ and choose $i\in S$,
+\[
+ Z(S)=u_i Z(S\setminus\{i\})
+       +\sum_{j\in S\setminus\{i\}} A_{ij}Z(S\setminus\{i,j\}).
+\]
+The first term leaves $i$ single with amplitude $u_i$. The probe must still attach to a training point. It has zero singleton amplitude. The new prediction is proportional to the squared modulus of
+\[
+ \Psi_{\rm sp}(y)=\sum_i A(X_i,y)Z(\{1,\ldots,n\}\setminus\{i\}).
+\]
+Choose $u_i=1$ for the examples. For nonnegative pair weights every location connected to data now has positive score, for any sample size. For complex weights destructive interference remains possible. This is a deliberate modeling choice.
+
+\Sub{7 \quad Implement and check the change}
+Add a linear term $\gamma^\top a^\dagger$ to the exponent on page 2. Set $B=\lambda W$ and $\gamma=\sqrt\lambda\,(u,0)$ so every accepted term has the same factor $\lambda^{(n+1)/2}$, independent of its number of singles. In this convention the mean optical displacement solves $\alpha-B\overline\alpha=\gamma$. The normalization changes equally for all query ports. The program file supplies both vectors.
+
+For the three-plus-two example the two amplitudes become $3\cdot 2\cdot 2=12$ and $2\cdot 1\cdot 4=8$. Their normalized squares are $(9/13,4/13)$. The even component is visible again. This finite prediction is still different from the empirical proportions $(3/5,2/5)$. The next page establishes a precise limiting result for a specified binned version.
+
+\newpage
+\Sec{A consistent nonparametric density estimator}
+\Sub{8 \quad Derive the square-root weights from the paths}
+Partition a bounded box in $\mathbb R^d$ into $J$ equal cells $E_j$ of volume $v$ and count the observations $m_j$ in each. Use unit training pair weights within a cell, zero across cells, and unit single weights. This is a binned training graph. It can be obtained by snapping observations to cell centers and clipping at the grid spacing. The query uses a separate smoothing scale.
+
+The sum of amplitudes on $m$ labelled observations in one cell is $Z_0=Z_1=1$ and $Z_m=Z_{m-1}+(m-1)Z_{m-2}$ for $m\ge2$. Attaching the probe to one of the $m$ observations replaces $Z_m$ by $m Z_{m-1}$. Divide by the common training factor $\prod_j Z_{m_j}$. The resulting coefficient has a stable recursion,
+\begin{equation}
+ \boxed{\quad a_0=0,\qquad a_m=\frac{mZ_{m-1}}{Z_m}
+                =\frac{m}{1+a_{m-1}},\qquad
+          \sqrt{m+1}-1\le a_m\le\sqrt m.\quad}
+\end{equation}
+The bounds follow by induction. The preceding lower bound makes the denominator at least $\sqrt m$. The preceding upper bound makes it at most $1+\sqrt{m-1}\le1+\sqrt{m+1}$. In particular the amplitude differs from $\sqrt m$ by at most one. The square-root law follows here from counting singles and pairs. For example, $a_1=1$, $a_2=1$, $a_3=3/2$ and $a_4=8/5$. No inverse-density pilot appears.
+
+\Sub{9 \quad From counts to a continuous density}
+Let $L_R$ be $[1-\|u\|^2/R^2]_+$ normalized to unit integral. Set $g_n=\sum_j a_{m_j}\mathbf1_{E_j}/\sqrt{nv}$, extended by zero outside the box. Choosing the probe coupling to cell $j$ as $\int_{E_j}L_R(y-z)\,\dd z$ realizes, up to a common scalar, the amplitude
+\[
+ b_n=L_R*g_n,\qquad \widehat f_n(y)=\frac{b_n(y)^2}{\|b_n\|_2^2}.
+\]
+\textbf{Consistency.} For independent observations from a density $f$ on the box, let the regular mesh tend to zero, $J/n\to0$ and $R\to0$ at fixed dimension. Write $H_n$ for the empirical histogram and $f_J$ for the true cell averages. Equation (3) and the binomial variances give
+\[
+ \|g_n-\sqrt{H_n}\|_2^2\le J/n,\qquad
+ \mathbb E\|H_n-f\|_1\le\sqrt{J/n}+\|f_J-f\|_1\longrightarrow0 .
+\]
+The last term vanishes by approximation by continuous functions. Since $(\sqrt u-\sqrt v)^2\le|u-v|$, $g_n\to\sqrt f$ in $L^2$ in probability. Convolution by $L_R$ contracts $L^2$ and tends to the identity. Hence $b_n\to\sqrt f$, and Cauchy--Schwarz gives $\|\widehat f_n-f\|_1\le 4\|b_n-\sqrt f\|_2\to0$ in probability. This proof is for the binned extension alone.
+
+\newpage
+\Sec{A simpler processor for the binned model}
+\Sub{10 \quad Perform the expensive conditioning only if needed}
+The binned model can still be encoded by the displaced source. A single training mode per occupied cell can carry a count $m_j$, because the coefficient of $z^m$ in $\exp(z+z^2/2)$ is $Z_m/m!$. Inserting one factor $z$ for the query yields the ratio $m Z_{m-1}/Z_m$. Fock factorials are common to all queries. The supplied script checks this reduction against labelled matchings.
+
+But the same coefficients can be computed once in $O(\max_j m_j)$ arithmetic after counting the data. This leaves only a linear smoothing step. For this specific estimator, one can replace the many-photon conditioning experiment by a single photon or a coherent field.
+
+\Sub{11 \quad Compile the optical filter}
+Let $\phi_j=\mathbf1_{E_j}/\sqrt v$ and let $T_{ij}=\langle\phi_i,L_R*\phi_j\rangle$. This is the matrix of convolution projected back onto the cells. It is a real symmetric contraction. An exact lossless extension on $2J$ optical modes is
+\[
+ V=\begin{pmatrix}T&\sqrt{I-T^2}\\-\sqrt{I-T^2}&T\end{pmatrix},
+ \qquad V^\top V=I .
+\]
+The blocks commute because the square root is a spectral function of $T$. Prepare a photon in the upper bank with amplitudes $a/\|a\|$, where $a_j=a_{m_j}$. Leave the lower inputs in vacuum. Detecting the photon in the upper bank succeeds with probability $\|Ta\|^2/\|a\|^2$ and selects cell $j$ with conditional probability $|(Ta)_j|^2/\|Ta\|^2$. This is the square of a cell-averaged amplitude. The exact integral of a squared amplitude over a cell is generally different.
+
+With $P_J$ the orthogonal cell projection on the box, extended by zero, $\|P_Jb_n-\sqrt f\|_2\le\|b_n-\sqrt f\|_2+\|P_J\sqrt f-\sqrt f\|_2\to0$. Thus the piecewise uniform output remains consistent and the ideal acceptance $\|P_J b_n\|_2^2/\|g_n\|_2^2$ tends to one. Physical insertion losses are outside this limit.
+
+\Sub{12 \quad A concrete 16-port program}
+The eight unit cells have counts $(2,9,21,6,0,8,13,5)$ and $R=1.8$. Injecting at port zero gives ideal upper-bank acceptance $0.720009$. The conditional probabilities are approximately
+\[
+ (0.04353,\ 0.17452,\ 0.24183,\ 0.12436,\ 0.05980,\ 0.10788,\ 0.16643,\ 0.08165).
+\]
+A classical coherent input produces the same normalized mean intensities. This is a useful optical computation with a straightforward classical competitor.
+
+\newpage
+\Sec{Two tests that separate accuracy from cost}
+\Sub{13 \quad Compare statistical errors at equal smoothing}
+We ran 200 independent count simulations per sample size using an equal mixture of Gaussians with means $-1,1$ and standard deviations $0.5,1$, truncated to $[-8,8]$. The benchmark draws exact cell counts from the multinomial distribution. All three methods use $J=\mathrm{round}(4\sqrt n)$, $R=1.6n^{-1/5}$ and the same cell-integrated packet. These illustrative settings were specified for this comparison. They do not estimate an optimal bandwidth.
+
+The classical smoother uses the counts directly and normalizes after smoothing. The proposed version smooths $a_{m_j}$ and squares the field. A control smooths the raw counts and squares the field. The first three columns of results give mean total variation on a 2,048-point midpoint grid normalized on the box. Parentheses contain one Monte Carlo standard error. Acceptance is for the separate $2J$-port projected design.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & Classical & Singles and pairs & Raw square & Acceptance\\
+\midrule
+128   & .08240 (.00153)&.08236 (.00174)&.18161 (.00360)&93.11\%\\
+512   & .05008 (.00086)&.05070 (.00096)&.17983 (.00244)&96.16\%\\
+2,048 & .02747 (.00045)&.02927 (.00045)&.18600 (.00134)&97.92\%\\
+8,192 & .01674 (.00023)&.01903 (.00025)&.19159 (.00071)&98.88\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The unweighted square stays biased in this test. The correction tracks the ordinary smoother. The classical smoother has lower mean error at the largest sample size. These runs establish no statistical advantage. They use exact ideal probabilities and omit shot noise.
+
+\Sub{14 \quad Count the discarded photon records}
+For the direct pairing design take $N=n+1$ even, one query and all relevant unscaled pair amplitudes equal to one. The matrix is $B=\lambda(\mathbf1\mathbf1^\top-I_N)$, with $\lambda<1/(N-1)$. The all-ones output record has probability
+\[
+ P_{\rm acc}=[(N-1)!!]^2\lambda^N
+ \sqrt{\big(1-(N-1)^2\lambda^2\big)(1-\lambda^2)^{N-1}}.
+\]
+Even after optimizing the common gain, $P_{\rm acc}\le [(N-1)!!]^2/(N-1)^N\sim 2e^{1-N}$. The computed optima for $N=4,12,20$ are $0.02769$, $5.66\times10^{-6}$ and $1.49\times10^{-9}$. This intentionally simple instance shows how severely postselection can penalize this encoding. Other encodings may behave differently. A faster sampler must beat the classical end-to-end time at fixed error, including programming, losses and rejected trials.
+
+\newpage
+\Sec{What this can do for inference}
+\Sub{15 \quad Use a predictive distribution for specific tasks}
+Encode observed pairs $(X,Y)$ in a joint density. Marginalize over the unwanted coordinates or restrict the query bank to the specified conditioning values. For example, regression estimates $\int y\,\widehat f(x,y)\,\dd y/\int\widehat f(x,y)\,\dd y$ where the denominator is positive. Classification uses class probabilities, and anomaly scoring can use estimated probability content. Small conditioning probabilities, high dimension and bandwidth selection remain statistical problems. Joint $L^1$ consistency alone does not guarantee accurate prediction at every fixed $x$.
+
+The fixed-bandwidth conditional law in (1) does not determine a posterior on $h$. A bandwidth prior and a properly normalized joint model, or a held-out scoring protocol, must be specified. A compact kernel bounds relative distances but leaves a common translation free on an unbounded domain. It cannot by itself normalize a joint law over all locations. All examples condition on supplied training data.
+
+\Sub{16 \quad Audit against the classical alternatives}
+For a real Gaussian directed kernel, $A(X_i,x)\propto\exp(-\|X_i-x\|^2/h^2)$. Completing the square in (1) gives an exact mixture of Gaussians with means $(X_i+X_j)/2$, covariances $h^2I/4$ and weights proportional to $c_i c_j\exp[-\|X_i-X_j\|^2/(2h^2)]$. Once the minors are available, querying a new point needs no enumeration of all paths. Compact training graphs can also break into small independent components. The binned recurrence has a fast convolution implementation on a regular grid.
+
+The local \path{smoke_tests/toi_qm_dancing/paper/toi_qm_data_dancing_preprint.tex}, lines 44--75, analyzes a sum of individual packets. Its reduction at line 62 drops $x$-dependent training factors in the unrestricted formula. That estimator is distinct from both the full product and the pairing model. Its empirical scores cannot be transferred to this device.
+
+\Sub{17 \quad Reproduce the proposed experiments}
+{\small\raggedright
+Run \texttt{python3 droplet\_photon.py -{}-export photonic\_programs.json} with NumPy and SciPy. The file includes five phase settings, three additional Gaussian programs and the passive matrix. The eight Gaussian programs are verified by expanding the optical exponential independently of the matching recursion. For the phase test, uniform photon loss uses the generating function
+\[
+ G(z)=\sqrt{\det(I-B^\dagger B)/\det(I-B^\dagger D B D)},\quad
+ D_{ii}=1-\eta+\eta z_i .
+\]
+Extract the coefficient of the accepted output monomial. This includes all higher photon sectors. The numbers are simulations, with no laboratory data.
+
+\textbf{Sources.} \href{https://arxiv.org/abs/physics/9712041}{Rodr\'iguez, 1997}, pp.~2, 6--8. \href{https://arxiv.org/abs/1612.01199}{Hamilton et al., Gaussian Boson Sampling}. \href{https://arxiv.org/abs/1906.11972}{Jahangiri et al., Point Processes with Gaussian Boson Sampling}. \href{https://www.nature.com/articles/s41534-025-01062-5}{A complexity transition in displaced Gaussian Boson sampling}. For a restricted classical comparison see \href{https://arxiv.org/abs/2505.02445}{Efficient Classical Sampling from Gaussian Boson Sampling Distributions on Unweighted Graphs}. That result does not settle arbitrary weighted conditional sampling.\par}
+\end{document}

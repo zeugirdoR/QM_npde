@@ -1,0 +1,5 @@
+* -text
+studies/*.zip binary
+studies/*.pdf binary
+studies/*.png binary
+paper/*.pdf binary

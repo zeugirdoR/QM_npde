@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Oscillator Droplets in the laboratory}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad OPTICAL IMPLEMENTATION}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Finite-sample optical sensing}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 11}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\op}{\operatorname}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\meanK}{\bar k}
+\newcommand{\ketbra}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\gain}{\gamma}
+\newcommand{\MISE}{\operatorname{MISE}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\fhat}{\widehat f}
+\newcommand{\shot}{\mathrm{shot}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\opnorm}[1]{\lVert#1\rVert_{\rm op}}
+\newcommand{\sDens}{\mathcal P}
+\newcommand{\ms}{m_0}
+\newcommand{\mg}{m_g}
+\newcommand{\bad}{\mathcal E^c}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\normF}[1]{\lVert#1\rVert_{\rm F}}
+\Sec{Oscillator Droplets in the laboratory}
+\textbf{A finite advantage is possible at a measured optical noise level.} The proposed experiment infers the two-dimensional distribution of unknown optical displacements. A published receiver simultaneously measured the two required quadratures with about 10 dB of noise suppression. Using that benchmark, the calculation below adds 2\% loss, up to 1\% missing records and a fixed calibration budget.
+
+\Sub{Which readout should be built first?}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Readout & All slots & Quantum upper & Classical lower & Reduction\\
+\midrule
+Both quadratures & $10^5$ & 0.007814 & 0.008627 & $9.4\%$\\
+\textcolor{teal}{\textbf{Both quadratures}} & $\mathbf{10^6}$ & \textbf{0.005083} & \textbf{0.007337} & $\mathbf{30.7\%}$\\
+One random projection & $10^6$ & 0.008391 & 0.007337 & Open\\
+One random projection & $10^7$ & 0.006031 & 0.006382 & $5.5\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries bound worst-case mean integrated squared error for an entire density. Upper bounds round up and lower bounds round down. Percentages use the underlying bounds. Every run has an answer. The comparison lets coherent light use every slot on the unknown source and permits an arbitrary joint quantum receiver.
+
+\Sub{What changed since the first projection calculation}
+\textbf{Keep both outputs.} The two homodyne channels already supply the commuting coordinates. Using both requires no extra interaction with the sample. Random projection remains an option when only one number can be retained per event.
+
+\textbf{Improve the estimator.} A compact Droplet is a natural center for the class of distributions used here. A smooth reduction of high frequencies limits the noise added by inversion. The proof also uses a tighter classical comparison. These changes explain why the earlier example requiring about 24 dB was overly demanding as an experimental target.
+
+\textbf{Pay for calibration.} Ten percent of the schedule estimates the detector offset, the two-by-two gain matrix, the noise covariance and the probability of receiving a record. A missing science slot contributes zero to the Fourier sum. There is no retry or successful-run selection.
+\Boxed{\textbf{Status.} These are conditional mathematical bounds and synthetic checks. The source of the 10 dB figure demonstrated displacement tracking. No cited experiment established this density-estimation result or all of the conditions of this proposal at once.}
+\src{Pages 2--3 map the optical apparatus to a channel. Pages 4--7 give the protocol and proof. Pages 8--11 give loss margins, numerical checks and a blinded laboratory test.}
+
+\newpage
+\Sec{From a localized mode to a Bell receiver}
+\Sub{What a physical Droplet means here}
+Choose a normalized temporal and spatial wavepacket $u$ in a single optical beam. With the continuum commutator $[a(t),a^\dagger(t')]=\delta(t-t')$, the mode $a_u=\int u^*(t)a(t)\dd t$ satisfies $[a_u,a_u^\dagger]=1$. A possible temporal envelope is $\sqrt{15/(16T)}[1-t^2/T^2]_+$ on $[-T,T]$. Filter and normalize it in the measured squeezing band. Orthogonality of chosen modes and statistical independence of the source are separate tests.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=stealth]
+\node[draw=ink,rounded corners=3pt,minimum width=2.35cm,minimum height=1.15cm,align=center] (in) at (0,0){Two squeezed\\light modes};
+\node[draw=teal,fill=light,rounded corners=3pt,minimum width=1.3cm,minimum height=1.15cm,align=center] (bs) at (2.62,0){50:50\\mixer};
+\node[draw=teal,rounded corners=3pt,fill=light,minimum width=3.16cm,minimum height=.77cm] (sig) at (5.85,.84) {Displacement $X$};
+\node[draw=ink,rounded corners=3pt,minimum width=3.16cm,minimum height=.77cm] (ref) at (5.85,-.84) {Protected reference};
+\node[draw=teal,fill=light,rounded corners=3pt,minimum width=1.3cm,minimum height=1.15cm,align=center] (bs2) at (9.03,0){50:50\\mixer};
+\node[draw=ink,rounded corners=3pt,minimum width=2.2cm,minimum height=.73cm,align=center] (q) at (11.8,.84){Read $q_a-q_b$};
+\node[draw=ink,rounded corners=3pt,minimum width=2.2cm,minimum height=.73cm,align=center] (p) at (11.8,-.84){Read $p_a+p_b$};
+\draw[->,ink] (in)--(bs);
+\foreach \u in {sig,ref}{\draw[->,ink] (bs.east)--(\u.west);\draw[->,ink] (\u.east)--(bs2.west);}
+\foreach \u in {q,p}{\draw[->,ink] (bs2.east)--(\u.west);}
+\end{tikzpicture}
+\end{center}
+
+\Sub{Interaction and acquisition}
+Pump two optical parametric amplifiers, squeeze orthogonal quadratures and overlap the outputs on a balanced splitter. After local phase choices this prepares the two-mode squeezed vacuum generated from vacuum by
+\[
+ H_{\rm pair}=\ii\hbar\lambda(a^\dagger b^\dagger-ab),\qquad r=\lambda t_{\rm pump}.
+\]
+The optical pump supplies energy. Use amplitude units $q=(a+a^\dagger)/2$ and $p=(a-a^\dagger)/(2\ii)$, so each vacuum variance is $1/4$. The Heisenberg transformation $a\mapsto a\cosh r+b^\dagger\sinh r$ and its partner multiply $q_a-q_b$ and $p_a+p_b$ by $e^{-r}$. Both combinations have variance $e^{-2r}/2$ and commute.
+
+During one slot a source drives only mode $a$ through
+\[
+ H_I(t)=\ii\hbar[\xi(t)a^\dagger-\xi(t)^*a],\qquad
+ X_1+\ii X_2=\int \xi(t)\,\dd t .
+\]
+The commutator between different times is a scalar. The resulting displacement, up to global phase, shifts the two readouts by $X_1$ and $X_2$. Recombine the beams and use two balanced homodyne detectors locked $90^\circ$ apart. Undo the splitter's $\sqrt2$ scale in the digitizer.
+
+\src{An electro-optic modulator and a weakly transmitting coupler can inject blinded displacements during validation. For direct sensing the unknown field must drive the same additive channel with fixed gain. Turning a recorded classical file into a modulation waveform provides no inference advantage over using the file directly.}
+
+\newpage
+\Sec{What has actually been measured?}
+\Sub{Three relevant optical benchmarks}
+\textbf{Simultaneous displacement readout.}
+\href{https://www.physik.uni-hamburg.de/iqp/ag-schnabel/scientific-news/2025/erzeugung-und-erklaerung-der-einstein-podolsky-rosen-verschraenkung/full-monitoring.pdf}{Zander and Schnabel, npj Quantum Information 7, 148 (2021), Figs. 2--4}, used a 1550 nm laser and two periodically poled KTP amplifiers. They injected displacements through a 99.99\% reflecting mirror and simultaneously read both quadratures with about 10 dB variance reduction. The experiment used a 5 MHz sideband, 20 kHz analysis band and 200 MHz sampling electronics. The stationary comparison used 2,600 points per setting. This is the closest apparatus benchmark used here.
+
+\textbf{Raw entanglement quality.}
+\href{https://ioe.sxu.edu.cn/docs/2025-04/9f14aca86b78470697aa4c005478f07d.pdf\#page=7}{Zhang et al., Optics Express 29, 24315 (2021), Fig. 4 and Table 2}, reported raw reductions of $10.9\pm0.2$ and $11.1\pm0.2$ dB at 5 MHz. Their larger corrected figures subtract electronics. The fitted total optical loss was $6.5\pm0.14\%$. These are correlation spectra measured on that apparatus. They do not specify the performance of a new receiver.
+
+\textbf{Random displacement learning.}
+\href{https://preskill.caltech.edu/pubs/preskill-2025-quantum-learning.pdf\#page=3}{Liu et al., Science 389, 1332--1335 (2025)}, used squeezing levels including 4.78 dB and studied multimode characteristic functions and a hidden-feature test. Their \href{https://arxiv.org/pdf/2502.07770\#page=16}{methods, Table III and Eq. S6}, distinguish total efficiency from the transmission after displacement. Their learning task and the integrated error studied here differ.
+
+\Sub{Convert variance suppression only once}
+Let $S$ be a positive measured reduction in dB relative to a two-vacuum variance of $1/2$. Write $Q_0=10^{-S/10}$. If a new symmetric vacuum-loss channel of transmission $T$ is added after displacement, the detector variance and conservative variance referred to the sample are
+\Boxed{\centering$\displaystyle s=\frac{TQ_0+1-T}{2},\qquad
+ v=\frac{s}{g^2},\qquad g^2=0.90 .$}
+Here $g$ is a required lower bound on amplitude transfer, measured with injected signals after all changes. The 90\% power floor is a design assumption. The raw reduction already includes existing losses. For $S=10$ dB and $T=0.98$ the new reduction is $9.28$ dB, $s=0.059$ and $v=0.06556$. An initial 95\% signal power transfer would fall to 93.1\% in this example.
+\src{A different starting point is ideal source squeezing $r$ at the displacement plane, followed by common transmission $\eta$. Then $v=[e^{-2r}+(1-\eta)/\eta]/2$. Use either this transfer model or the measured detector noise and calibrated gain. Unequal losses and phase jitter must be checked in the actual covariance and residual distribution.}
+
+\newpage
+\Sec{The fixed schedule and the density class}
+\Sub{The object of inference}
+Estimate the unknown density $f$ of independent $X\in\R^2$. Use the previous two-dimensional smoothness and tail bounds with $G=1/(4\pi)$,
+\[
+ \int\norm{\nabla f}^2\le R^2=9.5G,\quad
+ \int\norm{x}^2 f(x)^2\,\dd x\le B=2G,\quad
+ \int\norm{x}^2 f(x)\,\dd x\le2.
+\]
+Loss is $\E\int|\fhat-f|^2\dd x$. The comparison is minimax over this class. It need not hold separately at each density. The physical units of $X$ are fixed by the displacement coupling and the vacuum variance.
+
+\Sub{What the detector must do}
+In a live slot observe $Y=AX+b+\epsilon$ with a stable, unknown real gain matrix $A$, offset $b$ and independent Gaussian noise $\epsilon\sim N(0,\Sigma)$. Require
+\[
+ \opnorm{A-I}\le1-g,\quad g=\sqrt{0.90},\quad
+ \Sigma\preceq s I,\qquad F\sim{\rm Bernoulli}(p),\quad p\ge p_0=0.99 .
+\]
+$F$ marks acquisition of a record and is independent of signal, noise and slot type. Distinct slots and their flags are independent. The matrix assumption includes small gain and phase errors after nominal alignment. It is stronger than a lower bound on signal power alone. An unflagged replacement by vacuum or signal-dependent clipping violates this model.
+
+\Sub{One million scheduled slots}
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Type & Count & Purpose\\
+\midrule
+Zero input & 50,000 & Estimate offset and covariance\\
+Known displacements & 50,000 & Four groups at $\pm5e_1,\pm5e_2$\\
+Unknown displacements & 900,000 & Estimate the density\\
+\bottomrule
+\end{tabular}
+\end{center}
+The schedules at other budgets use the same proportions. Keep all flags. Divide a control sum by its live count floored at one. Use the ordinary zero-control mean $\hat b$ and sample covariance $\hat\Sigma$ with degrees of freedom floored at one. For each column of $A$, difference the two opposite control means and divide by ten. Project the fitted matrix in Frobenius distance onto the stated matrix ball to obtain $\hat A$. Set $\hat p$ to the live fraction of all controls clipped to $[p_0,1]$.
+
+\Boxed{\textbf{No success filter.} A missing science record receives Fourier score zero. The denominator uses all scheduled science slots and the separate control estimate $\hat p$. Even an empty control group yields an estimate. Page 6 charges the risk of unusual control counts.}
+\src{Use the controls before one-number compression, or temporarily buffer the raw detector pairs until calibration. A projection direction is chosen independently of the data. For continuous monitoring, test drift before treating a block as stationary.}
+
+\newpage
+\Sec{Use the compact Droplet to reduce error}
+\Sub{Why this shape helps}
+Let $\chi(t)=\E e^{\ii t^\top X}$. Define a reference density and its transform by
+\[
+ b_D(x)=\frac3{8\pi}\pos{1-\norm{x}^2/8}^2,\quad
+ \chi_D(t)=\frac{48J_3(\sqrt8\,\rho)}{(\sqrt8\,\rho)^3},\qquad \rho=\norm t ,
+\]
+with value one at zero. Its second moment is two and $\norm{\nabla b_D}_2^2=0.75G$. Within the disk $-\Delta b_D=3(1-\norm x^2/4)/(8\pi)$. Outside, zero exceeds that polynomial. The normal derivative vanishes at the boundary. Integration by parts and the second-moment constraint give $\langle\nabla f,\nabla b_D\rangle\ge0.75G$. Therefore
+\[
+ \norm{\nabla(f-b_D)}_2^2\le8.75G=:R_c^2.
+\]
+This improves the uniform squared bias bound. A classical estimator is equally free to use this center.
+
+\Sub{Keep both detector outputs}
+Set $H=\hat A^{-1}$ and $w_0(\rho)=(1-\rho/K)_+$. Form
+\[
+ \widehat C(t)=\frac{\exp(t^\top H\hat\Sigma H^\top t/2)}{n\hat p}
+ \sum_{i=1}^n F_i e^{\ii t^\top H(Y_i-\hat b)},\qquad
+ \widehat\chi=\chi_D+w_0(\widehat C-\chi_D).
+\]
+Invert with factor $(2\pi)^{-2}$. The taper reduces noise near the cutoff. With ideal calibration the squared bias is bounded by $R_c^2/K^2$ by Plancherel.
+
+\Sub{Or keep one random projection}
+Draw $U_i$ uniformly on the circle and retain $(U_i,Z_i)$ with $Z_i=U_i^\top H(Y_i-\hat b)$. Use the same score at $t=\rho U_i$ multiplied by a real angular basis function $Y_{\ell j}(U_i)$ orthonormal for uniform probability. Take $\cos(\rho Z_i)$ for even degrees and $\ii\sin(\rho Z_i)$ for odd degrees. Average at each degree before inversion. Subtract the reference only at degree zero and add it back after applying
+\[
+ w_\ell(\rho)=\left[1-\sqrt{(\rho/K)^2+\ell^2/(D\rho)^2}\right]_+ .
+\]
+At zero set $w_0=1$ and the other weights zero. Only $\ell\le KD/2$ contribute. The squared bias is at most $R_c^2/K^2+B/D^2$, since the angular derivative divided by $\rho$ is a component of the Fourier gradient. The reference is radial.
+
+\src{For the guarantee, project both estimates onto nonnegative densities of mass one, second moment at most two and $L^2$ norm at most $M=(2\sqrt G R)^{1/2}$. The truth obeys this last bound by splitting Fourier energy at radius $a$ and minimizing $Ga^2+R^2/a^2$. The convex projection cannot increase loss.}
+
+\newpage
+\Sec{Finite risk with noisy calibration}
+{\small
+Let $m_0,m_g,n$ be the zero, gain and science counts. Use $q=0.95$, $j=g/(2-g)$, $a=5$, $m=qm_0-1$, $T_*=vK^2$, $J=\exp[T_*^2/(m-2T_*)]$ and require $m>2T_*$. On event $\mathcal E$ every control group has at least fraction $q$ live. The complement has probability at most
+\[
+ P_*=\exp[-m_0 D_{\rm KL}(q\|p_0)]+4\exp[-(m_g/4) D_{\rm KL}(q\|p_0)]
+\]
+by the Bernoulli Chernoff bound. The event is used only to bound the error. The algorithm never selects runs on this basis.
+
+\Sub{How calibration changes the estimate}
+Set $B_0=\sqrt{R_c^2/K^2+B/D^2}$, omitting the angular term for both outputs. On $\mathcal E$ the additional root mean squared magnitudes can be bounded by
+\begin{align*}
+ B_A&=\frac{K\sqrt B}{4j g}\sqrt{\frac{8s}{q m_g a^2}},
+ &B_b&=\frac{R}{j^2 g}\sqrt{\frac{2s}{q m_0}},\\
+ B_p&=\frac M{p_0 j}\sqrt{\frac{p_0(1-p_0)}{m_0+m_g}},
+ &B_\Sigma&=\frac{vKR}{4p_0 j^2}\sqrt{\frac{J}{m-2T_*}} .
+\end{align*}
+These are bounds with the event indicator included. Conditional on flags, the control means have the Gaussian sampling variances above. Projection cannot increase matrix error. The entire path $H[(1-t)\hat A+tA]$, $0\le t\le1$, has least singular value at least $j$. Integrate the Fourier gradient along it and use $\sup_\rho \rho w_0=K/4$ to get $B_A$. The phase error from the offset is at most $\rho\norm{H(b-\hat b)}$, giving $B_b$ after changing variables. Clipping $\hat p$ contracts its error and the density transformed by $HA$ has norm at most $M/j$.
+
+For $u=H^\top t$, let $\tau=u^\top\Sigma u\le v\rho^2$. Given counts and $\hat A$, the sample covariance gives $\hat\tau=\tau\chi^2_\nu/\nu$ with $\nu\ge m$. Thus $\E e^{\hat\tau}\le J e^\tau$ and $\E|e^{(\hat\tau-\tau)/2}-1|^2\le J\tau^2/(m-2T_*)$, by the chi-squared moment formula and $-\log(1-x)-x\le x^2/[2(1-x)]$. Use $\rho w_0\le K/4$ again. Every angular multiplier has modulus at most $w_0$, so the same calibration bounds hold for either readout.
+
+\Sub{Sampling and the unconditional risk}
+For both outputs put $h=w_0^2$. For one projection use the larger sum of squared weights over even or odd angular degrees with multiplicity one at zero and two otherwise. The identity $\cos^2+\sin^2=1$ bounds the variance by this maximum. Conditional variance plus Minkowski's inequality for the conditional mean error gives
+\Boxed{\centering$\displaystyle
+ R_Q\le (B_0+B_A+B_b+B_p+B_\Sigma)^2+
+ \frac{J}{2\pi n p_0^2}\int_0^K\rho e^{v\rho^2}h(\rho)\,\dd\rho+4M^2P_* . $}
+The final term uses the bounded diameter after projection. It counts even the case of total control failure.
+\par}
+
+\newpage
+\Sec{What classical light can learn}
+\Sub{The competitor gets every slot}
+An ordinary optical probe here is any nonnegative mixture of multimode coherent states. Give its preparation labels, reference modes, arbitrary brightness, classical feedback and a collective quantum receiver. Each hidden vector displaces the prescribed signal mode once. After removing its known coherent amplitude the receiver has $\ket{X_1+\ii X_2}$, up to an irrelevant phase. Give the receiver ideal transmission and all $N$ slots. The model excludes multiple encodings of one event and independent access to the physical drive.
+
+\Sub{Two densities that coherent probes struggle to distinguish}
+For the standard bivariate normal density $\phi$, choose $k\ge4$ and set
+\[
+ f_\pm(x)=\phi(x)[1\pm a\sin(kx_1)],\qquad a^2=17/(1+k^2).
+\]
+Both are normalized and nonnegative. Their second moment is two. Odd terms vanish on integration, so the weighted squared moment is at most $2G$. Direct differentiation gives
+\[
+ \int\norm{\nabla f_\pm}^2=G[1+a^2(k^2+1-e^{-k^2})/2]\le 9.5G .
+\]
+At fixed $X_1=x$, averaging over the independent standard normal $X_2$ gives a one-mode Gaussian state with mean $(x,0)$ and covariance $\diag(1/4,5/4)$. A simulator can prepare exactly this state from the more informative observation $T=x+N(0,1/5)$ by shifting a squeezed state of covariance $\diag(1/20,5/4)$ by $T$ in its first component. This construction also simulates a collective receiver on $N$ independent outputs.
+
+\Sub{An integrated lower bound that covers biased estimates}
+Under the baseline, $X_1\mid T=t$ has mean $5t/6$ and variance $1/6$. The induced likelihood ratios are $1\pm b\sin(5kt/6)$ with $b^2=a^2 e^{-k^2/6}$. The one-sample affinity $\int\sqrt{p_+p_-}$ is at least $A_*=1-b^2/[2(1+\sqrt{1-b^2})]$, using $\E\sin^2(5kT/6)\le1/2$ and rationalizing $1-\sqrt{1-x}$.
+
+For equal priors the optimal integrated squared Bayes loss is $\norm{f_+-f_-}_2^2/4$ times $\int 2PQ/(P+Q)$ for the two record densities. Cauchy--Schwarz bounds that integral below by $(\int\sqrt{PQ})^2$. Affinity multiplies over independent records. Worst-case risk therefore obeys
+\Boxed{\centering$\displaystyle R_{\rm coherent}\ \ge\
+ \frac{G a^2}{2}(1-e^{-k^2})\,A_*^{2N}. $}
+\src{At $N=10^6$, choose $k=9.2404$ to obtain $0.00733772$. At $N=10^7$, choose $k=9.9573$ to obtain $0.00638293$. Each is a valid pointwise choice for this lower bound. Computing a global optimum is unnecessary. The hypothetical simulator need not itself be an allowed classical probe.}
+
+\newpage
+\Sec{Where the numerical guarantee ends}
+\begin{center}
+\includegraphics[width=.985\linewidth]{margin.png}
+\end{center}
+\src{The dashed line marks equal bounds. Each curve uses its own schedule and the same minimum sample-to-detector power transfer of 90\%. Markers start at a 10 dB receiver and add symmetric vacuum loss. The curves retune the filter as the assumed noise changes. The shaded area certifies a worst-case gap in this model.}
+
+\Sub{Loss and bandwidth checks}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Receiver scenario & $v$ ceiling & Both, $10^6$ & One, $10^7$ & After loss\\
+\midrule
+10 dB baseline & 0.05556 & 39.2\% & 15.3\% & 10.00 dB\\
+Plus 2\% loss & 0.06556 & 30.7\% & 5.5\% & 9.28 dB\\
+Plus 5\% loss & 0.08056 & 18.2\% & Open & 8.39 dB\\
+4.78 dB baseline & 0.18481 & Open & Open & 4.78 dB\\
+\bottomrule
+\end{tabular}
+\end{center}
+The percentages are conservative reductions in worst-case integrated error. Open means the bounds overlap. The 4.78 dB row is a sensitivity check with this note's transfer floor. It does not reanalyse the records from the published multimode experiment.
+
+At one million slots the paired readout crosses the classical lower bound near 7.31 dB of measured suppression. At ten million slots one scalar requires roughly 8.91 dB. These are sufficient design thresholds for the chosen estimators. If extra loss also reduces the signal transfer below the specified minimum, the table ceases to apply.
+
+\Boxed{\textbf{A physical limit.} If the calibrated noise covariance is at least $I/2$ and additive Gaussian, an ideal coherent probe with heterodyne readout can generate the same record by adding classical noise. This gives a genuine failure case. Between that limit and the certified region, these calculations leave room for better estimators.}
+
+\newpage
+\Sec{Verification with all outcomes included}
+\Sub{The modeled optical apparatus}
+Start with a pure two-mode state with $e^{-2r}=1/19$ and a 95\% baseline transmission. This is one way to produce a measured 10 dB baseline. It corresponds to $r=1.4722$ and $2\sinh^2r=8.526$ photons per mode pair before attenuation. It excludes pumps and local oscillators. An extra 2\% symmetric loss gives a total power transfer of $0.931$. The synthetic apparatus adds a $0.006$ radian rotation, a DC offset $(0.011,-0.014)$ and independent 1\% acquisition failures.
+
+A Gaussian quadrature simulation of $500{,}000$ pairs produced detector covariance
+\[
+ \begin{pmatrix}0.059008&0.000200\\0.000200&0.058899\end{pmatrix}
+ \quad\text{against the predicted}\quad 0.059 I .
+\]
+The actual input-referred variance in this simulation is $0.06337$. The proof uses the more conservative $0.06556$. The test distribution was the positive-sign density on page 7. It was sampled directly by drawing a half-normal magnitude and choosing the sign with the required sinusoidal probability.
+
+\Sub{One million slots with both quadratures}
+A complete random draw included 982 missing controls and 9,019 missing science records. All slots contributed flags, and missing science slots contributed zero. The code checked individual Fourier scores against the ideal tapered means. A separate calculation averaged the science risk analytically conditional on each of 160 random pilot calibrations. Numerical integration gave mean unprojected error $0.0043954$ with Monte Carlo standard error $0.0000037$ over pilots. This is a check at one density. The guarantee uses the uniform bound on page 6.
+
+\Sub{Ten million slots with one random projection}
+The scalar test generated nine million science slots, including 90,234 missing records. It checked 15 coefficient means at three radii against direct angular quadrature conditional on the fitted controls. The largest deviation was 2.25 estimated standard errors. At $K=11.947$, $D=22.275$ the highest active angular degree is 133.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Conservative upper sums & 4,096 cells & 8,192 cells & 16,384 cells\\
+\midrule
+One projection, 2\% extra loss & .00603076 & .00603011 & .00602979\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{The reported comparisons use 8,192 radial cells. Within each cell, maximize each $w_\ell$ at the nearest point to $\sqrt{\ell K/D}$, or the left edge for degree zero. Form the larger parity sum of these maxima squared. Integrate $\rho e^{v\rho^2}$ exactly against that constant. Ordinary quadrature is used for choosing filters and drawing the curves. The table uses upper sums with standard floating-point evaluation.}
+
+\newpage
+\Sec{Protocol for whole-density estimation}
+\Sub{A blinded one-mode density test}
+\textbf{1. Establish the sampling unit.} Define the wavepacket and record the matched-filter transfer. Use an independent source realization in every science window. Demonstrate negligible temporal overlap and test correlations in both source and residuals. A 200 MHz digitizer reading a 20 kHz band does not provide 200 million independent observations per second.
+
+\textbf{2. Fix the test before collecting data.} Start with both outputs at $N=10^6$. For the 2\% extra-loss scenario fix $K=13.061$ and $k=9.2404$. Allocate 50,000 zero controls, 12,500 controls at each of the four known displacements and 900,000 science windows. Independently hide the sign of the challenge law from the estimator. Use separate validation runs with rotated, correlated and multimodal sources.
+
+\textbf{3. Record a complete ledger.} For every scheduled slot store its index, slot type, validity flag and raw readout if present. Track saturation, pump unlocks, timing and any pauses. A signal-dependent erasure, an unflagged substitute state or a drifting mixture of gains is outside the proof. Keep the run and report the failure. Do not trim excursions or replace missing slots with later successes.
+
+\textbf{4. Check the channel.} Verify the gain matrix, raw covariance eigenvalues, independence and Gaussian residual model on independent characterization data. Report uncertainty bounds. For example, the principal 2\% scenario needs $\opnorm{A-I}\le0.05132$, $\lambda_{\max}(\Sigma)\le0.059$ and $p\ge0.99$. Plan additional margin to certify these inequalities. The ten percent pilot allocation pays for parameter estimation. It does not, by itself, prove the model.
+
+\textbf{5. Score the complete density.} Keep a separate truth record for validation. Lock the estimator before revealing it. Repeat the randomized challenges and report uncertainty in integrated error. A single easy-law success does not experimentally establish a uniform risk bound. Page 11 gives a separate test with a sharp pass criterion.
+
+\Sub{What would count as progress}
+At a validated rate of 1,000 independent slots per second, a million slots take 16 minutes 40 seconds and ten million take 2 hours 46 minutes 40 seconds. These are illustrative acquisition times. They exclude setup, locking overhead and independent characterization.
+\Boxed{\textbf{Recommendation.} Test the simultaneous receiver first. It offers more margin at a smaller sample budget. Save the raw detector pairs so a blinded, independent projection analysis can also be evaluated. Its ten-million-slot claim requires the larger schedule.}
+\src{The comparison concerns sensing precision per physical event. It does not establish faster inference on existing files, an advantage over every nonclassical probe, or an effect unique to the Droplet envelope. Extending the calibrated finite-sample guarantee to more dimensions requires additional analysis.}
+
+\newpage
+\Sec{A blinded test with a pass criterion}
+\Sub{Forty independent blocks}
+Use the same physical receiver in a simpler, separately scored experiment. For each block choose a fair hidden sign $S=\pm1$. Draw the $90{,}000$ unknown inputs from $f_S$ on page 7 with $k=8.4643$ and $a=\sqrt{17/(1+k^2)}$. Use 5,000 zero controls and 5,000 gain controls. The source team knows the sign. The decoder knows both candidate densities. It must commit to a sign before the next block and gets no waveform, source seed or side channel. Keep all blocks.
+
+The predeclared score is $W=n^{-1}\sum_i F_i\sin[k e_1^\top H(Y_i-\hat b)]$. Guess positive for $W\ge0$ and negative otherwise. Missing records score zero. The classical comparison allows all $100{,}000$ slots in a block to sense the unknown source.
+
+\Sub{Classical limit and quantum prediction}
+The affinity bound on page 7 gives the optimal coherent-probe success ceiling
+\[
+ p_C\le\tfrac12[1+\sqrt{1-A_*^{2N}}]\le0.635505 .
+\]
+This uses the total variation bound by the square root of one minus squared affinity. Every new sign is independent of earlier records. Thus even adaptive strategies that commit in order obey the corresponding binomial upper tail.
+
+For the quantum estimate put $d_*=2k(1-g)/g$ and $c=0.25$. The effective frequency differs from $ke_1$ by at most $d_*$ after the gain projection. The residual offset phase has magnitude at most $c$ except with probability at most $2e^{-c^2qm_0/(2vk^2)}+e^{-m_0 D_{\rm KL}(q\|p_0)}$. On the remaining calibrations, the characteristic function of $f_S$ gives a lower bound on the signed conditional mean,
+\[
+ \mu_*=\frac{p_0 a}{2}e^{-vk^2/2}\cos(c)
+ \left[e^{-d_*^2/2}-e^{-(2k-d_*)^2/2}\right]-e^{-(k-d_*)^2/2}.
+\]
+The last term covers the sign-independent Gaussian component. At $v=0.118/1.8$, $\mu_*>0.01457$. Hoeffding adds at most $\exp(-n\mu_*^2/2)$ to the failure probability. Including all calibration failures in the bound gives a modeled error below $0.000071$ per block.
+
+\Boxed{\textbf{Proposed pass criterion.} Get at least 38 of 40 signs right. Any coherent-probe strategy satisfying this model has probability below $3.75\times10^{-6}$ of passing. This is a prospective threshold, conditional on correct source preparation and isolation.}
+\src{The seeded simulation gave 40/40 across four million scheduled slots, including 40,051 missing records. This is not an observed laboratory significance. The challenge tests a specified feature in two candidate densities. It cannot by itself validate general density estimation or demonstrate that entanglement is uniquely responsible.}
+\end{document}

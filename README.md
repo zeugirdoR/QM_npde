@@ -1,0 +1,50 @@
+# Quantum Droplets for multivariate nonparametric density estimation
+
+[Read the progress paper](paper/progress.pdf) · [LaTeX source](paper/progress.tex) · [Study index](studies/INDEX.md) · [Reproduction guide](REPRODUCING.md)
+
+Can a quantum circuit estimate an unknown joint density more accurately and in less time than a classical computer given the same observations?
+
+**Current finding.** A circuit can learn and smooth the empirical square root of a joint distribution without postselection. The resulting density estimator is consistent at fixed dimension under a refining-grid schedule. We have yet to demonstrate an end-to-end quantum advantage in both Hellinger distance and runtime for stored data. The circuit results here come from simulation. No hardware timing is claimed.
+
+## The most informative comparison
+
+In a synthetic density, a hidden interaction affected 4 to 10 coordinates. Every marginal missing a participating variable was uniform. Across 256 datasets with 256 observations each and interaction strength 0.8, the coherent chain recovered the interaction. Giving a classical estimator the same selected parity erased the apparent quantum advantage.
+
+| Estimator | Mean Hellinger distance ↓ |
+|---|---:|
+| Dephased chain | 0.324920 |
+| Coherent chain, ideal probabilities | 0.024531 |
+| Matched classical parity | 0.024531 |
+| Classical refit using all rows | 0.017208 |
+
+[Read the bound and discovery tests](studies/growing_order_droplets.md). An independent implementation of the summary calculation checks the parity identity for each fit.
+
+## Three different experiments
+
+| What the estimator receives | What the evidence supports |
+|---|---|
+| [Stored independent observations](studies/full_root_derivation.md) | A general joint estimator. In [two-split](studies/weak_memory.md) and [three-split](studies/three_sample.md) tests, simpler classical controls obtained lower mean Hellinger error and shorter CPU times than the coherent simulations. |
+| [Coherent indexed access to rows](studies/general_entangled.pdf) | A reduction in ideal query count for one fitted value on a specified family. [Loading, memory and readout](studies/droplet_memory.pdf) still cost time. |
+| [A fresh physical displacement](studies/oscillator_lab.pdf) | Conditional advantages in worst-case integrated squared error per sensing budget. The [independent squeezed-probe comparison](studies/squeezed_benchmark.pdf) depends on the directions, photon budget and access to the source. |
+
+The optical results are mathematical bounds and synthetic checks. Integrated squared error and Hellinger distance answer different questions. An optical risk reduction cannot be read as a Hellinger improvement or a computational speedup.
+
+## Try the results locally
+
+With Python 3.10 or later, run these commands from the repository root. Both use only the standard library.
+
+~~~sh
+python3 -I tools/verify_results.py
+python3 -I examples/three_sample/decode.py
+~~~
+
+The first recomputes selected statistics from six archived studies. The second decodes 64 simulated measurements into eight cell probabilities. The [seven-qubit circuit](examples/three_sample/threefold.qasm) and [count format](examples/three_sample/README.md) are included.
+
+## Explore the archive
+
+- [Studies](studies/INDEX.md) links the reports, supporting notes, original experiment packages, plots and OpenQASM programs. Each package preserves its own assumptions, evaluation protocol and reference outputs.
+- [Source browser](src/) mirrors the code from 77 packages. Use the complete study ZIPs for execution. The standalone early scripts sit beside their reports in [studies](studies/).
+- [Reproduction guide](REPRODUCING.md) maps the paper to datasets, explains the timing protocol and gives commands for rerunning selected checks.
+- [Checksums](SHA256SUMS) cover the distributed files. The [progress report](paper/progress.pdf) is a research snapshot dated 29 December 2026.
+
+The starting question about summing paths comes from C. C. Rodriguez, [Cross Validated Non parametric Bayesianism by Markov Chain Monte Carlo](https://arxiv.org/abs/physics/9712041). The [photonic study](studies/photonic_density.pdf) distinguishes the factorized sum over independent choices from the sum over perfect matchings.

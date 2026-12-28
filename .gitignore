@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+.mpl-cache/
+*.aux
+*.log
+*.out
+*.synctex.gz
+/build/

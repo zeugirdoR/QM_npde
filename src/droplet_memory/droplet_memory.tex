@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Coherent row access with interacting Droplets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad PHYSICAL MEMORY}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Coherent access and end-to-end cost}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 8}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\op}{\operatorname}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\meanK}{\bar k}
+\Sec{Coherent row access with interacting Droplets}
+\textbf{Local collisions can implement a reversible read if each Droplet has distinguishable storage modes.} An overlapping statistical packet by itself cannot return an exact digital record. The design below adds orthogonal internal modes, routing and calibrated transport. This turns the Droplets into a physical memory for the density estimator.
+
+\Sub{A four-row memory}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small\sffamily]
+\node[draw=ink,rounded corners=3pt,align=center,minimum width=2.55cm,minimum height=1.02cm,text=ink] (port) at (-.6,0){Address and\\word carriers};
+\node[draw=teal,fill=light,circle,minimum size=.7cm,text=ink] (r) at (2.3,0){1};
+\draw[<->,ink] (port)--(r);
+\foreach \u/\y in {0/1.11,1/-1.11}{
+\node[draw=teal,fill=light,circle,minimum size=.7cm,text=ink] (r\u) at (4.8,\y){2};
+\draw[<->,ink] (r)--(r\u) node[midway,above,sloped]{\u};}
+\foreach \u/\v/\y/\addr/\word in {0/0/1.65/00/0001,0/1/.57/01/0101,1/0/-.57/10/1001,1/1/-1.65/11/1111}{
+\node[draw=teal,rounded corners=3pt,minimum width=2.85cm,minimum height=.78cm,fill=light,text=ink] (m\addr) at (8.85,\y){\texttt{\addr}\qquad\texttt{\word}};
+\draw[<->,ink] (r\u)--(m\addr) node[midway,above,sloped]{\v};}
+\node[anchor=south,gray] at (8.85,2.12){Address\quad Stored row};
+\node[gray] at (3.25,-2.09){Switches hold the address until the word returns};
+\end{tikzpicture}
+\end{center}
+
+\Sub{What the complete test found}
+\textbf{Coherence.} A local interaction changes a path or a word bit depending on a neighboring occupation. The route is then erased coherently. In ideal simulations the read gave the requested XOR operation on every basis input of the tested files. A single-read interference control detects which-path leakage that a truth table misses.
+
+\textbf{Cost.} Keeping the word loaded through a pair of signal rotations cuts the previous four accesses per walk step to two. The four-row test at 4,096 phase bins still used 147,420 reads, 18 independently prepared phase records and 216 measured phase bits for one density value. A classical scan uses four row reads.
+
+\textbf{Reuse.} Multiple queries can share the memory write. They also allow classical preprocessing. For fixed shape and fixed dimension, a classical spatial index can evaluate the compact kernel exactly using moments in interior cells and individual rows only near the boundary.
+
+\Boxed{\textbf{Verdict.} The query advantage from reversible access survives as an ideal oracle statement. The end-to-end tests show no advantage for a classical file. The proposed apparatus is a candidate for a coherent memory experiment. Its feasibility and speed on hardware remain open.}
+\src{Pages 2--3 derive the storage and routing. Pages 4--6 compile and test the estimator, including loss and readout. Page 7 treats repeated queries. Page 8 proposes a single-read experiment. No trial is selected on a successful detector result.}
+
+\newpage
+\Sec{What can physically store a row?}
+\Sub{A limitation of the original smooth packet}
+In dimension $d$ consider the normalized compact Droplet root centered at $x$,
+\[
+ \psi_x(u)=\sqrt{C_d/h^d}\,[1-\norm{u-x}^2/h^2]_+,\qquad
+ C_d=\Gamma(d/2+3)/(2\pi^{d/2}).
+\]
+Suppose that two translations encode different digital words. A deterministic reader would have to map the two input packets to orthogonal outputs for that address, even if it consumed the packet. Quantum operations cannot perfectly distinguish nonorthogonal states. For separations below $2h$, the positive roots have overlapping support and strictly positive overlap.
+
+There is also a precision cost. Integrating the squared derivative over the ball gives $\norm{\partial_{x_j}\psi_x}_2^2=(d+4)/(2h^2)$. Translation along axis $j$ by $s$ therefore gives
+\[
+ \langle\psi_x|\psi_{x+s e_j}\rangle
+ =1-\tfrac12\norm{\psi_x-\psi_{x+s e_j}}_2^2
+ \ge 1-\frac{(d+4)s^2}{4h^2}=c .
+\]
+For $0<c<1$, binary discrimination with equal priors and at least $2/3$ success on $m$ copies requires $\sqrt{1-c^{2m}}\ge1/3$. Consequently
+\Boxed{\centering$\displaystyle
+ m\ge\frac{\log(9/8)}{-2\log c} .
+ \qquad d=2,\ s=h/256\ \Longrightarrow\ m\ge3{,}860 .$}
+At fixed $d$ and $s=h2^{-b}$ this necessary copy count grows as $4^b$. It concerns a digital reader acting on independently prepared translations. It does not apply to a known classical preparation file or to a different physical encoding.
+
+\Sub{An orthogonal encoding that works}
+Store each digit in two local modes with a single excitation. Occupying the left or right mode denotes zero or one. Let $\hat n_{i\ell}$ be the right-mode occupation for bit $\ell$ of row $i$. A stored record $D_i$ is a simultaneous occupation eigenstate. The contacts below commute with these occupations. The stored values therefore remain unchanged in an ideal read.
+
+With $n=2^q$ rows of $d$ coordinates and $b$ bits per coordinate, $w=db$ and the array stores $nw$ bits. Loading an arbitrary uncompressed file takes $nw$ bit placements in this representation, including initialization. Bandwidth fitting, scaling, calibration and error correction cost extra. Parallel writes can reduce elapsed time while leaving the amount of data unchanged.
+
+\src{The example on page 6 uses two unsigned two-bit coordinates per row. For a common support radius $h$, rounding each coordinate to a grid of spacing $s$ changes its normalized biweight score by at most $4\sqrt d\,s/(3\sqrt3 h)$ for a fixed query. This follows from the maximum radial slope $8/(3\sqrt3 h)$. A stored classical error does not average away with more quantum measurements.}
+
+\newpage
+\Sec{A local interaction that reads and restores}
+\Sub{One controlled phase serves two purposes}
+Bring the occupied rail of a stored control and one rail of a passing carrier into contact. Project a short-range density coupling onto fixed localized modes $u,v$. For interaction coefficient $g$, the occupation-dependent part is
+\[
+ H_{\rm c}=\hbar\chi\,\hat n_{\rm control}\hat n_{\rm rail},
+ \qquad \hbar\chi=g\int |u(r)|^2|v(r)|^2\,\dd r .
+\]
+Assume fixed orbitals, suppressed tunneling during contact and calibrated one-body phases. Let $B$ be a balanced two-rail mixer with Hadamard matrix. A pulse of area $\int\chi\,\dd t=\pi$ gives
+\[
+ B\begin{pmatrix}1&0\\0&e^{-i\pi c}\end{pmatrix}B=X^c,\qquad c=0,1 .
+\]
+On a path pair this steers the carrier left or right. On its internal word rails it writes a bit by XOR. The vacuum is unaffected. Carrying a logical zero requires a physical excitation distinct from a vacancy.
+
+\Sub{Use the actual compact Droplet as the contact envelope}
+In three spatial dimensions, take two distinguishable, equal-mass carriers in overlapping modes with $|u|^2=|v|^2=105[1-\norm r^2/R^2]_+^2/(32\pi R^3)$. Direct radial integration gives $\int |u|^2|v|^2\,\dd^3r=35/(22\pi R^3)$. With the \href{https://www.cond-mat.de/events/correl21/manuscripts/hofstetter.pdf}{low-energy contact coupling} $g=4\pi\hbar^2 a_s/m_{\rm at}$, the ideal phase rate is $\chi=70\hbar a_s/(11m_{\rm at}R^3)$. The physical orbital radius $R$ is independent of the statistical bandwidth $h$. The estimate assumes confinement preserves the envelope and only the selected rail pair overlaps.
+
+\Sub{Write the route, carry the word, erase the route}
+Use a tree of $n-1$ routers. Each has three states, waiting, stored zero and stored one. Send the address carriers most significant bit first. Carrier $j$, indexed from zero, crosses $j$ already programmed routers. At its destination, exchange it with the vacant router mode using
+\[
+ H_{\rm store}=\hbar J\sum_{s=0,1}
+ (a_s^\dagger r_s+r_s^\dagger a_s),\qquad Jt=\pi/2 .
+\]
+The transfer gives a common factor $-i$. The inverse exchange cancels it. Pulse all routers at the designated depth, so no device has to learn which route is occupied.
+
+Each of the $w$ word carriers now travels to the selected leaf. There, the corresponding stationary digit controls the internal XOR. Follow the inverse path back. Finally retrieve the address carriers in reverse order. Equal path delays and inverse transport must erase all route information, including distinguishable recoil or scattered light.
+
+\Boxed{\centering$\displaystyle
+ U_D\sum_i\alpha_i\ket i\ket y\ket D\ket{\mathrm{wait}}
+ =\sum_i\alpha_i\ket i\ket{y\oplus D_i}\ket D\ket{\mathrm{wait}} . $}
+This follows on each basis state and hence on every superposition, including addresses entangled with other registers. The memory supplies a coherent read only if the environment is independent of the route when the operation finishes.
+
+\src{This is a proposed two-mode implementation of \href{https://arxiv.org/abs/0807.4994}{bucket-brigade addressing}. \href{https://arxiv.org/abs/quant-ph/0308080}{Mandel et al.} demonstrated controlled collisions in an optical lattice. \href{https://arxiv.org/abs/1404.2453}{Reiserer et al. at MPQ} demonstrated an atom--photon gate. These ingredients do not establish that a complete low-loss Droplet memory can be built.}
+
+\newpage
+\Sec{Two reads per density-walk step}
+\Sub{The statistical query}
+For a common shape, transform the rows and query to whitened coordinates. Let the support radius be $h$. The fitted density and its bounded mean are
+\[
+ \widehat f(z)=\frac{C_d}{h^d}a,\qquad
+ a=\frac1n\sum_i k_i,\qquad k_i=[1-\norm{z-X_i}^2/h^2]_+^2.
+\]
+This is density in transformed coordinates. Converting back includes the known Jacobian. The previous algorithm estimates $\sqrt a$ from a small eigenphase, then squares. Its address starts in $u=\ket+^{\otimes q}$. Two additional qubits denote path $p$ and signal $b$.
+
+Let $V$ be a product of address rotations. In the $X$ basis each minus sign contributes a phase $-2\pi/(q+1)$. Define $H_0=(2I-V-V^\dagger)/4$. On path zero apply a Hadamard on the signal, a signal-controlled $V$, then another Hadamard. Call this block $B_0$. On path one compute the rotation $R_i$ with $R_i\ket0=\sqrt{1-k_i}\ket0+\sqrt{k_i}\ket1$. Let $R_x$ prepare $(\ket0+x\ket1)/\sqrt{1+x^2}$ on the path bit.
+\[
+ A_x=\operatorname{diag}(B_0,B_1) R_x,\quad
+ B_1=\sum_i \ket i\bra i\otimes R_i,\quad
+ W_x=(2P-I)A_x^\dagger Z_b A_x,\qquad
+ P=\ket{00}\bra{00}_{pb}\otimes I .
+\]
+
+\Sub{Keep the row available for the middle operation}
+The required middle block on path one is $R_i^\dagger Z_b R_i$. Let $\mathcal R$ be the rotation controlled by the contents of the word register. On a clean word, implement this block by
+\Boxed{\centering$\displaystyle U_D^\dagger\,(\mathcal R^\dagger Z_b\mathcal R)\,U_D .$}
+Load the word once. Evaluate the score, perform the two rotations and signal phase, then reverse the arithmetic and unload. Run the path-zero block separately after the word is clean. Even for a controlled walk the load and inverse can be unconditional, with the middle operation enabled only on the desired controls. A disabled operation gives $U_D^\dagger U_D=I$. The address mixer must not act while the word retains a copy of the old row.
+
+This costs two coherent memory operations per step in place of four. The phase flips inspect only the two flags. Arithmetic must still process $d$ coordinates at the chosen precision. The simulation uses the exact rotation matrix for every possible finite word, which is a classical simulation shortcut. A scalable device would use reversible arithmetic instead of a table of $2^w$ angles.
+
+\src{The lowest eigenvalue $\lambda(x)$ of $H_0+x^2\operatorname{diag}(k_i)$ is $a x^2+O(x^4)$ since $u$ is the unique zero mode of $H_0$. The associated absolute walk phase is $2\theta(x)=2\arcsin\sqrt{\lambda(x)/(1+x^2)}$. Thus $\theta'(0^+)=\sqrt a$. The numerical readout below uses both phase signs and all other spectral components.}
+
+\newpage
+\Sec{What an actual estimate costs}
+\Sub{A serial schedule with one word carrier at a time}
+Summing the depths of the address carriers on entry and retrieval gives $q(q-1)$ router traversals. The address also needs $2q$ storage transfers. Each word bit needs $2q$ traversals and one leaf interaction. The total number of primitive events along one branch of a complete read is
+\[
+ C_{\rm path}=q(q-1)+2q+w(2q+1).
+\]
+Count a switch, storage transfer or leaf operation once. Each switch itself uses mixers and a contact. When an entire level is driven, the number of scheduled router and leaf slots is $C_{\rm array}=4(n-1)-2q+w(3n-2)$. Unoccupied slots are not counted as independent fatal faults. These are schedule counts, not universal lower bounds. \href{https://arxiv.org/abs/2303.05207}{Pipelining} can overlap carrier motion with extra hardware.
+
+\Sub{One complete phase estimate}
+Use $m$ positive derivative nodes, $r$ repetitions each and $T=2^s$ phase bins. Each record prepares a fresh address and phase register. The controlled powers use $T-1$ walk steps. The total number of reads and inverse reads is
+\Boxed{\centering$\displaystyle L=2mr(T-1),\qquad
+ \text{address and phase Hadamards}=mr(q+s),\qquad
+ \text{phase bits measured}=mrs.$}
+Each inverse Fourier transform also requires $s(s+1)/2$ ideal one- or two-qubit operations up to final bit reversal. Initializing the blank registers and switches, transport, controlled walk logic, reversible arithmetic and error correction must also be budgeted.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Rows & Bits per row & Stored bits & Events per read & Events per estimate\\\midrule
+4 & 4 & 16 & 26 & 3,832,920\\
+32 & 24 & 768 & 294 & 43,341,480\\
+1,048,576 & 128 & 134,217,728 & 5,668 & 835,576,560\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{Illustrative fixed schedule $m=2,r=9,T=4,096$. All three rows use 147,420 memory operations. Only the four-row case was run through the complete density experiment. Fixed settings do not imply equal accuracy for larger files.}
+
+\Sub{How long must coherence last?}
+For a concrete illustration take $\hbar/(2\pi m_{\rm at}R^2)=5$ kHz and $a_s/R=0.025$ in the compact-orbital model on page 3. The ideal $\pi$ contact takes $0.629$ ms. Of 26 events per read on four rows, 22 require this contact. Those contacts alone take 13.83 ms per read, 113.26 seconds per coherent phase record and about 34 minutes over 18 records. Independent records need not remain mutually coherent. These illustrative parameters are not measured device specifications.
+
+The four-row schedule also uses 252 initial Hadamards, 1,404 inverse-transform gates, 216 measured bits and 73,710 controlled steps with arithmetic. Its 7,076,160 array slots include idle sites. Omitting time for storage swaps, motion, state preparation, arithmetic and readout favors this design in the comparison.
+
+\src{At fixed spatial density in $D$ physical dimensions, a central port is at least order $n^{1/D}$ site spacings from some leaf. Signals have finite speed. Logarithmic tree depth alone cannot establish logarithmic physical latency. The last row above ignores this extra distance.}
+
+\newpage
+\Sec{End-to-end simulation with all records retained}
+\Sub{From four stored words to a numerical density}
+Store the four words $0001,0101,1001,1111$. Each half of a word is a two-bit unsigned coordinate. At $z=(0,0)$ and $h=\sqrt{10}$ the rows are $(0,1),(1,1),(2,1),(3,3)$. Their scores are $0.81,0.64,0.25,0$. The exact mean is $0.425$ and the density is $3(0.425)/(10\pi)=0.04058451$.
+
+The simulator programs local switches and erases them on each address. Ideal paths are sparse, so the stationary memory and restored routes can be eliminated exactly. The density calculation evolves all 256 amplitudes of the two flags, four addresses and sixteen word states. It keeps all phase labels, both signs, residual word amplitudes and side lobes. On the clean word subspace the ideal routed walk matched the direct walk exactly at the precision tested.
+
+At each of $x=\Delta,2\Delta$ with $\Delta=\sin(\pi/3)/16$, convert a phase label $y$ to $\pi\min(y,T-y)/T$ and take the median of nine results. Estimate $\sqrt a$ by $(2/\Delta)(2\theta(\Delta)/3-\theta(2\Delta)/12)$, clip to $[0,1]$ and square. In 20,000 simulated estimates with 4,096 bins the mean was $0.42764$, with RMS error $0.00281$ in $a$. All were within $0.05$. This is one instance. At 2,048 bins this input also reached 100\% within tolerance in 20,000 trials, using 73,692 calls. At 1,024 bins the fraction was 56.5\%. Neither schedule is claimed optimal.
+
+\Sub{Count preparation failures, losses and readout misses}
+For an illustrative erasure model let preparation succeed with probability $p_0$, each active event have independent loss probability $p$, and each phase bit register with probability $e$. A complete record then survives with probability
+\[
+ S=p_0(1-p)^{\,2(T-1)C_{\rm path}}e^s.
+\]
+Any flagged erasure is assigned phase label zero. This fixed fallback can bias results. All nine records enter each median and there are no retries. For the four-row case each record involves 212,940 memory events.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Event loss $p$ & Read efficiency $e$ & Intact records & Within $0.05$ & RMS error\\\midrule
+0 & 0.990 & 87.75\% & 99.54\% & 0.0247\\
+$10^{-6}$ & 0.999 & 79.06\% & 95.05\% & 0.0828\\
+$10^{-6}$ & 0.990 & 70.92\% & 82.62\% & 0.1577\\
+$10^{-6}$ & 0.950 & 43.24\% & 11.23\% & 0.3787\\
+$2\,10^{-6}$ & 0.990 & 57.32\% & 44.31\% & 0.2897\\\bottomrule
+\end{tabular}
+\end{center}
+\src{Each row has $p_0=0.99$, 20,000 estimates and 360,000 scheduled records. Intact fractions are theoretical, accuracy and RMS errors simulated. The loss rates are assumptions. This stress test is distinct from error-corrected memory theory. See \href{https://arxiv.org/abs/2012.05340}{Hann et al.} and \href{https://arxiv.org/abs/2412.10318}{Mehta et al.} for other noise models.}
+\src{Separately, enumerating all $2^{16}$ possible static write-error masks at a bit error probability of $10^{-3}$ gives a $0.01211$ RMS shift of the actual stored mean. Repeating a read cannot repair a wrongly stored file.}
+
+\newpage
+\Sec{Does reuse rescue the advantage?}
+\Sub{Compare like with like}
+For one known query, a classical processor can sum the scores as the file arrives. Even ignoring preprocessing, a classical scan needs four reads on the test. For any file of bounded scores, Hoeffding's inequality gives a sufficient $\lceil\log(40)/(2\cdot0.05^2)\rceil=738$ random reads for error $0.05$ at 95\% confidence. The 147,420-call illustration loses on this comparison even before hardware overhead. This does not exclude better quantum schedules for other precision targets.
+
+For $K$ distinct queries, let $L_Q,L_C$ denote setup costs and $C_Q,C_C$ per-query costs in the same units. If $L_Q\ge L_C$, a crossover requires $C_Q<C_C$ and $K>(L_Q-L_C)/(C_C-C_Q)$. Identical queries can simply reuse a cached result. For distinct queries, a fair comparator is allowed to build an index during data loading.
+
+\src{The ideal query gain applies to unindexed row probes. With a fixed-dimension common shape, $h\asymp n^{-1/(d+4)}$ and density error of order $h^2$, the previous coherent schedule uses about $\sqrt n$ row calls up to logarithms. This excludes the initial write and assumes a sufficiently accurate memory throughout.}
+
+\Sub{An exact classical index for the compact kernel}
+Consider a common shape in whitened coordinates. Divide space into cells of side $\ell$. Use a sparse dictionary of occupied cells. For each cell store its rows and the sums of $1,y,\norm y^2,\norm y^4,\norm y^2 y,yy^\top$ with $y$ measured from the cell center. For a cell fully inside the query ball, let $v$ be the query relative to that center and $c=h^2-\norm v^2$. The entire sum of kernel scores is
+\[
+ \frac{1}{h^4}\left[N_c c^2-2c\sum\norm y^2+\sum\norm y^4+
+ 4c\,v^\top\sum y-4v^\top\sum\norm y^2 y+
+ 4v^\top\left(\sum yy^\top\right)v\right].
+\]
+This follows by expanding $(c+2v^\top y-\norm y^2)^2$. Skip exterior cells. Only cells crossing the sphere need individual rows. The implementation uses every candidate cell in the bounding box, including empty lookups.
+
+At fixed dimension, bounded population density and an independent query, the expected number of boundary rows is $O_d(nh^{d-1}\ell)$ by the volume of the boundary shell. For $N=nh^d\ge1$, take $\ell=hN^{-1/(d+1)}$. The expected total work, after linear expected preprocessing with hashing, is
+\Boxed{\centering$\displaystyle O_d\big((h/\ell)^d+nh^{d-1}\ell\big)
+ =O_d(N^{d/(d+1)})=O_d(n^{4d/((d+4)(d+1))}) $}
+for $h\asymp n^{-1/(d+4)}$. The exponent is at most $4/9$. This is below the earlier nominal $\sqrt n$ coherent schedule in this regime. Constants grow with dimension. The comparison is neither a worst-case data bound nor a lower bound on all quantum methods.
+
+\src{For 512 queries across dimensions 1--4 and two file sizes, the maximum absolute normalized difference from a scan was below $1.4\,10^{-16}$. On 65,536 two-dimensional rows, the index averaged 601 candidate cells and 875 boundary rows per query. A parallel classical wave or processor array is another relevant baseline. See \href{https://arxiv.org/abs/2305.10310}{Jaques and Rattew}.}
+
+\newpage
+\Sec{The experiment to run before a density benchmark}
+\Sub{One read distinguishes a coherent router from a digit reader}
+First verify all addresses and word outputs in the computational basis. Then prepare a uniform four-address superposition and use the same contacts with an input word $\ket{-}\ket{+}\ket{+}\ket{+}$. Here $\ket{\pm}$ are eigenstates of the bit flip. The high bit of the four stored words is $0,0,1,1$. It writes a phase on the address and leaves the word unchanged.
+\[
+ \tfrac12\sum_{i=0}^{3}\ket i\longmapsto
+ \tfrac12(\ket{00}+\ket{01}-\ket{10}-\ket{11})
+ \xrightarrow{H\otimes H}\ket{10}.
+\]
+A processor which measures the address while fetching the correct word gives each output with probability $1/4$. A disabled read gives $00$. A uniform collision offset $\delta$ at the leaf predicts $P(10)=\cos^2(\delta/2)$ for this challenge and ideal transport.
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+File in address order & Minus on first bit & Second bit & Both bits\\\midrule
+$1,5,9,15$ & $10$ & $01$ & $11$\\
+$1,9,5,15$ & $01$ & $10$ & $11$\\\bottomrule
+\end{tabular}
+\end{center}
+\src{Entries are predicted final address strings. All six cases were checked by simulating a single read. Changing the stored file while keeping the pulse schedule fixed tests whether the stored cells control the result.}
+
+\Sub{Controls and stopping criteria}
+\textbf{1.} Use a fixed number of attempts for each randomly chosen file and mask. Include every missing detection and initialization failure as an unsuccessful challenge. Record the raw frequencies alongside the truth table. Do not condition on finding empty routers at the end.
+
+\textbf{2.} Deliberately mark the selected leaf and verify the drop toward $1/4$. Disable the contact and check the $00$ control. Vary the contact area and measure the predicted fringe. The ideal test verifies a specific phase relation. By itself it does not certify the entire operation, exclude a classical interferometer or prove speedup.
+
+\textbf{3.} Test repeated calls, including coherent reads followed by the inverse with intervening signal operations. Estimate the unconditional error over a whole phase record before increasing the memory size. A perfect read followed by its inverse alone is inconclusive because doing nothing would pass.
+
+\Boxed{\textbf{What would change the verdict?} Demonstrate low-loss programmable reads with all attempts counted, then outperform a classical indexed or parallel baseline for the same file, precision, confidence and number of distinct queries. Compare total setup time, computation, readout and hardware, including all failed attempts.}
+\src{\href{https://www.nature.com/articles/s41567-026-03218-2}{Shen et al., Nature Physics (2026)} demonstrated a superconducting bucket-brigade memory for four and eight classical bits. The reported mitigation includes postselection on router measurements. Those results cannot be used as unconditional error rates for this experiment. The proposed four-row device stores sixteen bits.}
+\end{document}

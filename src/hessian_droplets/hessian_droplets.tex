@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Estimating a density Hessian with quantum Droplets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad HESSIAN GEOMETRY}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Adaptive metrics and a quantum readout}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\Sec{Estimating curvature with quantum Droplets}
+\textbf{The same register can estimate a density and its local curvature.} Interference between coordinate amplitudes gives the off-diagonal entries of a pilot Hessian. Its eigenvectors orient the next Droplet, and its eigenvalues control the lengths of the axes. All measurements count, including rows outside the support.
+
+\Sub{A constant-volume change of shape}
+At an elongated peak, the density changes rapidly across the narrow axis and slowly along the broad one. A round neighborhood smooths too far in one direction and too little in the other.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \x/\label in {0/Round Droplet,7.5/Hessian-adapted Droplet}{
+ \begin{scope}[shift={(\x,0)}]
+ \begin{scope}[rotate=20]
+ \foreach \r in {.8,1.38,1.96,2.54}{\draw[gray!52] (0,0) ellipse [x radius=\r cm, y radius={.25*\r*1cm}];}
+ 
+ \pgfmathtruncatemacro{\first}{\x<1}
+ \ifnum\first=1
+ \draw[gold,fill=gold!13,fill opacity=.74,very thick] (0,0) circle (.93cm);
+ \else
+ \draw[teal,fill=teal!14,fill opacity=.8,very thick] (0,0) ellipse [x radius=1.86cm, y radius=.465cm];
+ \fi
+ \fill[ink] (0,0) circle (1.9pt);
+ \end{scope}
+ \node[ink] at (0,-1.65) {\label};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\src{Gray ellipses represent contours of the same local density. The colored supports have equal area. This example uses a 16 to 1 ratio of principal curvatures.}
+\Boxed{At this peak, the optimal shape reduces leading pointwise mean squared error by 39.5\% compared with a sphere, after each radius is optimized. In our controlled simulation, a pilot fitted from the data reduced error by 35.9\%. With finite measurement counts, the reduction was 29.5\%.}
+\Sub{What the result establishes}
+The improvement comes from the choice of local geometry. A classical implementation also benefits. A local covariance estimate did slightly better on this example. A separate potential speedup concerns the number of coherent data queries required to recover the Hessian and the final density.
+\Sub{Where the two papers meet}
+Carlos C. Rodr\'iguez's \href{https://omega0.xyz/omega8008/npde.pdf\#page=9}{\emph{On a New Class of Density Estimators} (1992), equations 29--31}, isolates the Hessian contribution to bias. Page 5 announces a section on optimal norms, but the linked copy ends after section 4. The full metric result appears in \href{https://arxiv.org/pdf/physics/0010063\#page=20}{\emph{Optimal Recovery of Local Truth}, section 5, equations 67--69}. The matrix below is the quadratic metric $G=A^\top A$ in the paper's notation for the transform $A$.
+\src{Page 2 derives the shape. Page 3 constructs the measurement. Page 4 tests it. Page 5 explains global normalization and the additional bias control available in the 1992 estimator.}
+
+\newpage
+\Sec{The shape that minimizes leading bias}
+At a fixed interior point $z$ where $f(z)>0$, put $H=\nabla^2 f(z)$ in the chosen data coordinates. Use the Hessian of the density itself. For example, $H=f[\nabla^2\log f+(\nabla\log f)(\nabla\log f)^\top]$, so taking only the log-density Hessian changes the answer away from stationary points.
+
+With $G\succ0$, $\det G=1$, $M=G^{-1}$ and $C_d=\Gamma(d/2+3)/(2\pi^{d/2})$, set
+\[
+ \widehat f_{h,G}(z)=\frac{C_d}{nh^d}\sum_i
+ \left[1-\frac{(X_i-z)^\top G(X_i-z)}{h^2}\right]_+^2.
+\]
+This uses the support matrix $S=h^2M$ of the multivariate Droplet. For a fixed $G$ the kernel $K(u)=C_d[1-\norm u^2]_+^2$ has covariance $I/(d+6)$ before transformation. Taylor expansion with $f\in C^4$ locally gives, for $h\to0$, $nh^d\to\infty$,
+\[
+ \mathrm{Bias}=\frac{h^2}{2(d+6)}\operatorname{tr}(MH)+O(h^4),\qquad
+ \mathrm{Var}=\frac{f(z)\int K^2}{nh^d}(1+o(1)).
+\]
+These formulas also apply conditionally to a bounded metric from an independent pilot. Its determinant fixes the volume, keeping the leading variance unchanged.
+
+\Sub{At a peak or valley}
+For definite $H$, write $|H|$ for its spectral absolute value. By the arithmetic--geometric mean inequality on the eigenvalues of $|H|^{1/2}M|H|^{1/2}$,
+\[
+ |\operatorname{tr}(MH)|\ge d\,\det(|H|)^{1/d},
+ \qquad \boxed{G_* = |H|/\det(|H|)^{1/d}}.
+\]
+Equality uniquely determines the displayed metric. Along eigenvector $j$ the cutoff radius is $h/\sqrt{g_j}$. Optimizing the scalar radius separately for each shape gives the ratio of leading risks $(\mathrm{GM}/\mathrm{AM})^{2d/(d+4)}$ for the absolute curvatures. For $(-16,-1)$, $G_*=\operatorname{diag}(4,1/4)$, so the radii are $h/2$ and $2h$, and the risk ratio is $(8/17)^{2/3}=0.6050$.
+
+\Sub{At a point with both signs of curvature}
+One can instead achieve $\operatorname{tr}(MH)=0$. Let $P$ sum the positive eigenvalues and $N$ sum the absolute negative ones. Use $G$ with eigenvalues proportional to $P$ on the positive subspace, $N$ on the negative one and $\sqrt{PN}$ on any null space. Rescale to determinant one. The two trace contributions cancel. This choice requires the smallest possible condition number. Indeed $lI\preceq M\preceq LI$ forces $lP\le LN$ and $lN\le LP$ for any canceling shape. Our construction attains both required bounds on $L/l$ in the sense that $L/l=\max(P/N,N/P)$.
+
+\src{This is one selection among many cancellation metrics. Singular one-sign curvature has no finite optimum unless $H=0$. The implementation caps anisotropy and falls back to a sphere when necessary. An active cap can spoil exact cancellation.}
+
+\newpage
+\Sec{A quantum register for the Hessian}
+Use an independent pilot of $m$ rows and radius $b$. For $u_i=(X_i-z)/b$, set $s_i=[1-\norm{u_i}^2]_+$. Prepare the address and a register with $d+2$ outcomes
+\[
+ |\Psi\rangle=\frac{1}{\sqrt m}\sum_i |i\rangle |\phi_i\rangle,\qquad
+ |\phi_i\rangle=
+ \begin{cases}
+ \sqrt{s_i}|0\rangle+\sum_{j=1}^d u_{ij}|j\rangle,&\norm{u_i}<1,\\
+ |\perp\rangle,&\text{otherwise}.
+ \end{cases}
+\]
+The outside outcome remains part of the normalized experiment. Let $\rho=m^{-1}\sum_i|\phi_i\rangle\langle\phi_i|$ and let $T$ be its $d\times d$ coordinate block. Directly differentiating the squared profile twice gives
+\Boxed{\centering $\displaystyle \widehat H_b(z)=\frac{4C_d}{b^{d+2}}\big(2T-\rho_{00}I\big).$}
+The first derivative vanishes on the support boundary, so there is no surface delta. The identity holds away from exact boundary hits, a probability-one event for continuous input laws. It gives the Hessian of the smoothed empirical pilot, which estimates the unknown true Hessian.
+
+\Sub{Two settings in two dimensions}
+Read the port probabilities once in the coordinate basis. Then mix paths 1 and 2 on a balanced beam splitter. The difference in the two new probabilities is $2T_{12}$ because the amplitudes are real. Thus $H_{12}$ is proportional to a directly observable signed difference. A quantum circuit could implement the same rotations. Coherent loading of $u_i$ and its sign is an engineering requirement.
+
+\Sub{Read out the new Droplet}
+Compute $G$ from the measured Hessian. For the final rows prepare the same register with $u_i=G^{1/2}(X_i-z)/h$. Prepare two fresh registers controlled by the same address. The probability of outcome $(0,0)$ is $n^{-1}\sum_i s_i^2$. Multiplication by $C_d/h^d$ returns the fitted density. Both registers are generated by known controls, so no unknown state is copied. Every shot contributes a zero or a one.
+\Sub{How much coherent access would be needed?}
+For fixed dimension, bounded smooth density and $b\asymp n^{-1/(d+8)}$ with $m\asymp n$, the pilot error is $O_p(b^2+(nb^{d+4})^{-1/2})=O_p(b^2)$. Its inner port probabilities are $O(b^d)$. With $L$ coherent calls per probability, \href{https://arxiv.org/pdf/quant-ph/0005055\#page=19}{amplitude estimation} adds error of order $b^{-d/2-2}/L+b^{-d-2}/L^2$ to each Hessian entry at fixed confidence. Thus $L=O(\sqrt n)$ suffices per measured quantity. Across entries this costs $O(d^2\sqrt n)$ up to confidence factors and dimension-dependent constants.
+\src{This counts reversible row queries. It excludes data loading, arithmetic and circuit depth. The simulation on page 4 uses ordinary measurement counts. No quantum hardware or wall-clock advantage is claimed.}
+
+\newpage
+\Sec{A test with an unknown local orientation}
+\textbf{Design.} Four equally likely normal components are centered on the axes at distance 4 from the origin. Their radial standard deviation is $1/4$ and their tangential standard deviation is $1$. Rotate the whole distribution by $0.47$ radians. Global covariance is isotropic even though each peak is strongly elongated. A separate standard Gaussian supplies a round control.
+\Sub{Mean squared error relative to a sphere}
+For each case, 128 calibration datasets selected bandwidths using known truth. Then 512 independent datasets of 4,096 rows tested the fixed settings. Pilot methods swap the two halves and average the results. Only the row marked true Hessian receives the exact local matrix. Each column compares methods at a single point.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Elongated peak & Mixed curvature & Round peak\\\midrule
+Spherical reference & 1.000 & 1.000 & 1.000\\
+Global covariance & 1.000 & 0.976 & 1.000\\
+True Hessian & 0.602 & 2.246 & 1.000\\
+Local covariance & 0.622 & 0.594 & 1.003\\
+\textbf{Estimated Hessian} & \textbf{0.641} & \textbf{0.688} & \textbf{1.001}\\\midrule
+Spherical, simulated shots & 1.000 & 1.000 & 1.000\\
+Estimated Hessian, simulated shots & 0.705 & 0.887 & 1.143\\\bottomrule
+\end{tabular}
+\end{center}
+Lower is better. The last two rows use their own spherical reference with the same 49,152 total shots. Each adaptive half uses 8,192 shots per pilot setting and 8,192 for the final probability. The table compares statistical error at equal shot counts. A shot can require different operations across methods.
+
+\Sub{Three checks on the interpretation}
+\textbf{Elongated peak.} The pilot improves on a sphere by 35.9\%. The approximate paired standard error of the risk ratio is 0.027, conditional on the selected settings. Local covariance was competitive and slightly better here. The finite-shot reduction was 29.5\%, with ratio standard error 0.039.
+
+\textbf{Mixed curvature.} At radial distance $4.375$, the eigenvalues of $H/f$ are approximately $20,-1$. The exact asymptotic shape performs poorly at this sample size. At the tuned finite radius, higher-order effects matter. The learned pilot uses a broad $b=1.4$ and can differ substantially from the true Hessian. A gain here does not validate an asymptotic rate.
+
+\textbf{Round peak.} The true metric is the identity. Spending measurement effort on a pilot increased the error by 14.3\% on this test. A practical implementation should validate the benefit of adaptation against a spherical fallback.
+\Boxed{\textbf{Circuit check.} A separate state-vector calculation with 64 addresses and two four-port registers reproduced the direct pilot Hessian within $2.3\times10^{-16}$. It also reproduced the final density to machine precision. This tests the amplitude algebra.}
+\src{These are controlled simulations. Tuning uses separate simulations from the known model. Choosing the bandwidths in a previously unseen application remains an additional statistical task.}
+
+\newpage
+\Sec{From a local estimate to general inference}
+\Sub{The statistical rate at mixed curvature}
+At a fixed mixed-sign point with stable nonzero eigenvalues and bounded shapes, suppose the metric cancels $\operatorname{tr}(M\widehat H_b)$ exactly. The true trace is then $\operatorname{tr}(M(H-\widehat H_b))=O_p(b^2)$ for the pilot on page 3. Under local fourth-order smoothness, choose $h\asymp b\asymp n^{-1/(d+8)}$. The pointwise error is
+\[
+ O_p\!\left(h^2 b^2+h^4+(nh^d)^{-1/2}\right)=O_p(n^{-4/(d+8)}).
+\]
+At a definite point, the usual $n^{-2/(d+4)}$ pointwise error rate remains. The metric improves its constant. Coherent estimation with $O(\sqrt n)$ queries at fixed confidence also suffices for the final mean at the respective statistical error scale. Classical higher-order methods can exploit fourth-order smoothness as well.
+
+\Sub{The mass and volume correction in the linked paper}
+Write $V_d$ for unit ball volume. For the determinant-one ellipsoid and the normalized biweight profile, the paper's quantities in \href{https://omega0.xyz/omega8008/npde.pdf\#page=20}{equations 83--84} factor as
+\[
+ Q-q\gamma=\left[\frac1{d+6}-\frac{qV_d}{d+2}\right]\operatorname{tr}(G^{-1}H).
+\]
+This follows by integrating the matrices $uu^\top$ against the kernel and against uniform volume. The metric controls the trace. The paper's volume weights control its scalar multiplier. For example, with the paper's parameter $b_{\rm paper}=1$ and rank density uniform on $[0,t]$, $\delta/c=t^{2/d}d/(d+1)$. For $d\ge2$, choosing
+\[
+ t=\left[\frac{4(d+1)}{d(d+6)}\right]^{d/2}
+\]
+cancels that displayed second-order coefficient even at a definite point. This is an algebraic consequence for the paper's ratio estimator, separate from the fixed-radius experiments. Variance, higher-order bias and the cost of ordered distances still need analysis.
+
+\Sub{Preserving a normalized joint distribution}
+Changing $G$ at every query need not integrate to one. For one target, freeze its estimated metric over the full fitted mixture. Then the existing conditional formulas apply directly. For many targets, one can instead normalize each component separately with support $h^2 M(X_i)$. For a smooth, independently fitted shape field, the second-order bias then involves $\sum_{ij}\partial_{ij}(fM_{ij})$ in place of $\operatorname{tr}(MH)$.
+
+On a definite patch a useful choice is $M=\operatorname{cof}(\pm\nabla^2\widetilde f)$ with sign chosen for positivity and a smooth pilot $\widetilde f$. The \href{https://maths-people.anu.edu.au/~wang/publications/MA.pdf\#page=7}{divergence-free cofactor identity} reduces that derivative to $\operatorname{tr}(MH)$. This preserves the optimal axis ratios for an exact pilot, with a varying scalar radius. Pointwise determinant normalization generally breaks the identity. A global construction needs a positive extension near changes of sign.
+\src{The code implements the local estimator and quantum readout. The rank correction and spatial cofactor field are analytical extensions, outside the reported benchmark.}
+\end{document}

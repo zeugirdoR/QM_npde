@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={A fully coherent Hamiltonian for Droplet geometry}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad COHERENT GEOMETRY}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Hamiltonian construction and resource test}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 7}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\op}{\operatorname}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sR}{\mathcal R}
+\Sec{A fully coherent Hamiltonian for Droplet geometry}
+\textbf{Two prepared pilots can drive a third Droplet into the optimal ellipsoid at a prescribed time.} A reversible reflection about the pilot pair is the extra resource. The pilots remain in their initial state. No measurement of the Hessian, external correction of the shape, or filtering of outcomes is needed.
+
+\Sub{How the packet changes}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \x/\time/\lab in {0/0/{Start},5/.5/{Halfway},10/1/{Readout}}{
+\begin{scope}[shift={(\x,0)}]
+\draw[gray!55,dashed] (0,0) circle (1.24);
+\pgfmathsetmacro{\ratio}{pow(3,\time/4)}
+\begin{scope}[rotate=23.491, xscale=\ratio,yscale={1/\ratio}]
+\foreach \i in {40,39,...,1}{
+\pgfmathsetmacro{\level}{8+89*pow(1-pow(\i/40,2),2)}
+\fill[teal!\level!white] (0,0) circle ({1.24*\i/40});
+}
+\draw[teal,thick] (0,0) circle (1.24);
+\draw[white,opacity=.7] (-.74,0)--(.74,0) (0,-.74)--(0,.74);
+\end{scope}
+\node[ink] at (0,-1.82){\lab};
+\end{scope}}
+\draw[->,ink,thick] (1.82,0)--(3.13,0);
+\draw[->,ink,thick] (6.82,0)--(8.13,0);
+\end{tikzpicture}
+\end{center}
+\src{Analytic density contours for a two-dimensional pilot with principal curvatures in the ratio 3 to 1. The dashed circle is the original support. The axes scale reciprocally, preserving area.}
+
+\Boxed{\textbf{Result.} The ideal evolution reaches the optimum for the estimated leading-bias criterion. On a $257\times257$ grid, the evolved compact wavefunction had squared overlap $0.999955$ with the predicted target. A separate 152,064-dimensional clock test reached the final step with probability one to numerical precision.}
+
+\Sub{What can be claimed about quantum advantage?}
+For one fitted density value on a specified input family with reversible access to rows, the coherent protocol uses $\Theta(1/\epsilon)$ queries. A randomized classical algorithm needs $\Theta(1/\epsilon^2)$ queries for the same task. A simpler quantum counting algorithm attains the same scaling. Only the query complexity is separated. The construction gives no sample advantage for ordinary independent data and no measured hardware speedup.
+
+\Sub{Two descriptions of the same target}
+Pages 2--3 derive an ideal continuous deformation directly from pilot exchange operators. Page 4 gives a separate clock Hamiltonian for a finite, reversible algorithm with explicit operation counts. Pages 5--7 give the lower bound, numerical checks and a coherent method for clearing the workspace. The clock construction avoids treating the spectral functions of the ideal generator as free operations.
+\src{The ideal result holds at a specified time. Continuing the evolution continues the squeeze. An isolated unitary system does not supply generic irreversible convergence to a fixed point.}
+
+\newpage
+\Sec{Make the curvature act as an operator}
+\Sub{The pilot and the statistical target}
+At query $z$, set $u_i=(X_i-z)/b$. For $\norm{u_i}<1$, encode row $i$ as
+\[
+ \ket{\phi_i}=\sqrt{1-\norm{u_i}^2}\ket{0}+\sum_{j=1}^d u_{ij}\ket{j}.
+\]
+Outside rows use the orthogonal port $\ket{\perp}$. Keep the address and all preparation work needed for reversal. In the simplest case $\ket{a}=n^{-1/2}\sum_i\ket i\ket{\phi_i}$. Let $\rho$ be the port density matrix, $T_c$ its coordinate block, and $B=2T_c-\rho_{00}I$. Direct differentiation of the biweight profile, away from exact boundary hits, gives
+\[
+ \widehat H_b=\frac{4C_d}{b^{d+2}}B,\qquad
+ C_d=\frac{\Gamma(d/2+3)}{2\pi^{d/2}}.
+\]
+Thus $B$ encodes the pilot Hessian up to a positive factor. For precision metric $G\succ0$ with $\det G=1$, the leading bias is proportional to $\tr(G^{-1}H)$, where $H=\nabla^2 f(z)$. Optimizing for $B$ approximates that goal. It does not reveal the unknown true density exactly. See \href{https://arxiv.org/pdf/physics/0010063\#page=20}{Rodr\'iguez, section 5, equations 67--69}.
+
+\Sub{An exchange interaction independent of the unknown entries}
+Give each pilot a virtual $d$-dimensional axis index. On one axis and its pilot define
+\[
+ W_1=2\sum_{j,k=1}^d\ket j\bra k\otimes\ket k\bra j
+       -I_d\otimes\ket0\bra0 .
+\]
+It swaps the axis and coordinate port with coefficient two, acts as $-I$ on the slack port and vanishes on the outside port. It is identity on addresses. Taking the pilot expectation gives the matrix $B$ on the axis index.
+
+Prepare $\ket P=\ket a\otimes\ket a$ and let $W=W_1\otimes W_1$ with axes grouped together. Write $R=2\ket P\bra P-I$ on the pilots and use identities on both axes. Define
+\Boxed{\centering $\displaystyle \sD=\frac{W+RWR}{2},\qquad
+ \sD(\ket v\otimes\ket P)=(B\otimes B)\ket v\otimes\ket P.$}
+Indeed, for $P=\ket P\bra P$ extended by the axis identities, $\sD=PWP+(I-P)W(I-P)$. The cross terms vanish. No state is projected away. Every axis input remains in the prepared pilot sector, where the effective operator is $B\otimes B$.
+
+\Sub{The resource hidden by a reflection}
+For a reversible pair preparation $A_P$, the reflection is $A_P(2\ket0\bra0-I)A_P^\dagger$. Its implementation requires both directions of preparation. An unknown stream of pilot copies does not grant this operation. The pair operator obeys $\norm{\sD}\le4$. Bare density-dependent contact phases do not implement these exchanges and reflections by themselves.
+
+\newpage
+\Sec{From the pair interaction to a physical squeeze}
+\Sub{An optimal metric for either signature}
+Assume $\smin(B)\ge\gamma>0$. Write $S=\sgn B$, $m=\tr S/d$ and $\dev X=X-I\tr X/d$. Define
+\[
+ K=\dev\big[\log |B|+\log(I+mS)\big],\qquad G_*=e^K.
+\]
+For definite $B$, $I+mS=2I$ so $G_*=|B|/\det(|B|)^{1/d}$. This uniquely minimizes $|\tr(G^{-1}B)|$ by the arithmetic--geometric mean inequality. With $r$ positive and $s$ negative eigenvalues, the extra factor is $2r/d$ on the positive subspace and $2s/d$ on the negative one. Thus $\tr(G_*^{-1}B)$ is proportional to $r/(2r/d)-s/(2s/d)=0$. This selects one of many optimal shapes. It also works when $\tr B=0$.
+
+\Sub{Build the generator without inserting the answer}
+Use $\tau_j$ for the normalized sum of diagonal blocks over axis $j$. This is an operation on the operator coefficients, without measuring or discarding any quantum register. Let
+\[
+ \ell(x)=\log\max(|x|,\gamma^2),\quad
+ s_\gamma(x)=\operatorname{clip}(x/\gamma^2,-1,1),\quad
+ l_+(x)=\log\max(x,1/d).
+\]
+Apply these scalar functions by Hermitian spectral calculus, and set
+\[
+ \sK=\dev_1\Big[\tau_2\ell(\sD)+l_+\big(I+\tau_2 s_\gamma(\sD)\big)\Big],
+ \qquad \dev_1 X=X-I_1\otimes\tau_1 X .
+\]
+In the prepared sector, $\tau_2\log|B\otimes B|=\log|B|+I\tr(\log|B|)/d$ and $\tau_2\sgn(B\otimes B)=mS$. The floors are inactive there. Each axis block $\sK_{ij}$ therefore acts on $\ket P$ as the scalar $K_{ij}$. Only the promise and engineered operators enter the construction. Near singular curvature the floors regularize the answer and the original optimum is no longer guaranteed.
+
+\Sub{One time-independent Hamiltonian}
+Let $D_{ij}=(\sK_{ij}+\sK_{ji})/2$ be Hermitian on the pilots. Use a target packet with $[x_i,p_j]=i\hbar\delta_{ij}$ and duration $T$.
+\Boxed{\centering $\displaystyle H_{\rm shape}=-\frac1{4T}\sum_{i,j}D_{ij}\otimes(x_i p_j+p_j x_i).$}
+On the prepared sector $\dot x=-Kx/(2T)$ and $\dot p=Kp/(2T)$. Hence $x(T)=G_*^{-1/2}x(0)$ and the pilots factor out unchanged. The initial root $\psi_0(x)\propto[1-\norm x^2/h^2]_+$ becomes $\psi_0(G_*^{1/2}x)$, with unit Jacobian. Its density is the desired ellipsoidal Droplet.
+\src{This is an ideal nonlocal operator. Spectral transformations, reversible memory and the oscillator cutoff require resources. A small value of $T$ rescales the required interaction strength.}
+
+\newpage
+\Sec{A bounded clock for the reversible algorithm}
+The ideal squeeze gives the geometry. To count operations, use a separate finite algorithm that computes a controlled approximation to the same metric. Its output may drive a truncated oscillator squeeze or a scalar density readout. Neither needs a classical intervention.
+
+\Sub{Obtain the metric coherently}
+For $1\le i,j\le d$ define $b_{ij}=\ket i\bra j+\ket j\bra i-\delta_{ij}\ket0\bra0$. Then $\tr(\rho b_{ij})=B_{ij}$ and $\norm{b_{ij}}\le2$. A sign ancilla with effects $(I\pm b_{ij}/2)/2$ on one pilot can be implemented by a unitary with first block column given by the square roots of the effects. Combine two signs by reversible parity. The equal-sign probability is
+\[
+ q_{ij,kl}=\tfrac12+ B_{ij}B_{kl}/8 .
+\]
+Run \href{https://arxiv.org/pdf/quant-ph/0005055\#page=19}{coherent amplitude estimation} for these entries. Leave the phase labels intact, compute the matrix functions on page 3 reversibly, and control the final operation on those registers. On bad branches use a bounded fallback. Every branch has a defined output.
+
+At fixed $d$ and fixed lower spectral bound $\gamma$, these matrix functions are Lipschitz on the promised region. The normalized score $[1-y^\top G y]_+^2$ is also Lipschitz there. With a constant overall failure budget, entry accuracy proportional to $\epsilon$ suffices for a scalar score. The direct construction uses up to $d^4$ entries. The hidden constants deteriorate as $\gamma$ decreases. An evaluation-row average can be estimated by a second controlled amplitude-estimation routine with its own workspace. Its reflections leave the pilot labels alone, so the pilot and readout query costs add.
+
+\Sub{No intermediate measurements or clock selection}
+Let $U_1,\ldots,U_L$ be all gates of the chosen program, including preparation, inverses, arithmetic, controls and output. A static Hamiltonian on clock and work registers is
+\[
+ H_{\rm clock}=\frac{\hbar\Omega}{L}\sum_{j=0}^{L-1}\sqrt{(j+1)(L-j)}
+ \left(\ket{j+1}\bra j\otimes U_{j+1}+\text{h.c.}\right).
+\]
+Conjugation by the block diagonal unitary with blocks $U_j\cdots U_1$ reduces this to $(2\hbar\Omega/L)J_x$ in the dimensionless spin-$L/2$ representation. Its norm is $\hbar\Omega$. The \href{https://arxiv.org/pdf/quant-ph/0309131\#page=3}{engineered spin-chain transfer} at $T_c=\pi L/(2\Omega)$ gives
+\[
+ \ket0\ket\psi\longmapsto(-i)^L\ket L\,U_L\cdots U_1\ket\psi .
+\]
+The endpoint probability is $\sin^{2L}(\Omega t/L)$, equal to one at the specified time. Phase estimation still has finite error. All phase labels count.
+\src{This clock is a mathematical compilation. A black-box row query does not supply an analog clock hopping term for free. The query bound refers to the reversible circuit. A local hardware realization must also pay for program construction and data access.}
+
+\newpage
+\Sec{A genuine separation for one density query}
+\Sub{A family in which the metric carries the entire signal}
+One unindexed list entry selects an axis. Pilot offsets are balanced pairs $\pm e_1/2$ for fraction $p$ of the entries and $\pm e_2/2$ for the rest, $1/4\le p\le3/4$. Use the same fixed offset $e_1/\sqrt2$ for every evaluation row and $h=1$. Then
+\[
+ B=-\tfrac14\operatorname{diag}(3-2p,1+2p),\qquad
+ G_*=\operatorname{diag}(g,1/g),\quad g=\sqrt{\frac{3-2p}{1+2p}},
+\]
+\[
+ f_*(p)=\frac3\pi(1-g/2)^2,\qquad 0.43<f_*'(p)<0.60.
+\]
+Thus estimating this fitted density to additive error $\epsilon$ is equivalent up to constants to estimating the axis fraction. A single prepared packet is not a numerical density readout.
+
+\Sub{Upper and lower bounds}
+Use the two pilot observables $(-2)\oplus2I_2\oplus0$ and $0\oplus2\operatorname{diag}(1,-1)\oplus0$ with sign effects as on page 4. Their normalized sign means are $-1/2$ and $(2p-1)/4$. Therefore $q=9/16-p/8$ is the probability of equal signs. Amplitude estimation stores a phase label $y$. Compute $\widehat q=\sin^2(\pi y/M)$ and $\widehat p=\operatorname{clip}(4.5-8\widehat q,1/4,3/4)$. Reversible arithmetic yields the final score. The standard error bound $|\widehat q-q|\le\pi/M+\pi^2/M^2$ holds with probability at least $8/\pi^2$. With $M\ge512$ it gives $|\widehat f-f_*|\le16/M$ before rounding.
+
+\Boxed{With $n\gg\epsilon^{-2}$ unindexed rows, no preprocessing and constant confidence, classical randomized queries cost $\Theta(\epsilon^{-2})$. Reversible quantum queries cost $\Theta(\epsilon^{-1})$.}
+For the lower bounds compare randomly permuted lists with fractions $1/2\pm4\epsilon$ for small $\epsilon$. Their density values differ by more than $2\epsilon$. Before $n/8$ distinct classical reads, the conditional probabilities differ by $O(\epsilon)$ and stay bounded away from zero and one. The accumulated relative entropy after $m$ reads is $O(m\epsilon^2)$, requiring $\Omega(\epsilon^{-2})$ reads for constant success. Sampling matches it. The quantum lower bound follows from \href{https://arxiv.org/pdf/quant-ph/9804066\#page=3}{Nayak and Wu, Corollary 1.2} for the two Hamming weights.
+
+\Sub{Which resource makes the difference?}
+With independent reduced pilot copies, each pilot is a mixture of known states specified by a classical axis label. Even a collective operation cannot increase the distinguishability of the underlying labels. This gives the same $\Omega(\epsilon^{-2})$ copy bound. Reversible preparation is the essential extra resource. Counting the axis labels directly by a standard quantum routine attains the quantum scaling with smaller constants. The pair interaction has no demonstrated advantage over that routine.
+
+\newpage
+\Sec{What was verified numerically}
+\Sub{Full operator and wavefunction}
+The simulation builds the exchange, reflection and spectral operators in the full pilot and axis spaces. It supplies no target metric to that construction. Afterward it checks the invariant subspace against the independently optimized matrix. The largest Frobenius discrepancy of $G$ was $5.6\times10^{-15}$ and the largest leakage amplitude norm was $2.5\times10^{-14}$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Eigenvalues of $B$ & Eigenvalues of $G_*$\\\midrule
+Rotated 2D peak & $-0.75,-0.25$ & $0.5774,1.7321$\\
+2D mixed & $-0.30,0.70$ & $0.6547,1.5275$\\
+3D mixed & $-0.22,0.38,0.74$ & $0.3504,1.2105,2.3574$\\
+3D zero trace & $-0.40,0.14,0.26$ & $0.7224,1.0319,1.3415$\\\bottomrule
+\end{tabular}\end{center}
+The $25\times25$ wave grid used the full joint Hamiltonian with 10,000 amplitudes. Its output agreed with the factorized evolution to $5.5\times10^{-15}$ in Euclidean norm. Finer grids used the verified invariant sector and a skew-symmetric finite-difference generator.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Grid & Squared overlap with analytic root & Relative metric error\\\midrule
+$25\times25$ & 0.994762 & 4.609\%\\
+$65\times65$ & 0.999289 & 0.726\%\\
+$129\times129$ & 0.999822 & 0.188\%\\
+$257\times257$ & 0.999955 & 0.047\%\\\bottomrule
+\end{tabular}\end{center}
+The metric was recovered from the second moment of the evolved probability law. The initial compact root has covariance $I/8$ in these two-dimensional units. Total probability was one on every grid to the displayed precision.
+
+\Sub{Clock, all outcomes and resource counts}
+The 32-stage clock test used four axis labels, eight phase bins, two sign ancillas and two oscillator modes truncated to three levels each. It used equivalent address-controlled sign preparations for the page 5 family. The full sparse Hamiltonian produced the programmed output with vector error below $4\times10^{-15}$. This verifies transfer, not high precision from eight bins. The larger tests below used the exact two-dimensional amplitude-estimation subspace for 201 values of $p$.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$M$ & Pilot preparations and inverses & Error target $16/M$ & Minimum success\\\midrule
+512 & 2,046 & 0.031250 & 0.810608\\
+1,024 & 4,094 & 0.015625 & 0.810576\\
+2,048 & 8,190 & 0.007813 & 0.810571\\
+4,096 & 16,382 & 0.003906 & 0.810610\\\bottomrule
+\end{tabular}\end{center}
+\src{One initial pair plus $M-1$ forward and inverse pairs costs $4M-2$ single-pilot calls. The first sign can be hardwired on this family. All outcomes remain in the distribution. These are simulations. No machine timing or physical quantum advantage has been measured.}
+\newpage
+\Sec{Can the workspace be cleared coherently?}
+\textbf{Yes, to controlled accuracy.} The direct spectral Hamiltonian on page 3 preserves the pilots exactly. A finite algorithm has an extra problem. A superposition of estimates can remain entangled with the shape. Here is a quantitative error bound for the page 5 family when the goal is a usable packet and clean work registers.
+
+\Sub{Keep the tails of the phase distribution}
+Let $q=\sin^2(\pi\theta)$ and use a sine-weighted phase register in place of the uniform register,
+\[
+ w_k=\sqrt{\frac{2}{M+1}}\sin\!\frac{\pi(k+1)}{M+1},\qquad 0\le k<M.
+\]
+On either eigenphase $\vartheta=\pm\theta$, the Fourier output $y$ has amplitudes $M^{-1/2}\sum_k w_k e^{2\pi i k(\vartheta-y/M)}$. Put $a=\pi/(M+1)$ and $e=y/M-\vartheta$. Taking the first Fourier moment, including the wraparound term, gives
+\[
+ \E[4\sin^2(\pi e)]=2-2\cos a-2w_0w_{M-1}\cos(2\pi M\vartheta)
+ \le a^2\big(1+4/(M+1)\big).
+\]
+Indeed $\sum_{k=0}^{M-2}w_kw_{k+1}=\cos a$. Since $|\widehat q-q|\le |\sin(\pi e)|$, the root mean squared error is $O(1/M)$ including every branch. The same bound holds for $\widehat p$, $f_*(\widehat p)$ and $\log g(\widehat p)$ by Lipschitz continuity. Both phases give the same target.
+
+\Sub{Squeeze, then run estimation backward}
+Write $V$ for the entire phase preparation and $S_y$ for the controlled squeeze. Apply $V^\dagger$ to the estimation registers after the deformation. The squared norm error relative to a clean workspace times the exact target packet is precisely
+\[
+ \sum_y \Pr(y)\,\norm{\psi_{\log g(\widehat p_y)}-\psi_{\log g(p)}}_2^2.
+\]
+This follows by unitary invariance before the inverse and orthogonality of the labels. For the normalized compact root $\psi_r=\sqrt{3/\pi}[1-e^r x_1^2-e^{-r}x_2^2]_+$, direct integration gives $\norm{\partial_r\psi_r}_2^2=1/2$. Thus the joint norm error is $O(1/M)$. This includes residual entanglement, with no measurement of the workspace.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$M$ & Calls including reversal & RMS scalar error & Joint compact-root error\\\midrule
+256 & 2,044 & 0.023495 & 0.035115\\
+1,024 & 8,188 & 0.005906 & 0.009130\\
+4,096 & 32,764 & 0.001477 & 0.002296\\\bottomrule
+\end{tabular}
+\end{center}
+\src{Maxima over 201 axis fractions. The scalar column describes reading the phase estimate. The packet column describes uncomputing it and charges $8M-4$ single-pilot calls. These are separate output choices. The compact-root errors use angular quadrature. A separate three-level oscillator check explicitly reverses both eigenphase branches. The lower bound on page 5 is for a classical scalar answer, not a single quantum state.}
+\end{document}

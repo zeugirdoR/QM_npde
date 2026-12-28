@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={An inference observable for entangled Droplets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad ENTANGLED OBSERVABLES}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Density estimation and physical sensing}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 7}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\op}{\operatorname}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\ph}{\varphi}
+\Sec{An inference observable for entangled Droplets}
+\textbf{There is a provable quantum advantage for a distributed density query.} Two isolated stations each receive a continuous angle and send one bit to a receiver. For the same inputs and readout budget, an entangled pair reduces mean squared error by 25.54\% against the best classical wave strategy. Every trial is included. The calculation also identifies exactly where ordinary interference can match the observable.
+
+\Sub{One fitted density, three ways to access it}
+At a selected radius the average of two normalized, rotated Droplet kernels has the form
+\[
+ F(\theta,\ph)=F_0+\Delta\cos(\theta-\ph).
+\]
+The orientation $\theta$ specifies the local geometry. The angle $\ph$ specifies the query. The bars show squared error divided by $\Delta^2$ for independent uniform angles. Shorter bars are better.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \y/\w/\label/\val/\col in {
+2.25/8.0579/{Two classical bits}/{0.33574}/gray,
+1.44/7.1366/{Classical bit to query site}/{0.29736}/gray,
+0.63/6/{Entangled pair}/{0.25000}/teal}{
+\node[anchor=east,ink] at (0,\y){\label};
+\fill[\col!88] (.14,\y-.205) rectangle ({.14+\w},\y+.205);
+\node[anchor=west,ink] at ({.22+\w},\y){\val};}
+\draw[ink!55] (.14,.17)--(8.54,.17);
+\foreach \i in {0,1,2,3}{\draw[ink!55] (.14+2.4*\i,.17)--(.14+2.4*\i,.10) node[below,ink,font=\footnotesize\sffamily]{0.\i};}
+\end{tikzpicture}
+\end{center}
+\src{The top bar permits one bit from each station and an arbitrary joint decoder. The middle bar gives the decoder the entire query angle and a bit from the data station. The same quantum strategy achieves the lower bar in both arrangements. The classical values are exact optima. The quantum value is achievable.}
+
+\Sub{What changes at a central processor}
+With both classical inputs in one place, a beam combiner reproduces the full sign distribution. The distributed advantage then disappears. A separate advantage is possible if the angles are hidden physical phase shifts, both devices have one simultaneous exposure, and the incident signal is limited to two photons on average. This is a sensing experiment with its own resource accounting.
+
+\Boxed{\textbf{What this establishes.} A finite accuracy advantage under specified communication or illumination constraints. The analysis gives no general acceleration for unrestricted files, no change to the usual sample-error exponent, and no experimental result. It uses no reflection about a data state and no postselection.}
+\src{Pages 2--3 derive the observable and the classical optimum. Page 4 treats an unknown population. Page 5 considers central sensing. Pages 6--7 give the numerical checks and a laboratory test.}
+
+\newpage
+\Sec{From the Hessian metric to a measurable sign}
+\Sub{A genuine density value}
+Let $X,Y,Z$ be Pauli matrices, $D_\beta=Z\cos\beta+X\sin\beta$ and $s=\operatorname{atanh}(1/4)$. Use the two-dimensional pilot family $B_\beta=-\tfrac12(I-\tfrac14 D_\beta)$. It gives the determinant-one metric and normalized compact density
+\[
+ G_\beta=\frac{|B_\beta|}{\sqrt{\det|B_\beta|}}=e^{-sD_\beta},\qquad
+ k_\beta(z)=C[1-z^\top G_\beta z/h^2]_+^2,\qquad C=\frac3{\pi h^2}.
+\]
+The unit determinant preserves the normalization. $G_\beta$ minimizes the magnitude of the leading bias trace for this definite pilot Hessian. The eigenvalue ratio is fixed here. The physical long-axis angle is $\beta/2$.
+
+Form the equal mixture $f_\theta=(k_{\theta+\pi/4}+k_{\theta-\pi/4})/2$. Evaluate it at $z_\ph=r(\cos(\ph/2),\sin(\ph/2))$ with $r^2=h^2/(2\cosh s)$. The two kernel brackets are positive and equal to $1/2+\cos(\theta-\ph\pm\pi/4)/8$. The mean of the two cosines is $\cos(\theta-\ph)/\sqrt2$ and their mean square is $1/2$. Therefore
+\Boxed{\centering$\displaystyle F=f_\theta(z_\ph)=F_0+\Delta c,\qquad
+ F_0=\frac{33C}{128},\qquad \Delta=\frac{\sqrt2\,C}{16},\qquad c=\cos(\theta-\ph).$}
+
+This choice cancels the second harmonic of the squared kernel. It gives a single density value on an ellipse mixture with a known radius and eccentricity. The apparatus receives angles or phase couplings. It does not learn a general Hessian from two particles.
+
+\Sub{Entangle once, then make local measurements}
+Assign two orthogonal logical modes to each Droplet. While neighbors, use a switchable exchange
+\[
+ H_{\rm ex}=\frac{\hbar g}{2}(X\otimes X+Y\otimes Y).
+\]
+Starting from $\ket{01}$, a pulse $gT=\pi/4$ gives $(\ket{01}-i\ket{10})/\sqrt2$. Applying $\operatorname{diag}(1,i)$ to the first system and $X$ to the second gives $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. Separate the two systems before supplying inputs. Measure $D_\theta$ and $D_\ph$ locally, obtaining $a,b\in\{-1,+1\}$. The $ZZ$ and $XX$ correlators equal one and the cross terms vanish. Thus
+\[
+ \widehat{\mathcal F}=F_0 I+\Delta D_\theta\otimes D_\ph,\qquad
+ \Pr(a,b\mid\theta,\ph)=\frac{1+ab\,c}{4}.
+\]
+The raw sign product estimates $c$ without bias. A different scale reduces the one-trial squared loss. No entangled readout is necessary.
+A useful control removes only the coherence between $\ket{00}$ and $\ket{11}$. Then $\E[ab]=\cos\theta\cos\ph$, losing the sine product. With the same decoder $ab/2$ the uniform normalized risk rises to $1/2$.
+
+\src{The exchange is an engineered coupling of logical modes. \href{https://arxiv.org/abs/1507.05586}{Kaufman et al.} demonstrated local spin exchange followed by transport of neutral atoms. The actual Droplet source and its efficiency remain to be engineered.}
+
+\newpage
+\Sec{The optimal classical wave comparison}
+\Sub{Equal inputs, separation and readout}
+Choose fresh $\theta,\ph$ independently and uniformly on $[0,2\pi)$. A station learns only its own angle. Shared randomness, synchronized clocks, arbitrary local fields, storage and nonlinear local processing are allowed. Once inputs arrive, each station sends one binary symbol to a receiver. The stations cannot communicate with one another, and there is no additional timing, phase, amplitude or detection flag. The receiver may output any real estimate.
+
+Write $u=(\cos\theta,\sin\theta)$, $v=(\cos\ph,\sin\ph)$ and normalize the answer by $\widehat c=(\widehat F-F_0)/\Delta$. The target is $c=u^\top v$. The quantum estimate $\widehat c=ab/2$ obeys
+\[
+ \E[(ab/2-c)^2\mid\theta,\ph]=\tfrac14-c\,\E[ab\mid\theta,\ph]+c^2=\tfrac14.
+\]
+The shrinkage is deliberate. This estimate minimizes uniform average loss for the stated sign readout and has the same risk at every angle pair.
+
+\Sub{All classical encoders reduce to circle partitions}
+Reveal all pre-existing classical randomness to the decoder, which can only help. For any realization, the outputs are deterministic bits $M(u),N(v)$. Given the two bits, the minimizing real prediction is the conditional mean $\bar u_M^\top \bar v_N$, by independence.
+
+For one encoder let $A$ be the smaller class, with probability $p\le1/2$, and put $w=\E[u\,1_A]$. The matrix of conditional means is
+\[
+ C_u=\E[\bar u_M\bar u_M^\top]=\frac{ww^\top}{p(1-p)},\qquad
+ \tr C_u\le\frac{\sin^2(\pi p)}{\pi^2 p(1-p)}\le\frac4{\pi^2}.
+\]
+A constant encoder contributes zero. To maximize the projection along $w$, take the arc centered on its direction. Integrating cosine gives $\norm w\le\sin(\pi p)/\pi$. The last inequality follows from $\cos(\pi p)\ge1-2p$ on $[0,1/2]$. The same reasoning applies to $v$.
+\Boxed{\centering$\displaystyle R_{\rm classical}
+ =\tfrac12-\tr(C_u C_v)\ \ge\ \tfrac12-\frac{16}{\pi^4}
+ =0.33574428\ldots\ >\ \tfrac14.$}
+Here $\E c^2=1/2$. Equality is attained by aligned semicircles. Send the signs of the two cosines and predict their product times $4/\pi^2$. This proves optimality against arbitrary local classical waves and soft decoding.
+
+\Sub{Giving the receiver the query for free}
+When the receiver already knows $v$, replace $C_v$ by $I/2$. The exact classical risk becomes $1/2-2/\pi^2=0.297358$. One classical bit reporting the outcome from the first station suffices because the receiver measures its own half locally. The reduction is still 15.93\%.
+\src{Related background on using nonlocal correlations for communication tasks appears in \href{https://arxiv.org/abs/quant-ph/0210114}{Brukner et al.} The density embedding, losses and comparisons here follow from the calculations above.}
+
+\newpage
+\Sec{Estimating an unknown population density}
+\Sub{Turn a single query into an inference problem}
+Let $P$ be any joint law of two angles. Each observation is a new paired draw $(\theta_i,\ph_i)$ split between the stations. A normalized mixture density and its value at the origin are
+\[
+ f_P(x)=\E_P[f_\theta(x+z_\ph)],\qquad
+ f_P(0)=F_0+\Delta m,\qquad m=\E_P\cos(\theta-\ph).
+\]
+Thus the target is a point of a continuous density with an unrestricted mixing law. One entangled pair per row and the unconditional average of all parities give
+\[
+ \widehat m=\frac1n\sum_{i=1}^n a_i b_i,\qquad
+ \E(\widehat m-m)^2=\frac{1-m^2}{n}\le\frac1n .
+\]
+This uses the unbiased readout. The factor $1/2$ on page 3 belongs only to the one-trial prediction problem.
+
+\Sub{A finite-sample bound allowing biased classical estimators}
+For this comparison, each station encodes its current observation into one bit. Encoders may use shared randomness and previous public transcripts. No private raw samples or private states depending on earlier rows persist between encodings. The receiver may keep the entire transcript. Pooling raw rows and then compressing a block is a different experiment.
+
+Consider the subfamily with density $p_m=(1+2m c)/(2\pi)^2$ on the angle square, $|m|\le d<1/2$. It is normalized and $\E_m c=m$. Conditional on the public history, let $w$ denote a possible pair of transmitted bits and $t_w=\E_0[c\mid w]$. Then
+\[
+ P_m(w)=P_0(w)(1+2m t_w),\qquad
+ I_{\rm bits}(m)=4\sum_w\frac{P_0(w)t_w^2}{1+2m t_w}
+ \le\frac{64}{\pi^4(1-2d)}.
+\]
+The bound uses the explained variance on page 3. Score increments have zero conditional mean, so the Fisher informations add. Choose the probability density $\lambda(m)=\cos^2(\pi m/2d)/d$ on $[-d,d]$. Its boundary values vanish and its Fisher information is $\pi^2/d^2$. Integration by parts gives $\E[(\widehat m-m)\partial_m\log(\lambda P_m({\rm transcript}))]=1$. Cauchy--Schwarz gives the following bound even for biased procedures.
+\Boxed{\centering$\displaystyle
+ \sup_{P}\E_P(\widehat m_{\rm cl}-m)^2\ge
+ \left(\frac{64n}{\pi^4(1-2d)}+\frac{\pi^2}{d^2}\right)^{-1}.$}
+For $n=10{,}000$ and $d=0.10$, the classical worst-case lower bound is $0.00010870$. The ideal quantum upper bound is $0.00010000$. Both multiply by $\Delta^2$ for density loss. The separation concerns constants in the risk. Both have the usual inverse-sample scaling.
+
+For example, a classical scheme uses a common uniform coordinate $j\in\{1,2\}$ and independent random signs with conditional means $u_j,v_j$. Twice their product is unbiased for $c$ after averaging over $j$, giving risk at most $4/n$ for every mixing law. Even direct access to the raw pairs has finite per-row information on the subfamily above, so the inverse-sample order cannot be improved uniformly.
+\src{This is a \href{https://ieeexplore.ieee.org/document/5264902}{van Trees inequality} argument. The numerical lower bound is conservative. It does not give the exact classical minimax risk or apply to arbitrary block codes.}
+
+\newpage
+\Sec{What survives with a central detector?}
+\Sub{Known angles admit an exact classical implementation}
+A central wave processor combines unit fields $u$ and $v$. Its two normalized intensities are $\norm{u\pm v}^2/4=(1\pm c)/2$. Sampling the output port and adding a fair shared sign reproduces the entire distribution of $(a,b)$. It can also return the intensity difference directly. An unrestricted central processor therefore has no difficulty evaluating this observable from known angles.
+
+\Sub{A separate single-pass sensing problem}
+Suppose the only input is a hidden physical rotation $U_\alpha=e^{-i\alpha Z/2}$ applied once to each signal in parallel. Use $\theta=\alpha,\ph=-\alpha$, so $c=\cos(2\alpha)$. Draw $\alpha=\delta+j\pi/2$ with $j$ a fair bit and $\delta$ independently uniform on $[-w,w]$, $w=\pi/24$. These give two continuous ranges of the same density query. There is no readable file containing the angle. Limit the dose to two incident signal photons on average. Arbitrary reference modes may bypass the sample. Assume independent, mode-independent transmission $\eta$ and no access to lost light.
+
+The exchange-prepared pair becomes $(\ket{00}+e^{2i\alpha}\ket{11})/\sqrt2$ up to a common phase. Measuring $X$ on both probes gives parity mean $c$. Write $V$ for the surviving fringe visibility, $b_0$ for input-independent pair availability per scheduled attempt, and
+\[
+ M_2=\E c^2=\tfrac12+\frac{\sin(4w)}{8w}.
+\]
+Report $\widehat c=V M_2 ab$ if both outcomes register, and zero otherwise. A zero here reports the midpoint density $F_0$. The unconditional risk is $R_Q=M_2-b_0\eta^2 V^2 M_2^2$.
+
+\Sub{A lower bound for classical light with any receiver}
+Allow all nonnegative mixtures of multimode coherent states. Give the receiver the mixture label and even the nuisance angle $\delta$ for free. For a pure coherent input of signal energy $N$ photons, the two possible output states have squared overlap $e^{-4\eta N\sin^2(\pi/8)}$. This follows from $\norm{(U_{\pi/2}-I)\beta}^2=4\sin^2(\pi/8)\norm\beta^2$ for coherent amplitude $\beta$.
+
+For equally likely signs with readout laws $p,q$, the optimal squared loss is $\int 2pq/(p+q)$. By Cauchy--Schwarz it is at least $(\int\sqrt{pq})^2$, which is at least the squared state overlap for any measurement. Multiply by $\cos^2(2\delta)$ and average. Jensen's inequality and $\E N\le2$ give
+\Boxed{\centering$\displaystyle R_{\rm classical\ light}\ge M_2 e^{-8\eta\sin^2(\pi/8)}.$}
+With $b_0=1,\eta=0.90,V=0.95$, the quantum risk is $0.27902$ versus a classical lower bound of $0.34054$. This result requires shot-noise-limited physical signals. An ideal noiseless classical field or repeated passes change the problem.
+This optical model uses two logical modes per photon. A pair source must supply the encoded entanglement before exposure. Creation failures, conversion losses and unobserved photons cannot be silently excluded. An atom implementation would require a separate calibration of what counts as signal dose.
+
+\src{For context see \href{https://arxiv.org/abs/1105.4063}{Nair on optical channel discrimination} and \href{https://arxiv.org/abs/1707.08977}{Slussarenko et al. on unconditional photonic metrology}. The loss numbers are model predictions.}
+
+\newpage
+\Sec{Numerical verification and failure conditions}
+\Sub{Exhaustive classical check}
+The simulation exponentiates the exchange Hamiltonian and evaluates all four joint measurement probabilities. Across 2,048 angle pairs the maximum absolute discrepancy in the compact density formula was $2.3\,10^{-16}$ in units with $h=1$. The maximum normalized risk discrepancy was below $3\,10^{-15}$. The central classical interference law agreed to $4.5\,10^{-16}$.
+
+For uniform angles on a common regular grid the code enumerates every pair of binary encoders up to output relabeling. It computes the four optimal real conditional predictions for each pair. These grid optima serve as an independent check of the continuous result.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Angles per station & Encoder pairs & Two bits & Query at receiver & Quantum\\\midrule
+4 & 64 & 0.250000 & 0.250000 & 0.250000\\
+6 & 1,024 & 0.302469 & 0.277778 & 0.250000\\
+8 & 16,384 & 0.317862 & 0.286612 & 0.250000\\
+10 & 262,144 & 0.324535 & 0.290557 & 0.250000\\
+12 & 4,194,304 & 0.328047 & 0.292664 & 0.250000\\
+Continuous & Analytic & 0.335744 & 0.297358 & 0.250000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{An aligned four-angle grid gives a tie. Using the continuous bound for a small discrete grid would overstate the evidence. The code also checks the population model using inverse-CDF sampling and 50,000 repeated estimates per tested parameter.}
+
+\Sub{Every no-click must produce an answer}
+In the distributed experiment each missing local result is replaced by an independent fair sign. With effective contrast $\nu$ defined by $\E[ab\mid\theta,\ph]=\nu c$, the best scale for independent uniform inputs is $\widehat c=\nu ab/2$. Its risk is $1/2-\nu^2/4$. For independent losses and fair source-failure outputs, $\nu=b_0 V\eta_A\eta_B$. A strict advantage over the two-bit classical optimum requires $\nu>8/\pi^2=0.81057$. When the query is available at the receiver the threshold rises to $\sqrt8/\pi=0.90032$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$V$ & $\eta_A=\eta_B$ & $\nu$ & Predicted & Simulated & Two-bit result\\\midrule
+1.00 & 1.00 & 1.00000 & 0.25000 & 0.24988 & Advantage\\
+0.98 & 0.98 & 0.94119 & 0.27854 & 0.27812 & Advantage\\
+0.98 & 0.95 & 0.88445 & 0.30444 & 0.30419 & Advantage\\
+0.95 & 0.90 & 0.76950 & 0.35197 & 0.35245 & Below threshold\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{300,000 simulated trials per row, $b_0=1$. The model assumes setting-independent loss. The experimental comparison should use the directly scored risk, which remains meaningful when this visibility model fails. A loss of the certified advantage does not rule out other estimators.}
+
+\newpage
+\Sec{A measurement that could settle the comparison}
+\Sub{The distributed test}
+\textbf{1 \quad Fix the task and denominator.} Use fresh independent angles, one bit per station and a locked decoder. Announce the input distribution, the number of scheduled attempts and the scoring rule before data collection. Calibrate the contrast on independent trials. Record the source and detector efficiencies per scheduled attempt.
+
+\textbf{2 \quad Enforce the communication budget.} Prepare and distribute the entangled modes before generating settings. Enforce causal isolation during the local responses. Record fixed-time binary outputs. Give the classical comparator the same settings, synchronization and output budget, plus unrestricted shared classical randomness. Send no auxiliary event flags. Keep the angle record hidden from the receiver until after its prediction is committed.
+
+\textbf{3 \quad Score every attempt.} Clip $\widehat c$ to $[-1,1]$ and score $L=(\widehat c-c)^2$. Missing events still produce signs. For continuous inputs the classical conditional expected loss is at least $R_0=1/2-16/\pi^4$ on every fresh trial, even given past trials. Since $0\le L\le4$, a one-sided Hoeffding bound gives
+\[
+ \Pr_{\rm classical}(\bar L\le\ell)\le e^{-n(R_0-\ell)^2/8},\qquad \ell<R_0.
+\]
+For example, an observed mean of $0.2500$ over 10,000 scheduled attempts gives an upper bound $1.03\,10^{-4}$ under this model. This is an example decision rule, not observed evidence or a power guarantee. Use the grid-specific bound on page 6 for discrete settings.
+
+\textbf{4 \quad Run the controls.} A classical aligned semicircle encoder should approach the stated bound. Remove entanglement while retaining the same local analyzers. Finally send the two analog fields to a common combiner. This last control should reproduce the cosine exactly and shows why enforcing the communication budget matters.
+
+\Sub{A 12-setting trial run in simulation}
+With $b_0=0.99$, $V=0.99$ and both efficiencies $0.98$, the assumed contrast is $0.94129$. For twelve equally spaced angles the classical optimum is $0.328047$, and the corresponding contrast threshold is $0.829345$. In 20,000 synthetic attempts, 948 lacked at least one detector outcome. All remained in the score. The entangled strategy scored $0.27997$, the dephased control $0.49491$, and the optimal classical encoder $0.32825$. The simulated score illustrates the decision rule. It does not establish laboratory performance.
+
+\Sub{The separate sensing test}
+At $\eta=0.90$ and $V=0.95$ the page 5 protocol requires $b_0>0.91191$ to beat the coherent-state lower bound. With $b_0=1$ the simulation gave $0.27963$ over 400,000 scheduled attempts, including 75,989 midpoint answers. A comparison to two independent single photons is also possible. Each surviving probe has squared overlap at least $\cos^2(\pi/4)=1/2$ between the two phase settings. Giving the receiver survival flags and averaging gives the bound $M_2(1-\eta/2)^2=0.29568$ for two product probes. The same entangled protocol clears this stronger test only for $b_0>0.97614$ at these settings.
+
+\Boxed{\textbf{Which experiment comes first?} The distributed test directly challenges a classical wave processor on a density value. It has an exact classical optimum, permits arbitrary local processing and needs no estimate of incident optical energy. The central test instead probes a hidden physical phase and requires calibrated dose, loss and source statistics.}
+\src{Reproducibility files include the three Python programs, their reference logs and the editable derivation. No hardware data enter the calculations.}
+\end{document}

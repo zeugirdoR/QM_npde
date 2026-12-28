@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,tikz,fancyhdr,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{teal}{HTML}{006C63}
+\definecolor{light}{HTML}{E9F4F2}
+\definecolor{gray}{HTML}{5B6F78}
+\definecolor{gold}{HTML}{AD4B1C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Can interacting Droplets learn their own metric?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE\quad /\quad AUTONOMOUS INTERACTIONS}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{gray}Research note\quad /\quad Shape dynamics, simulation and query cost}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ of 5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\Boxed}[1]{\par\smallskip\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{4pt}#1\vspace{4pt}\end{minipage}}\par\smallskip}
+\newcommand{\src}[1]{\par\smallskip{\small\color{gray}#1\par}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\linespread{1.06}
+\begin{document}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\id}{I}
+\newcommand{\Lam}{\Lambda}
+\Sec{Can interacting Droplets learn their own metric?}
+\textbf{Yes, with an engineered interaction.} A pair of fresh Droplets can push a deformable third system toward the shape that minimizes the leading density bias. The same interaction repeats without measuring the Hessian, sending a result to a computer or discarding unsuccessful trials. The ideal limit can be solved exactly.
+
+\Sub{How the interaction works}
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily,>=stealth]
+\node[fill=light,draw=teal!60,rounded corners=3pt,minimum width=3cm,minimum height=.9cm] (a) at (0,.75) {Pilot 1\quad $F$};
+\node[fill=light,draw=teal!60,rounded corners=3pt,minimum width=3cm,minimum height=.9cm] (b) at (0,-.75) {Pilot 2\quad $c_a$};
+\node[draw=ink,rounded corners=3pt,align=center,minimum width=3.4cm,minimum height=1.25cm] (c) at (4.4,0) {Joint sign\\mean $F c_a/C^2$};
+\node[draw=ink,rounded corners=3pt,align=center,minimum width=3.8cm,minimum height=1.55cm] (d) at (9.25,0) {};
+\begin{scope}[shift={(9.25,.18)},rotate=23]
+\draw[gray,dashed] (0,0) circle (.365cm);
+\draw[teal,very thick] (0,0) ellipse (.73cm and .1825cm);
+\end{scope}
+\node[ink] at (9.25,-.49) {Reshape at fixed volume};
+\draw[->,ink,thick] (a.east)--(c.west);\draw[->,ink,thick] (b.east)--(c.west);
+\draw[->,ink,thick] (c.east)--(d.west);
+\draw[->,teal,thick] (d.south)--++(0,-.93)-| (b.south);
+\node[teal,below] at (4.7,-1.73){The next pair couples to the new shape};
+\end{tikzpicture}
+\end{center}
+\src{The two signals are expectations of quantum observables. The interaction uses the physical shape and incoming states. Their expectations are never provided as classical inputs.}
+
+\Boxed{\textbf{The geometry works. The collision rule has no quantum speedup.} A classical calculation can reproduce the entire shape trajectory distribution. With reversible access to row preparation, the same interaction can be used in a different, coherent protocol giving a quadratic query advantage for one fitted density value.}
+
+\Sub{What is assumed}
+The earlier contact interaction $J n_i n_j$ is diagonal in the occupation basis. Such pulses alone preserve every occupation probability. For example, changing the sign of one coordinate amplitude can reverse an off-diagonal Hessian entry while leaving these probabilities unchanged. A sequence of diagonal phases followed by occupation readout cannot distinguish those inputs. A closed finite-dimensional unitary evolution also cannot be a generic attracting relaxation on the full system.
+
+The construction adds a shape register, controllable mixing of coordinate modes, fresh independent pilot pairs and a way to retain or release used registers. This is an open quantum model with a fixed interaction law. Synthesizing its shape-dependent gates from laboratory collisions would require separate engineering. No new physical law or hardware demonstration is claimed.
+\Sub{Can the interaction run on its own?}
+Let $\mathcal E$ be the complete, fixed one-round channel with fresh pilots. At a constant arrival rate $\gamma$, the law $\dot\sigma=\gamma(\mathcal E(\sigma)-\sigma)$ averages over a Poisson number of collisions. It is a time-independent open-system generator. The apparatus still needs fresh inputs and a way to remove or store used registers.
+
+\src{See \href{https://arxiv.org/pdf/physics/0010063\#page=20}{Rodr\'iguez, optimal local norms} and \href{https://arxiv.org/abs/quant-ph/0308080}{Mandel et al., controlled atomic collisions}. Page 2 derives the dynamics, page 3 builds the interaction, page 4 tests it and page 5 proves the access-dependent separation.}
+
+\newpage
+\Sec{A shape equation with a known limit}
+At query $z$, put $u=(X-z)/b$. A pilot inside the radius has amplitude $\sqrt{1-\norm u^2}$ in port 0 and signed amplitudes $u_j$ in the coordinate ports. An outside row occupies a separate port. Let $\rho$ be the average pilot state, and let $T$ be its coordinate block. With $C_d=\Gamma(d/2+3)/(2\pi^{d/2})$, the Hessian of the empirical biweight pilot is
+\[
+ \widehat H_b=\frac{4C_d}{b^{d+2}}B,\qquad B=2T-\rho_{00}I.
+\]
+This follows by differentiating $C_d[1-\norm u^2]_+^2$ twice away from the boundary. The unknown true Hessian $H$ is estimated through $B$, up to an irrelevant positive scale.
+
+Write $M=LL^\top=G^{-1}$ for the support shape, with $\det L=1$. The final Droplet has support matrix $h^2 M$. Its leading pointwise density bias is $h^2\tr(MH)/(2(d+6))$ for a fixed shape. The leading variance is independent of shape at fixed volume. Minimize the pilot criterion $V=F^2/2$ with $F=\tr(MB)$.
+\Boxed{\centering $\displaystyle
+ \dot M=-\kappa F\left(MBM-\frac{F}{d}M\right),\qquad
+ \dot G=\kappa F\left(B-\frac{F}{d}G\right),\quad \kappa>0.$}
+Page 3 derives this equation from collisions. A positive mobility $\kappa$ can depend on the current shape. Taking a trace gives $\dd\log\det M/\dd t=0$. Direct differentiation gives
+\[
+ \dot V=-\kappa F^2\left\|M^{1/2}BM^{1/2}-(F/d)I\right\|_F^2\le0.
+\]
+\Sub{Global solution from a sphere}
+Put $A=I+\tau B$, $D=\det(A)^{1/d}$ and $v=\tr(A^{-1}B)$ on the positive definite interval containing $\tau=0$. Substitution shows
+\[
+ G=A/D,\qquad F=Dv,\qquad \dot\tau=\kappa D^2 v.
+\]
+With eigenvalues $\lambda_j$ of $B$, $v'= -\sum_j \lambda_j^2/(1+\tau\lambda_j)^2<0$ for $B\ne0$. For definite $B$, $\tau$ runs to positive or negative infinity and
+\[
+ \boxed{G_*=|B|/\det(|B|)^{1/d}}.
+\]
+This is the unique minimum by the arithmetic--geometric mean inequality. For both signs, $v$ crosses zero exactly once. The flow approaches that root and cancels the pilot trace. It also minimizes $\tr M$ among the canceling shapes, since $\tr M=\tr(MA)\ge dD$ there, with equality at $M=DA^{-1}$. These conclusions hold for the positive mobility on page 3.
+\src{Zero curvature leaves the initial shape unchanged. Nonzero semidefinite curvature with a null direction can drive unbounded elongation. Practical systems need a finite cap or regularization. The result optimizes the pilot's second-order criterion, which can differ from the full finite-sample risk.}
+
+\newpage
+\Sec{A fixed two-pilot interaction}
+For a real symmetric $A$, define a pilot observable that acts as $2A$ on the coordinate ports, $-\tr A$ on port 0 and zero on the outside port. Then
+\[
+ \Lambda(A)=(-\tr A)\oplus(2A)\oplus0,\qquad
+ \tr[\rho\Lambda(A)]=\tr(AB).
+\]
+In particular, two independent pilots obey
+\[
+ \tfrac12\tr\!\left[(\rho\otimes\rho)\,\Lambda(M)\otimes\Lambda(M)\right]
+ =\tfrac12 F^2.
+\]
+This product gives a potential. A potential alone does not provide relaxation. The following construction specifies the update and the source of irreversibility.
+
+\Sub{An explicit unitary interaction for each direction}
+Choose an orthonormal basis $E_a$ of real symmetric traceless matrices under $\tr(E_a E_b)$. Let $A_a=LE_a L^\top$ and $C=\max(\tr M,2\lambda_{\max}(M))$. Both $\Lambda(M)$ and $\Lambda(A_a)$ have norm at most $C$. For $R=\Lambda(A)/C$, let $P_\pm=\sqrt{(I\pm R)/2}$. On an initially zero sign qubit and the pilot apply
+\[
+ U_A=\begin{pmatrix}P_+&-P_-\\ P_-&P_+\end{pmatrix}.
+\]
+It is unitary because $P_\pm$ commute and their squares sum to $I$. The sign expectation is $\tr(\rho R)$. Apply $U_M$ to the first pilot and $U_{A_a}$ to the second. A reversible parity gate combines their signs into $Y_a\in\{-1,+1\}$ with
+\[
+ \E[Y_a\mid L]=F c_a/C^2,\qquad c_a=\tr(E_a L^\top B L).
+\]
+\Sub{Let the signs deform the next Droplet}
+Use $J$ independent pairs per direction, computing their average sign $\overline Y_a$ reversibly. Apply the same shape update in every round
+\[
+ L' = L\exp\!\left[-\frac{\eta}{2}\sum_a\overline Y_a E_a\right].
+\]
+A finite-precision circuit can compute $L'$ into fresh memory, retaining the old shape and signs. No outcome is read by a classical controller. The exact real-valued update preserves volume on every branch. Counting both signs, tracing or retaining the history gives the stochastic process on page 4.
+
+Since $\sum_a c_a E_a=L^\top B L-(F/d)I$, expanding $L'L'^\top$ gives the page 2 drift with $\kappa=C^{-2}$ and time step $\eta$. On bounded shapes the step remainder is $O(\eta^2)$ and the conditional variance is $O(\eta^2/J)$. At fixed elapsed time the fluctuations vanish as $\eta\to0$. A fixed nonzero step retains noise.
+\src{To read out the fitted density, apply $L$ as a volume-preserving deformation of a spherical packet or compute $\norm{L^{-1}(X-z)}^2/h^2$ in the final score. The new shape is an internal quantum control. No unknown matrix entries are supplied to the gates.}
+
+\newpage
+\Sec{The cost of reaching the right shape}
+\Sub{Exact two-dimensional check}
+Use rescaled time $s=\int_0^t\kappa(M(v))\dd v$. In the eigenbasis of $B$ let the two eigenvalues be $a,b\ne0$ and $G=\operatorname{diag}(e^r,e^{-r})$. Starting from $G=I$ the exact solution is
+\[
+ r_*=\tfrac12\log|a/b|,\quad
+ \frac{\dd r}{\dd s}=-|ab|\sinh(2(r-r_*)),\quad
+ \tanh(r-r_*)=-\tanh(r_*)e^{-2|ab|s}.
+\]
+The relaxation time increases as curvature weakens. In two dimensions the unscaled pilot signal is proportional to the fourth power of its radius for a fixed smooth Hessian. At fixed coupling this can produce an inverse eighth-power time cost.
+
+\Sub{Finite-copy experiment}
+Two synthetic pilot populations have eigenvalues $(-0.75,-0.25)$ and $(-0.30,0.70)$ after a rotation by 0.43 radians. Each is a valid mixture of port states. Full two-pilot gates reproduce the parity expectation to within $3\times10^{-16}$. Integrated trajectories agree with the analytic solution to within $4\times10^{-13}$. Additional mean-flow checks passed in dimensions 3, 4 and 6.
+
+For each case we ran 512 simulated trajectories, 320 rounds and $\eta=0.25$. Two directions each use $J$ fresh pairs per round. We sampled exact reduced sign probabilities. A direct comparator reads half the same number of pilots in the original basis and half in a rotated basis, then computes the two-dimensional metric classically.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{\hspace{6mm}}rrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Definite peak} & \multicolumn{2}{c}{Mixed curvature}\\
+$J$ & Copies & Collision & Direct & Collision & Direct\\\midrule
+4 & 5,120 & 147.2\% & 3.15\% & 280.2\% & 3.24\%\\
+64 & 81,920 & 18.37\% & 0.83\% & 28.66\% & 0.82\%\\
+1,024 & 1,310,720 & 4.52\% & 0.21\% & 6.77\% & 0.20\%\\\bottomrule
+\end{tabular}
+\end{center}
+\src{Median relative metric error $\norm{G-G_*}_F/\norm{G_*}_F$. Initial spherical errors were 46.3\% and 37.9\%. Direct readout is a benchmark. It does not drive the autonomous update.}
+
+\Boxed{\textbf{The difference is structural.} For this collision rule a classical sampler can draw a fresh row for each pilot, evaluate the two sign probabilities and update $L$. It reproduces the entire observable distribution of shapes, including finite-copy noise. It needs no exponentially large state vector.}
+In particular, the lowest-budget runs can end farther from the target than the initial sphere. The table tests one unoptimized fixed schedule. It does not assert that every possible interaction has these numerical costs.
+\src{These are simulations of the engineered channel. No physical implementation, device timing or empirical improvement over the direct estimator is claimed.}
+
+\newpage
+\Sec{Where a quantum advantage can be proved}
+\textbf{Use a problem where the only unknown enters through the metric.} In two dimensions let pilot rows be $\pm e_1/2$ with total fraction $p$ and $\pm e_2/2$ otherwise. Use balanced signs and $1/4\le p\le3/4$. The normalized evaluation offset is always $e_1/\sqrt2$. The input is an unindexed list of axis labels, one per pair of opposite rows. Then
+\[
+ B=-\tfrac14\operatorname{diag}(3-2p,1+2p),\quad
+ g=G_{*,11}=\sqrt{\frac{3-2p}{1+2p}},\quad
+ f_*(p)=\frac3\pi(1-g/2)^2.
+\]
+Here $h=1$. Differentiation gives $f_*'=(3/\pi)g(1-g/2)[1/(3-2p)+1/(1+2p)]$, between $0.43$ and $0.60$ throughout this interval. Accuracy in the scalar fitted density and in $p$ are therefore equivalent up to constants.
+
+\Sub{Fresh independent copies}
+Each reduced pilot is a mixture of two known axis preparations. Any process acting on $m$ independent pilots can be generated from $m$ independent classical axis labels followed by a quantum channel. For $p=1/2\pm4\epsilon$ with $0<\epsilon\le1/32$, the input labels have relative entropy $O(m\epsilon^2)$. Distinguishability cannot increase through the channel. Constant success thus needs $\Omega(\epsilon^{-2})$ copies, even with collective interactions. Port counting matches that order on this family.
+
+\Sub{Reversible access to the same pair interaction}
+At the spherical shape take $A_1=I$, $A_2=\operatorname{diag}(1,-1)$ and $C=2$. This rescales one direction of page 3. The probability of equal signs is
+\[
+ q=\tfrac12\left(1+\frac{\tr B\,\tr(A_2 B)}{4}\right)=\frac9{16}-\frac p8.
+\]
+If the row preparation, pair gates and their inverses are coherently available, amplitude estimation writes $\widehat q$ into a quantum register. Compute $\widehat p=\operatorname{clip}(4.5-8\widehat q)$ on the stated interval and reversibly evaluate $g$ and $f_*$. Only the final answer is read. For $n\gg\epsilon^{-2}$ unindexed labels and constant success probability, the query costs are
+\Boxed{\centering Classical randomized $\Theta(\epsilon^{-2})$ \qquad Quantum coherent $\Theta(\epsilon^{-1})$.}
+For the classical lower bound, randomly permute lists with fractions $1/2\pm4\epsilon$, rounding to attainable counts. Before $n/8$ distinct reads the conditional probabilities stay bounded away from zero and one and differ by $O(\epsilon)$. The relative entropy per read is $O(\epsilon^2)$. The quantum lower bound follows from distinguishing the same two counts. Upper bounds use ordinary sampling and amplitude estimation, respectively.
+\Sub{What extends to more coordinates?}
+At $M=I$, coherently estimate the parity means $a_0$ for $(I,I)$ and $a_j$ for $(I,E_j)$ using the original normalization $C=d$. With $F=\tr B$, the combination $(a_0/d)I+\sum_j a_jE_j=FB/d^2$ recovers the shape information up to scale when $F\ne0$. Near zero trace or singular curvature the readout can be ill-conditioned. The tight complexity claim above is for the specified two-axis family.
+
+\src{See \href{https://arxiv.org/pdf/quant-ph/0005055\#page=19}{Brassard et al., Theorem 12} and \href{https://arxiv.org/pdf/quant-ph/9804066\#page=3}{Nayak and Wu, Corollary 1.2}. This is a separate coherent protocol for a specified fitted statistic. It counts reversible row queries and excludes memory construction, gate precision, error correction and outputting a full density.}
+\end{document}

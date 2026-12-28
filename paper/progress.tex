@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scale=0.93]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,tabularx,graphicx,xcolor,tikz,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{teal}{HTML}{006F69}
+\definecolor{sea}{HTML}{00847D}
+\definecolor{rust}{HTML}{A54D22}
+\definecolor{quiet}{HTML}{405868}
+\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{rulec}{HTML}{B6C8CB}
+\hypersetup{pdftitle={Quantum Droplets for multivariate nonparametric density estimation},
+ pdfauthor={QM\string_npde project},pdfsubject={Progress report on inference, sensing, and computational cost},
+ colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.045}
+\newcommand{\repo}{https://github.com/zeugirdoR/QM_npde}
+\newcommand{\study}[2]{\href{\repo/blob/main/studies/#1}{#2}}
+\newcommand{\hdr}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\hdr{QM\_npde}\quad{\sffamily\footnotesize\color{quiet}QUANTUM INFERENCE}}
+\fancyhead[R]{{\sffamily\footnotesize\color{quiet}PROGRESS REPORT \quad / \quad DECEMBER 2026}}
+\fancyfoot[L]{\href{\repo}{\sffamily\footnotesize zeugirdoR/QM\_npde}\quad{\footnotesize\color{quiet}Research in progress}}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage\quad/\quad\pageref*{end}}
+\renewcommand{\headrule}{\color{rulec}\hrule height 0.55pt}
+\newcommand{\pagehead}[3]{\clearpage\pdfbookmark[1]{#2}{pg#1}\hdr{#1\quad / \quad #3}\par\vspace{2pt}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\smallnote}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\guide}[1]{\vfill\par\noindent{\color{rulec}\rule{\linewidth}{.45pt}}\par\vspace{-3pt}
+{\footnotesize\sffamily\color{quiet}\textbf{Study records}\enspace #1\par}}
+\newcommand{\callout}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}
+\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\color{ink}#1}}\par\endgroup}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ve}[1]{\boldsymbol{#1}}
+\newcommand{\sel}{\hspace{4pt}{\color{rulec}\textbar}\hspace{4pt}}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[1]{Overview}{overview}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont Quantum Droplets for multivariate\\nonparametric density estimation\par}
+{\sffamily\color{quiet}QM\_npde research project\quad\textbullet\quad 29 December 2026\quad\textbullet\quad Progress report 01\par}
+\sub{Abstract}
+Can a quantum circuit estimate an unknown joint density more accurately and in less time than a classical computer given the same observations? We construct a circuit that prepares the empirical square root, smooths its amplitudes and yields a normalized joint density without postselection. We prove Hellinger consistency at fixed dimension. Strong high-order dependence produces striking gains over estimators that omit the relevant interaction. A classical calculation of that interaction reproduces the gain. In two wider simulation studies, simpler classical rules also achieved lower mean Hellinger distance than the tested coherent circuits. No quantum processor was timed.
+
+A different conclusion holds when the probes encounter the physical source directly. Under specified optical access and noise assumptions, the project derives separated worst-case bounds for integrated squared error. These bounds concern information per exposure. They leave open the computational question for stored data.
+
+\sub{Where the question began}
+Rodriguez [1] proposed summing paths in a density estimator. If each observation independently chooses a neighbor, the unrestricted sum factorizes into a product of row sums. Restricting paths to disjoint pairs produces a more difficult sum over perfect matchings. A photonic circuit can encode that sum, but selecting the required photon pattern can be prohibitively expensive. This motivated the search for estimators that use every outcome.
+
+\sub{The comparison that changes the conclusion}
+{\small With 256 observations per fit, a hidden interaction of strength $0.8$ affected 4 to 10 coordinates. The two middle bars show the same estimator evaluated in different ways.\par}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.68cm]
+\foreach \x/\v in {0/0,2.7/0.10,5.4/0.20,8.1/0.30}{
+  \draw[rulec,thin] (\x,-.42) -- (\x,3.44);
+  \node[below,font=\sffamily\scriptsize,text=quiet] at (\x,-.48) {\v};}
+\foreach \y/\lab/\val/\clr in {3/Dephased chain/0.324920/quiet,2/Coherent chain/0.024531/sea,1/Classical parity/0.024531/sea,0/Classical refit/0.017208/rust}{
+  \node[anchor=east,font=\sffamily\small] at (-.16,\y) {\lab};
+  \fill[\clr] (0,\y-.21) rectangle ({27*\val},\y+.21);
+  \node[anchor=west,font=\sffamily\small\bfseries,text=\clr] at ({27*\val+.05},\y) {\val};}
+\end{tikzpicture}
+\end{center}
+\vspace{-7pt}
+\smallnote{\textbf{Figure 1.} Mean unsquared Hellinger distance over 256 independently generated datasets in dimensions 6, 9, 12 and 15. Lower is better. The coherent result uses ideal probabilities. The classical refit searches all orders and reuses all rows for estimation. Section 2 gives the design and bound.}
+\callout{\textbf{Decision criterion.} For stored observations, the target is a reproducible reduction in both population Hellinger distance and total elapsed time for the same density output. None of the experiments establishes that joint advantage.}
+\guide{\study{growing_order_droplets.md}{Hidden interactions}\sel\study{full_root_derivation.md}{Full joint estimator}\sel\study{three_sample.md}{Repeated exchanges}\sel\study{oscillator_lab.pdf}{Optical model}}
+
+\pagehead{01}{A circuit for the whole joint density}{ESTIMATOR AND GUARANTEE}
+Let $X_1,\ldots,X_N$ be independent draws from a density $f$ on $[0,1)^d$. Divide each axis into $B=2^b$ bins. For $M=B^d$ cells, write $P_j$ for the true mass and $n_j$ for the count. A unit vector of nonnegative amplitudes $a$ represents density $M a_j^2$ in cell $j$. The project uses the self-dual ignorance discrepancy
+\[
+ I_{1/2}(p:q)=2\|\sqrt p-\sqrt q\|_2^2=4H^2(p,q),
+ \qquad H^2(f,g)=1-\int\sqrt{fg}\dd x .
+\]
+Hellinger distance is invariant under a common invertible change of coordinates. A fixed grid and its smoothing rule can still depend on the coordinates.
+
+\sub{Writing and smoothing the empirical root}
+A digital Droplet here is a two-level mode. With a reservoir state $\ket V$, an address register and known horizon $N$, the state after $t$ records is
+\[
+ \ket{\Psi_t}=\sqrt{(N-t)/N}\ket V+\sum_j\sqrt{n_j(t)/N}\ket j .
+\]
+For the next address $j$, a rotation maps the two unscaled components $(\sqrt{N-t},\sqrt{n_j(t)})$ to $(\sqrt{N-t-1},\sqrt{n_j(t)+1})$. Their squared norm is unchanged. The controller needs the count history. After the last record, the reservoir is empty and the remaining vector is $u_j=\sqrt{n_j/N}$.
+
+For the positive periodic grid Laplacian $L$ and $\tau\ge0$, minimize
+\[
+ 2\|v-u\|^2+2v^\top(e^{\tau L}-I)v .
+ \qquad\Longrightarrow\qquad
+ v=e^{-\tau L}u,\quad \widehat p_j=\frac{v_j^2}{\|v\|_2^2}.
+\]
+The normal equations give the unique fit. The heat kernel preserves nonnegativity. The first term is the quadratic root fit from the project's self-dual action with the empirical law as reference. Periodization and the penalty are modeling choices. In the Fourier basis, controlled rotations implement the heat multiplier. Calibrated amplitude amplification uses $\|v\|^2$ to isolate the normalized root coherently. A fixed-point variant retains residual outcomes. Both require preparation and repeated passes. In 35 small programs the largest checked discrepancy in amplitudes or unconditional cell probabilities was below $4.89\times10^{-15}$. The full output law also admits a classical sampler.
+
+\sub{Consistency at fixed dimension}
+\textbf{Proposition.} For any such density, $\E H(f,\widehat f)\to0$ if $B$ increases dyadically, $M=o(N)$ and $\tau/B^2\to0$. For a full reconstructed histogram from $R$ independent shots, $M=o(R)$ also suffices.
+
+\textit{Proof.} The multinomial variances give
+$\E\|u-\sqrt P\|^2\le\sum_{P_j>0}\operatorname{Var}(n_j/N)/P_j\le M/N$.
+Cell averages converge in $L^1$, so their roots converge in $L^2$. The heat operator contracts $L^2$ and averages translations with mean squared unwrapped displacement $2d\tau/B^2$. Continuity of translation gives vanishing smoothing error. Normalization preserves convergence. Conditional multinomial readout adds at most $M/R$ in mean squared root error relative to the fitted root. The triangle inequality completes the proof. \hfill$\square$
+\guide{\study{full_root_derivation.md}{Proof, readout and simulation}\sel\study{full_root_17q.qasm}{17-qubit counter example}\sel\study{root_derivation.md}{Alternative rotation fit}}
+
+\pagehead{02}{When high-order correlations matter}{STRUCTURED DISTRIBUTIONS}
+Let $z_i(x_i)$ equal $+1$ on the first half of an axis and $-1$ on the other half. For a set $S$ of $r$ coordinates, write $\chi_S=\prod_{i\in S}z_i$. Consider
+\[
+ f_{a,S}(x)=1+a\chi_S(x),\qquad |a|<1 .
+\]
+Integrating over any selected coordinate kills the interaction. Every marginal that omits even one member of $S$ is uniform. A joint density can therefore have useful structure invisible in all its low-order marginals.
+
+\sub{A sharp restriction on the fitted density}
+If the fitted density $q$ has $\int q\chi_S=0$, it puts mass $1/2$ on each parity class. Cauchy--Schwarz on those classes bounds the affinity, giving
+\[
+ H(f_{a,S},q)\ \ge\
+ \left[1-\frac{\sqrt{1+a}+\sqrt{1-a}}{2}\right]^{1/2}.
+\]
+Uniform attains the bound. At $|a|=0.8$ it equals $0.324920$ to six decimals. The assumption concerns the final density. Classical products of features can generate this high-order coefficient.
+
+\sub{A coherent chain and its exact classical copy}
+Prepare a superposition of vacuum and one excitation at site zero. In order, exchange the excitation across $r$ adjacent edges with transfer amplitudes $z_i\sin\theta_i$. Measuring the endpoint Pauli $X$ against the vacuum gives
+\[
+ \langle X_r\rangle_x=\chi_S(x)\prod_{i=1}^r\sin\theta_i .
+\]
+At unit transfer this is simply the parity of the selected bits. Dephasing the vacuum coherence removes the signal. A classical product evaluates it exactly. For Figure 1, half of each dataset selected the largest absolute empirical coefficient at order $r=\lceil 2d/3\rceil$. The other half estimated its value. All 256 strong supports were recovered. A degree-three search gave mean $H=0.326308$.
+
+For $K$ candidate masks and $n_s$ discovery rows, a union bound on bounded means gives $\Pr(\text{miss})\le\min\{1,2K\exp(-n_s a^2/8)\}$. At $d=15$, $|a|=0.2$ and $n_s=128$, only 4 of 64 searches succeeded. Mean $H$ rose to $0.07328$ against $0.07116$ for dephasing.
+
+What if the circuit pools masks instead of selecting one? Uniformly randomizing the mask reduces the expected coefficient at the true support to $a/K$ at unit transfer. In 15 dimensions the resulting strong-signal mean $H$ was $0.324829$, barely below the uniform baseline. This comparison identifies the classical search as a crucial step in the successful chain.
+
+\sub{A separate 48-variable experiment}
+On a four-bin grid, one signed direction modulo four carried all the dependence. With 1,024 rows and the true direction among 256 candidates, 24 fits gave mean $H=0.01666$ versus $0.23029$ for a forest. Median CPU time including 1,024 queries was 1.537 versus 4.265 ms. Both computations ran classically. Routing equals a four-group histogram. Across 72 out-of-bank trials at 16, 32 and 48 dimensions, no direction passed the threshold and mean $H$ reached $0.22975$.
+\guide{\study{growing_order_droplets.md}{Parity theorem and trials}\sel\study{momentum_derivation.md}{Directional search, section 7}\sel\study{growing_order_circuits.zip}{Chain programs}}
+
+\pagehead{03}{Testing interference on broader families}{PAIRED SIMULATIONS}
+Two studies each used 60 development datasets and two independent cohorts of 240 test datasets. Each cohort had 16 draws for each combination of $N\in\{256,4096,65536\}$ and five laws. These were a 4D periodic chain, a 4D beta mixture, a 6D interaction with uniform proper marginals, a 3D block density and a 4D curved conditional beta density. The 4,096-cell estimates were scored against continuous truth using
+\[
+ H=\left(1-\sum_j \sqrt{\widehat p_j}\,\sqrt M
+                  \int_{C_j}\sqrt{f(x)}\dd x\right)^{1/2}.
+\]
+This score includes the approximation error within each cell. The evaluation used exact integrals for block densities and numerical integration for the other four primary laws.
+
+The weak-interaction study encodes agreement between two independent halves of the data and allows pair creation and annihilation during the exchange. The direct classical control computes the initial agreement by multiplying the same two bounded features.
+
+\sub{How the connected butterfly uses the observations}
+A classical pilot supplies square-root coefficients in a Walsh basis. On three independent splits let $a,b,c$ denote bounded, signed estimates of one mode and let $\nu_c$ be its balanced-null second moment on split three. Define
+\[
+ F=(ab+bc+ca)/3,\qquad
+ T=\big[ab(c^2-\nu_c)+bc(a^2-\nu_a)+ca(b^2-\nu_b)\big]/3.
+\]
+Prepare $R_z(\lambda T)R_y(\arccos F)\ket0$ per active mode. Across three sweeps, gates $\exp[-i\{g(XX+YY)+\delta ZZ\}/2]$ exchange population along overlapping edges. The 15 largest nonconstant pilot modes enter the circuit. The remaining 4,080 scores stay classical. All 64 shots contribute. A classical decoder rescales the coefficients, inverts the transform, squares and normalizes. No measured bit controls a later gate.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Study & Estimator & Mean $H$ & CPU ms\\
+\midrule
+Weak interaction & Coherent & 0.244604 & 8.93\\
+ & Fully dephased & 0.244735 & 5.62\\
+ & Direct classical agreement & \textbf{0.244337} & \textbf{3.12}\\
+\addlinespace
+Three-sample exchange & Coherent & 0.244707 & 22.22\\
+ & Fully dephased & 0.244785 & 13.60\\
+ & Deterministic classical mixing & \textbf{0.244541} & \textbf{13.30}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{\textbf{Table 1.} Compare rows within a study. The studies used different test draws. Timings are medians of per-dataset medians on 30 balanced cases per study with three repeats after warmup. They include fitting and 1,024 queries, excluding offline tuning, compilation, truth scoring and device access.}
+
+The paired difference in $H$ for coherent minus independently tuned dephasing was $-0.000131$ in the weak study (95\% interval $[-0.000208,-0.000054]$) and $-0.000078$ in the butterfly study ($[-0.000243,0.000087]$). At identical gate settings, butterfly dephasing gave $0.244666$. The intervals are pointwise, conditional on calibration and unadjusted for multiple comparisons.
+\guide{\study{weak_memory.md}{Weak interactions}\sel\study{three_sample.md}{Butterfly protocol}\sel\study{TRI_PHASE.md}{Three-sample phase}\sel\study{three_sample_demo.zip}{Seven-qubit example}}
+
+\pagehead{04}{What makes the output costly?}{COMPUTATION AND ACCESS}
+\sub{Entanglement and the cost of a readout}
+In the butterfly circuit the decoder uses single-site means. A classical approximation can compute these accurately even when it fails to reproduce the joint bit-string law. In the main test, eliminating shot noise gave $H=0.24467458$ with exact means and $0.24467537$ with one-site propagation. The paired 95\% interval for the difference was $[-0.00000522,0.00000364]$.
+
+A follow-up changed the 15 addressed modes to favor those whose gains could still move. The same 240 fresh datasets were evaluated with both selections. The change made a balanced bipartition of the conditional pure state substantially more expensive to represent.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity & Largest modes & More adjustable modes\\
+\midrule
+Median Schmidt terms for 99.9\% weight & 3 & 120 of 128\\
+RMS error of one-site means & 0.00648 & 0.01142\\
+RMS measurement noise at 64 shots & 0.04880 & 0.11587\\
+Mean $H$ & 0.247424 & 0.247562\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{\textbf{Table 2.} The ranking changes both the circuit state and the estimated modes. This comparison cannot isolate a causal effect of entanglement. One cut alone gives no lower bound on the best classical algorithm for the density output.}
+
+\sub{The information in a classical file}
+For fixed training data $D$, any finite, computably specified quantum learner with a classical output induces a conditional distribution $K_Q(\dd\widehat f\mid D)$. A classical machine with unrestricted time can simulate the circuit and sample this output law to arbitrary accuracy. Because $0\le H\le1$, a total variation error $\epsilon$ in that law changes expected Hellinger loss by at most $\epsilon$. This argument leaves ample room for a computational speedup. It rules out a purely statistical separation against unbounded classical computation on the same file and output task.
+
+\sub{A genuine but narrower query result}
+Suppose a reversible memory supplies indexed rows coherently. At fixed density scale and constant confidence, estimating \emph{one fitted kernel value} to additive error $\epsilon$ takes $\widetilde O(1/\epsilon)$ coherent queries in our construction. On a sufficiently large worst-case file, randomized row access needs $\Omega(1/\epsilon^2)$ reads. Put rows either at the query or outside the kernel support and the problem includes estimating a binary fraction. Amplitude estimation gives the quantum scaling [2].
+
+The memory write, reversible arithmetic, inverses and answer count still matter. In a four-row implementation at 4,096 phase bins the algorithm used 147,420 reversible reads for one value. A classical scan used four. This finite check illustrates the gap between oracle complexity and elapsed time. An optical wave processor with one mode per row can also implement the relevant linear evolution when given coherent access. Counting modes, time or hardware yields a different comparison from counting calls to a memory.
+\guide{\study{TRI_RANK.md}{State rank and readout}\sel\study{general_entangled.pdf}{Query theorem, pp.\ 6--8}\sel\study{droplet_memory.pdf}{Memory costs}\sel\study{coherent_droplets.pdf}{Coherent geometry}}
+
+\pagehead{05}{When the probes see the source first}{OPTICAL SENSING}
+Suppose each fresh hidden $X\in\R^2$ displaces one optical signal mode once. A reference bypasses the source. For $[q,p]=i/2$, the differences and sums $q_a-q_b$ and $p_a+p_b$ commute. A two-mode squeezed pair followed by a joint readout gives, after ideal gain correction,
+\[
+ Y=X+\xi,\qquad
+ \xi\sim\mathcal N(0,vI),\qquad
+ v=\tfrac12\big(e^{-2r}+(1-\eta)/\eta\big).
+\]
+Here $r$ is the squeezing parameter and $\eta$ the transmission after displacement. Published work motivates the readout and channel model [3,4]. The following calculations are project bounds under explicit assumptions. They have no experimental validation in this project.
+
+\sub{A nonparametric comparison with classical light}
+Write $G=1/(4\pi)$. Take independent displacements with any density $f$ satisfying
+\[
+ \|\nabla f\|_2^2\le9.5G,\qquad
+ \int\|x\|^2f(x)^2\dd x\le2G,\qquad
+ \int\|x\|^2f(x)\dd x\le2 .
+\]
+The risk is $\sup_f\E\int(\widehat f-f)^2\dd x$. The proposed procedure uses both quadratures, budgets 10\% of slots for calibration, and models 10 dB suppression followed by 2\% additional loss. Gain and additive Gaussian noise must be stable and erasures independent with probability at most 1\%. The classical-light comparison permits mixtures of coherent states, arbitrary brightness, a collective receiver, ideal transmission and all slots for sensing.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Scheduled slots & Pair upper bound & Classical-light lower bound & Reduction\\
+\midrule
+100,000 & 0.007814 & 0.008627 & 9.4\%\\
+1,000,000 & 0.005083 & 0.007337 & 30.7\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{\textbf{Table 3.} Bounds on worst-case integrated squared risk. Percentages use unrounded values. The upper bound holds over the class. For each allowed competing strategy the lower bound applies to some member. Individual densities need not exhibit the same improvement.}
+
+\sub{What changes with independent squeezing?}
+At 8.5263 incident photons per scheduled use and $\eta=0.931$, a separate calculation gives a 15.27\% minimax reduction at one million slots against independent squeezed Gaussian probes. This result concerns four unknown sine coefficients of magnitude at most $0.03$ on a bivariate Gaussian envelope, at frequency four and angles $j\pi/4$ for $j=0,1,2,3$. It is a finite-dimensional subfamily.
+
+An independent squeezer has lower noise along one known axis. If the same drive can act on two independent probes at gains $1/\sqrt2$, they reproduce the joint readout. The broad-class comparison with independent squeezing remains open at $10^6$ and $10^7$ slots. At $10^{10}$ slots our bound favors independent projections over this fixed joint readout. Neither optical comparison establishes a Hellinger or runtime advantage on stored files.
+\guide{\study{oscillator_lab.pdf}{Optical assumptions and bounds}\sel\study{squeezed_benchmark.pdf}{Matched photon budgets}\sel\study{projection_advantage.pdf}{Random projections}}
+
+\pagehead{06}{What the evidence supports}{CONCLUSIONS AND RECORDS}
+\sub{Conditions on the density and on access}
+\textbf{An arbitrary density at fixed dimension.} The root construction is consistent under grid refinement. Its address needs $d\log_2 B$ qubits, while the full grid contains $B^d$ masses. The measurement and loading costs can erase any benefit of the compact address. No dimension-free convergence rate follows.
+
+\textbf{A detectable, high-order interaction.} A large signal relative to the discovery penalty $\log K$ can give an enormous gain over low-order fits. Classical competitors must receive the same candidate bank, order information and preprocessing. Once the direction or mask is available, these examples are easy to evaluate classically.
+
+\textbf{Local curvature.} A pilot Hessian can orient an ellipsoidal neighborhood efficiently in statistically anisotropic regions. In one synthetic peak with curvature ratio 16 to 1, a finite-shot pilot reduced pointwise mean squared error by 29.5\% relative to a spherical fit. A classical covariance fit did slightly better. This result concerns local geometry and a different loss.
+
+\textbf{A physical source.} A single, unsplittable encoding of each event and several relevant directions can favor an entangled probe. The comparison depends on the allowed probes, the noise, the resolution and the loss. A stored copy of every displacement changes the information available.
+
+\callout{\textbf{Open question.} No condition on the underlying density alone is known from these studies to guarantee lower Hellinger error and shorter elapsed time on a quantum processor. A convincing test would fix the output and data access, then charge both systems for loading, fitting, sampling, decoding and the same set of queries.}
+
+\sub{Reproducing the report}
+From a clone of \href{\repo}{zeugirdoR/QM\_npde}, run \texttt{python3 -I tools/verify\_results.py}. It recomputes headline summaries from six archives and checks the parity identity. Each study bundle contains its own evidence and instructions. The checker reads saved records. It cannot validate a physical channel, certify an analytical proof or measure hardware. The \href{\repo/tree/main/examples/three_sample}{seven-qubit example} includes OpenQASM and a decoder. The studies are exploratory. No test suite is a representative sample of all densities.
+
+\sub{Selected references}
+{\small\setlength{\parskip}{3pt}
+[1] C.\ C.\ Rodriguez (1997). \href{https://arxiv.org/abs/physics/9712041}{Cross Validated Non parametric Bayesianism by Markov Chain Monte Carlo}. The project's \study{photonic_density.pdf}{pairing study} examines the path sum proposed on page 6.
+
+[2] G.\ Brassard, P.\ H{\o}yer, M.\ Mosca and A.\ Tapp (2000). \href{https://arxiv.org/abs/quant-ph/0005055}{Quantum Amplitude Amplification and Estimation}.
+
+[3] J.\ Zander and R.\ Schnabel (2020). \href{https://arxiv.org/abs/2008.03228}{Full monitoring of phase-space trajectories with 10 dB-sub-Heisenberg imprecision}.
+
+[4] C.\ Oh et al.\ (2024). \href{https://arxiv.org/abs/2402.18809}{Entanglement-enabled advantage for learning a bosonic random displacement channel}.\par}
+\guide{\study{hessian_droplets.pdf}{Hessian experiment}\sel\href{\repo/blob/main/studies/INDEX.md}{Study index}\sel\href{\repo/blob/main/REPRODUCING.md}{Reproduction guide}\sel\href{\repo/tree/main/paper}{Report source}}
+\label{end}
+\end{document}

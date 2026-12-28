@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{array,tikz}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{accent}{HTML}{05645F}
+\definecolor{warm}{HTML}{AA4B24}
+\definecolor{pale}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Repeated Droplet interactions for density estimation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE \quad / \quad REPEATED INTERACTIONS}
+\fancyhead[R]{\small\sffamily\color{ink}22 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \quad / \quad Signal, statistical error and computational cost}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.065}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\wh}{\widehat h}
+\newcommand{\wk}{\widehat\kappa}
+\newcommand{\cz}{\mathrm{CZ}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\keybox}[1]{\par\smallskip\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{3pt}#1\vspace{3pt}\end{minipage}}\par\smallskip}
+\begin{document}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\uf}{\mathcal U}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\given}{\,|\,}
+\Sec{Repeated Droplet interactions for density estimation}
+\textbf{A two-particle sensor can keep a strong signal through arbitrarily many ideal cycles.} The useful quantity is the length of a pair of measured components. Its lower bound is 0.9636. Every run returns a sign, and the estimator reports a classical density on the entire interval.
+
+\keybox{For an unknown, repeatable collision phase at a chosen position, the optimal expected integrated error scales as $Q^{-1/2}$ with coherent reuse and $Q^{-1/3}$ with fresh single-use probes. Both methods spend $Q$ contacts with the unknown system. The gain is in sensing. A classical computer can simulate the two-particle dynamics efficiently when the phase is given.}
+
+\Sub{Three questions with different answers}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+\toprule
+\textbf{Available input} & \textbf{Output} & \textbf{What is established}\\\midrule
+Repeatable sensor & Two port densities on a continuous scan & An ideal contact-count advantage over fresh probes, pp.~2--5\\[5pt]
+Records and a known pulse program & A density prediction for a supplied context & A conditional advantage for prediction across all input distributions, p.~6\\[5pt]
+Records from a tree circuit & Fresh samples from an estimated joint law & Fewer parallel steps. A sequential classical sampler remains efficient, pp.~7--8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Sub{One test at equal contact budgets}
+The following comparison used 4,104,192 contacts per fit and 160 independent simulated fits of a single continuous profile. Shorter sequences helped when coherence decayed.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \y/\lab/\v/\col in {2.52/{Fresh, ideal}/.004371/ink,1.98/{Repeated, ideal}/.002556/accent,1.44/{Fresh, 1\% loss}/.004416/ink,.90/{Repeated, 1\% loss}/.005357/warm,.36/{Capped, 1\% loss}/.003392/accent}{
+\node[anchor=east,ink] at (4,\y){\lab};
+\fill[\col] (4.12,\y-.155) rectangle ({4.12+1250*\v},\y+.155);
+\node[anchor=west] at ({4.2+1250*\v},\y){\v};}
+\node[ink,anchor=west] at (4.12,-.21){Mean integrated absolute error, lower is better};
+\end{tikzpicture}
+\end{center}
+The sensor used up to 64 cycles per run, or 32 in the capped version. Loss here means a 1\% reduction of visibility per cycle. No hardware was run. The comparison measures neither wall-clock time nor an unrestricted advantage for a file of ordinary independent samples.
+
+\newpage
+\Sec{A noncommuting cycle with a visible signal}
+\Sub{1 \quad Define the density being measured}
+Move a pair of localized Droplets to a classical scan setting $t\in[0,1)$, with periodic endpoints. For a three-dimensional self-dual root the normalized spatial probability is $P_R(\mathbf r)=105[1-|\mathbf r|^2/R^2]_+^2/(32\pi R^3)$. A weak contact interaction on branch $11$ produces a phase
+\[
+ \theta(t)=\hbar^{-1}\int g(t,\tau)\int P_{1,t}(\mathbf r,\tau)P_{2,t}(\mathbf r,\tau)\dd^3\mathbf r\,\dd\tau .
+\]
+This uses frozen motion, restored paths and compensated one-site phases, following the \href{https://arxiv.org/pdf/quant-ph/9810087\#page=1}{controlled-collision model}. The target is the actual resolved response $h(t)=\cos\theta(t)$, including spatial averaging. We assume $\pi/3\le\theta\le2\pi/3$, a fixed positive Lipschitz bound $L$ on $h$, and a stable repeatable phase. Neither a microscopic unsmoothed density nor an arbitrary input file is supplied as a phase.
+
+In logical states $\ket{0_L}=\ket{11}$ and $\ket{1_L}=\ket{00}$ the contact is $R_z(\theta)$ up to a global phase. Here $R_j(u)=\exp(-\ii u\sigma_j/2)$. Choose the cycle
+\begin{equation}
+ W_\theta=R_x(\pi/4)R_z(\theta)R_x(\pi/4).
+\end{equation}
+The rotations and contact do not commute. A logical $x$ rotation can use a controlled NOT, a physical $x$ rotation and a second controlled NOT. These are calibrated controls. Prepare $+X$ and measure $X$ after one cycle. Its mean is $h(t)$. For uniform $t$ the observable joint density, using counting measure on the two ports, is
+\[
+ \boxed{p(b,t)=(1+b h(t))/2,\quad b=\pm1.}\qquad
+ \|\widehat p-p\|_1=\int_0^1|\wh-h|\dd t .
+\]
+Both outputs are estimated. One may encode the two ports as the two halves of a unit interval, doubling heights there. The collision encoding and pulse choices are physical assumptions.
+
+\Sub{2 \quad Measure two components after $k$ repetitions}
+Put $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$. Multiplication gives $W=(cI-\ii cX)/\sqrt2-\ii s Z$, with rotation axis $(c,0,\sqrt2s)/\sqrt{1+s^2}$ and $\cos\omega=(h-1)/2$. Prepare $+Y$ on separate runs. Measure either $Y$ or $B=(-\sqrt2 X+Z)/\sqrt3$ after $k$ cycles. Rotating the initial vector about that axis gives
+\[
+ C_k=\cos(k\omega),\qquad S_k=\beta\sin(k\omega),\qquad
+ \beta=\frac{2s+c}{\sqrt{3(1+s^2)}}.
+\]
+Since $1-\beta^2=2(s-c)^2/[3(1+s^2)]$, the minimum on this interval is $0.963611\ldots$ at $\theta=\pi/3$. Thus $\sqrt{C_k^2+S_k^2}\ge0.963611\ldots$ for every $k$. The bound concerns the pair of expectations, not either component by itself.
+
+\newpage
+\Sec{Estimate the full density without discarding runs}
+\Sub{3 \quad Find the phase at each scan position}
+At the centers of $J$ equal bins run both readouts at $k_j=2^j$ for $j=0,\ldots,D$, $K=2^D$. Use $n_j=24+8(D-j)$ shots \emph{per setting per readout}. Count every $+1$ and $-1$. Let $a_j=\operatorname{atan2}(\overline S_j,\overline C_j)$, with a double zero assigned angle zero. Start at $\widehat\omega_{-1}=2\pi/3$. Select the copy closest to the preceding estimate,
+\[
+ \widehat\omega_j=\frac{a_j+2\pi\,\mathrm{round}[(2^j\widehat\omega_{j-1}-a_j)/(2\pi)]}{2^j},
+ \qquad v=1+2\cos\widehat\omega_D .
+\]
+The first reading is coarse. Each later one resolves a finer scale while the previous one disambiguates the turns. This uses the multiscale principle of \href{https://arxiv.org/abs/1502.02677}{Kimmel, Low and Yoder}. Here the two readouts have unequal amplitudes.
+
+\Sub{4 \quad Control phase errors including incorrect turns}
+If each empirical mean is within $1/2$ of its expectation, the measured vector is within $1/\sqrt2+0.04$ of $(\cos k\omega,\sin k\omega)$. Its angular error is below $0.85$ radians. The starting estimate is within $0.33$ of the true $\omega$, and $3(0.85)<\pi$. Induction gives $|\widehat\omega_j-\omega|\le0.85/2^j$ as long as all stages through $j$ succeed.
+
+The probability of a bad stage is at most $4\exp(-n_j/8)$ by Hoeffding. If the first bad stage is $j$, each later update moves at most $\pi/2^\ell$ at level $\ell$, including the bad update. Hence the final error is at most $9/2^j$. In particular,
+\[
+ \E|\widehat\omega_D-\omega|\le 0.85/K+36\sum_{j=0}^D 2^{-j}e^{-n_j/8}=O(1/K).
+\]
+The geometric ratio after reversing the sum is $2/e<1$. The cosine map costs at most a factor two. Failed phase estimates are included in the risk.
+
+\Sub{5 \quad Apply the Droplet smoother}
+The squared radius-two root at distances $1,0,1$ gives normalized weights $(9,16,9)/34$. With circular indexing report
+\[
+ \wh_j=\clip_{[-1/2,1/2]}[(9v_{j-1}+16v_j+9v_{j+1})/34],\qquad
+ \widehat p(b,t)=(1+b\wh_j)/2.
+\]
+This is nonnegative and normalized exactly. Clipping cannot increase error, averaging is contractive and the spatial bias is at most $(1/2+18/34)L/J$. With $J\asymp K$,
+\[
+ \boxed{Q=2J\sum_{j=0}^D n_j2^j=\Theta(JK),\qquad
+ \E\|\widehat p-p\|_1=O(Q^{-1/2}).}
+\]
+Here $Q$ counts all exposures to the unknown contact. Local control overhead is constant per cycle under the stated encoding. No controlled unknown gate, inverse or selection of rare outcomes is used.
+
+\newpage
+\Sec{Why the sensing advantage is genuine}
+\Sub{6 \quad Count the same resource on both sides}
+A contact exposes a probe once to $R_z(\theta(t))$ at a classically selected setting. The fresh-probe model permits arbitrary fresh input states, ancillas, measurements and classical adaptation, but no quantum memory between contacts. The coherent model allows reuse before measuring. Neither can query a superposition of settings here. The following rates are worst-case expected $L^1$ errors over the same Lipschitz class. This is related to the \href{https://arxiv.org/abs/1812.10081}{quantum limits on function estimation of Kura and Ueda}.
+
+\Sub{7 \quad A family of indistinguishable alternatives}
+Divide the interval into $J$ cells. In each cell put a triangular tent of height $a/J$ and width $1/J$, independently signed, with $0<a\le\min(1/2,L/2)$. These are valid $h$ functions and $\theta=\arccos h$ is allowed. Changing one sign changes $\theta$ by at most $3a/J$ and only in that cell. An estimator gives a sign decoder by choosing the closer tent on each cell. Each wrong sign costs at least $a/(2J^2)$ integrated error.
+
+For two laws differing at cell $i$, let $N_i$ count the visits there. For a fresh contact with phase difference $\Delta$, the overlap of the two pure output states has magnitude at least $\cos(|\Delta|/2)$, by their two relative eigenphases. Purification covers mixed probes. No measurement reduces the classical square-root affinity below this overlap. Thus the loss of affinity per visit is at most $\Delta^2/8$.
+
+\Sub{8 \quad Allow adaptive measurements}
+For transcript laws $P,P'$ and conditional next-step laws $K,K'$, write $F(P,P')=\int\sqrt{\dd P\dd P'}$. The additional loss at a step is $\int\sqrt{\dd P\dd P'}[1-F(K,K')]$. Bound the weight by $(\dd P+\dd P')/2$ and add the losses. The total is at most $9a^2(\E_P N_i+\E_{P'}N_i)/(16J^2)$. Since $\TV\le\sqrt{2(1-F)}$, averaging over signs and the changed cell gives average $\TV=O(a\sqrt{Q/J^3})$.
+
+For coherent protocols replace the differing calls one at a time. The trace distance added by one differing phase gate is at most $|\Delta|/2$, even with a reference system. Each hybrid uses the same original prefix up to that call. Its bound is weighted by the probability that the classical setting lies in cell $i$. Contractivity of the remaining operations and $\sum_i\E N_i=Q$ give average $\TV=O(a Q/J^2)$.
+
+Take $J$ a sufficiently large multiple of $Q^{1/3}$ or $Q^{1/2}$ respectively. Average testing error is bounded below by a constant, so a constant fraction of the signs are missed. Fresh probes attain their bound by averaging $X$ at bin centers. Page 3 proves the coherent upper bound.
+\[
+ \boxed{\R_{\rm fresh}(Q)=\Theta(Q^{-1/3}),\qquad
+ \R_{\rm coherent}(Q)=\Theta(Q^{-1/2}).}
+\]
+This compares different physical access to a signal. It excludes no instrument, including a wave interferometer, capable of the same coherent accumulation.
+
+\newpage
+\Sec{Where a finite sensor wins or loses}
+\Sub{9 \quad Reproduce the comparison}
+The supplied NumPy script checks the two-atom wavefunction independently of the rotation formula. Across 81 phases and 10 repetition counts up to $k=256$, the largest discrepancy including normalization was below $8.2\times10^{-14}$. For the risk experiment use
+\[
+ h(t)=.26\sin(2\pi t)+.14\cos(6\pi t)
+ +.08\big[4|\{5t\}-.5|-1\big],
+\]
+where braces denote fractional part. Set $J=8K$. Each error averages 160 independent simulated fits. Integrated error uses 64 midpoint subdivisions per bin. The fresh method uses $X$ readout with the same smoothing and clipping. It receives a favorable choice of bin count, selected using the known truth on 48 independent pilot trials per candidate power of two. Pilot runs are separate from the reported budget. This gives the baseline a tuning advantage and does not guarantee finite-sample optimality.
+
+\begin{center}\small
+\begin{tabular}{@{}rr rr rrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Ideal controls}&\multicolumn{3}{c}{1\% visibility loss per cycle}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-7}
+$K$&Contacts $Q$&Fresh&Repeated&Fresh&Repeated&Capped\\\midrule
+2 & 2,560 & .057317 & .080546 & .057802 & .082715 & .085524\\
+8 & 57,344 & .018536 & .020942 & .018553 & .022416 & .023174\\
+16 & 243,712 & .011899 & .010257 & .011891 & .012268 & .012279\\
+32 & 1,007,616 & .007082 & .005151 & .007189 & .007335 & .007351\\
+64 & 4,104,192 & .004371 & .002556 & .004416 & .005357 & .003392\\
+128 & 16,580,608 & .002867 & .001286 & .002880 & .005818 & .001987\\
+512 & 267,517,952 & .001092 & .000321 & .001103 & .007077 & .000761\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $K=64$ the five standard errors in column order were $0.0000164$, $0.0000079$, $0.0000174$, $0.0000215$ and $0.0000118$. Simulated binomial counts retain every outcome. No device was timed.
+
+\Sub{10 \quad What the loss test changes}
+Both quadratures are multiplied by $.99^k$, exactly as for independent depolarization of the logical spin after each cycle. This assumes ideal preparation and no systematic phase bias. The fresh estimator divides by the known single-cycle visibility. The capped variant uses $K_c=\min(32,K)$ and approximately $8K_c(K/K_c)^{2/3}$ bins. It spends the extra budget mainly at $K_c$ and uses its own initial estimate to correct the small $\beta$ distortion. The script specifies the allocation down to individual contacts.
+
+A fixed cap limits the phase information available per contact. Repeating blocks of bounded length yields the fresh-probe exponent for asymptotically high precision, with a potentially better constant. Operationally, measure visibility against $k$ and compare the methods at matched total wall time, including controls and resets. The $Q^{-1/2}$ result requires growing usable coherence.
+
+\keybox{\textbf{A laboratory check.} Hold the phase at $\pi/2$. Then $\omega=2\pi/3$ and $\beta=1$. For $k=1,2,4,8,\ldots$ the two predicted means are $-1/2$ and alternating $+\sqrt3/2,-\sqrt3/2$. Record both signs at every setting. The measured vector length estimates the visibility directly. A falling length sets the repetition limit before testing density error on a blinded spatial profile.}
+
+\newpage
+\begingroup
+\setlength{\parskip}{3pt}
+\Sec{What if the observations are already on disk?}
+\Sub{11 \quad A conditional density that can be learned from records}
+Now the unknown curve is learned only from independent classical records. A supplied $m$-bit context $c$ drives a known polynomial-size sequence of pair collisions, single-site phases and noncommuting rotations. Its single output $A\in\{-1,1\}$ has mean $s_c=\bra{0}C_c^\dagger Z C_c\ket0$. Assume $|s_c|\ge2/3$ on allowed contexts. This is a design condition satisfied by amplified decision circuits. Arbitrary deep circuits can lose the signal.
+
+For any unknown distribution $\mu$ on contexts take
+\[
+ p_c(b,t)=(1+b s_c h(t))/2,\quad |h|\le1/2,\quad
+ \kappa=\E_\mu s_c^2\ge4/9 .
+\]
+A record contains $c,b,t$. At each training context draw two independent circuit outputs $A_i,A_i'$ independently of the mark and scan setting. Then $\E[b_i A_i\mid t_i]=\kappa h(t_i)$ and $\E[A_iA_i']=\kappa$. With $D$ now denoting the three-bin smoother on page 3, use
+\[
+ r_j=\frac{J}{N}\sum_i b_i A_i\one_{t_i\in I_j},\qquad
+ \wh=\clip_{[-1/2,1/2]}\left(\frac{Dr}{\max(4/9,N^{-1}\sum_i A_iA_i')}\right).
+\]
+Bin noise has expected integrated size at most $\sqrt{J/N}$ before division. The denominator error has expectation at most $1/\sqrt N$. Thus the mean conditional $L^1$ error is at most $(9/4)\sqrt{J/N}+9/(8\sqrt N)+2L/J$. For a requested context draw uniform $t$, run the circuit once, then draw $b$ with mean $A\wh(t)$. This gives the fitted conditional density exactly. The measured port and coordinate can be encoded as one continuous response in two half-intervals.
+
+\Sub{12 \quad A computational separation with an explicit assumption}
+Assume $\mathrm{BQP}\not\subseteq\mathrm{P/poly}$, meaning some efficient bounded-error quantum decision cannot be computed by polynomial-size classical circuits even with advice. Implement such a decision with \href{https://arxiv.org/abs/quant-ph/9906054}{universal gates} and amplify until $s_c$ has the correct sign and magnitude at least $2/3$. The input is a product state. Choose $h(t)=2t(1-t)$. The observed mark mean is then $s_c/3$.
+
+Suppose an efficient classical conditional sampler attained expected $L^1$ error $.01$ for \emph{every} $\mu$. Guess the decision from a majority of 1,000 generated marks. The fraction of contexts and fits with error over $1/9$ is at most $.09$. On the others the predicted mean has correct sign and magnitude at least $1/9$. Hoeffding gives total error below $.10$.
+
+Fix a good finite training set and coins for each $\mu$. Finite minimax gives a mixture of polynomial-size circuits with error at most $.10$ on each input. A majority of $O(m)$ such circuits works on all $2^m$ inputs by a union bound, a contradiction. This adapts the \href{https://arxiv.org/pdf/2405.02027\#page=4}{distribution-free approach of Molteni et al.} The claim concerns prediction at a supplied context. The hardness can reside in executing the known circuit, even with $h$ given. It does not establish a speedup for a fixed input distribution.
+
+\newpage
+\endgroup
+\Sec{A joint density with a provable sampling-depth gap}
+\Sub{13 \quad Embed the learned curve in a local interference pattern}
+This separate example uses ordinary training records. Its advantage concerns the parallel depth of generating a new observation. Take a bounded-degree tree with $n$ vertices and one root. Each observation consists of a continuous $t$ and three bit strings $x,y,w$ of lengths $n,n,n-1$. Let $p_0$ give $t$ the uniform law, $x$ independent bits with probability $1/4$ of one, and $y,w$ independent fair bits. Recover $z$ by fixing its root to zero and propagating $w_{ij}=z_i\oplus z_j$. Write $|x|$ for its Hamming weight. Define
+\[
+ S(x,y,w)=\begin{cases}(-1)^{|y|+x\cdot z+|x|/2},& |x|\text{ even},\\
+ 0,& |x|\text{ odd},\end{cases}
+ \qquad p_h=p_0(1+S h(t)).
+\]
+Take $1/4\le h\le1/2$ with Lipschitz bound $L$. Fair $y$ under $p_0$ implies normalization. Under $p_h$,
+\[
+ \E[S\mid t]=p_e h(t),\qquad \E[S^2\mid t]=p_e=(1+2^{-n})/2 .
+\]
+Thus the mean is at least $1/8$ even as $n$ grows. Estimate $h$ by the smoothed histogram of $S$ divided by $p_e$, scaled by $J/N$, then clip to the allowed interval. Zero scores remain in the denominator. Expected joint $L^1$ error is at most $p_e[\sqrt{J/(Np_e)}+2L/J]$. The factor $p_e$ follows by integrating $|S|$ against the reference law.
+
+\Sub{14 \quad Generate the law using local collision phases}
+Initialize $n$ qubits $X$ in $(\sqrt3\ket0+\ket1)/2$ each, $n$ qubits $Z$ in $\ket+$ each, and $n-1$ edge qubits in $\ket0$. Use two controlled NOT gates per edge to record its endpoint XOR. Each controlled NOT can be implemented by a collision between target Hadamards. Apply the phase $i^{x_j z_j}$ at each site by a quarter-turn contact. On the root apply $\mathrm{diag}(1,e^{\ii\xi\arccos\wh(t)})$ for a fresh fair sign $\xi$. Finally apply Hadamards on $Z$ and measure them as $Y$, together with $X,W$.
+
+Each $w$ has exactly two compatible paths $z$ and $\bar z$. Their relative phase contributes the interference term
+\[
+ (-1)^{|y|+x\cdot z}\cos(\pi |x|/2+\xi\arccos\wh(t)).
+\]
+Averaging the two equally used settings gives precisely $S\wh(t)$. This yields the fitted continuous joint law with $3n-1$ active qubits and $3n-2$ pair gates, plus local controls. At fixed accuracy there are a fixed number of bins in $t$. Pick a bin before the circuit and add uniform jitter within it. On bounded-degree trees disjoint gates can be scheduled in a constant number of layers. No outcome, odd or even, is discarded. Both generators may append independent continuous jitter to the time bin. The classical bit outputs use independent random bits, without access to an additional shared continuous random seed.
+
+\newpage
+\Sec{What is hard to reproduce classically?}
+\Sub{15 \quad Compare the generated law, with training already complete}
+The tree construction on page 7 is a modulation of the distribution in \href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/LIPIcs.ITCS.2026.73/LIPIcs.ITCS.2026.73.pdf\#page=7}{Grier et al., ITCS 2026, Corollary 11}. Use a square grid of $n$ vertices with all vertical edges and only the top row of horizontal edges. It is a tree of degree at most three. Its sum of path lengths from a top corner is $O(n^{3/2})$, meeting the theorem's condition for each fixed locality and all sufficiently large squares.
+
+At $h=1$ the discrete marginal is exactly the paper's distribution. On even $|x|$ it fixes one parity of $y$ and on odd $|x|$ it gives uniform $y$. The cited theorem puts this law at least $.24$ in total variation from every classical generator in which each output bit depends on at most $d$ independent random bits, for fixed $d$. Biased independent bits are allowed. The size threshold involves a tower of powers of two, so this result gives no practical crossover size.
+
+Let $\bar h=\int_0^1 h(t)\dd t$. The total variation change in the discrete marginal from $h=1$ is $p_e(1-\bar h)/2$. By projecting a proposed joint sampler to these bits and applying the triangle inequality, its joint total variation error is at least
+\[
+ \boxed{.24-\tfrac12 p_e(1-\bar h)\ \ge\ .0525-.1875\,2^{-n}.}
+\]
+This bound applies after fixing the learned model, even with unlimited training. Constant-depth bounded-fan-in classical gates driven by independent bits have bounded $d$. Correlated free randomness is excluded. The quantum sampler can drive its fitting error below this gap with $N$ independent of $n$ for a fixed $L$ and error goal.
+
+\Sub{16 \quad Two crucial controls}
+\textbf{Sequential classical sampling.} Draw $x,z$ independently as above and compute $w$. Choose $y$ uniformly for odd $|x|$. For even $|x|$, set its parity to the required value with probability $(1+\wh(t))/2$ and to the opposite otherwise. Fill all but one bit fairly and set the final bit by parity. This is $O(n)$ work. Computing the training score likewise requires processing a whole record. The advantage is in fresh-sample circuit depth only.
+
+\textbf{Noise.} Independent flips of the measured $Y$ bits at rate $e$ multiply the parity signal by $(1-2e)^n$. A constant ideal signal is no guarantee of noise tolerance.
+
+\Sub{17 \quad Reproduction and scope}
+Run \texttt{python3 repeated\_droplets.py} with NumPy. Explicit amplitudes on two- through five-vertex paths agree with the tree law, normalization and signal within $2.3\times10^{-16}$. The conditional model test with four contexts and $\kappa=.736$ gave mean $L^1$ errors $.0820$, $.0428$ and $.0223$ at $512$, $4{,}096$ and $32{,}768$ records, respectively, over 120 fits. These checks verify the estimators. The complexity claims rest on the arguments and assumptions above.
+
+\end{document}

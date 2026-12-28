@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{array,tikz}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{17394E}
+\definecolor{accent}{HTML}{05645F}
+\definecolor{warm}{HTML}{AA4B24}
+\definecolor{pale}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Interacting Droplets and density estimation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}DROPLET INFERENCE \quad / \quad INTERACTIONS}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research note \quad / \quad Statistical accuracy and quantum queries}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.065}
+\newcommand{\Sec}[1]{\par{\LARGE\sffamily\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\Sub}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\wh}{\widehat h}
+\newcommand{\wk}{\widehat\kappa}
+\newcommand{\cz}{\mathrm{CZ}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\keybox}[1]{\par\smallskip\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{3pt}#1\vspace{3pt}\end{minipage}}\par\smallskip}
+\begin{document}
+\Sec{Interacting Droplets and density estimation}
+\textbf{When can the measured density resist classical simulation?}
+A direct interaction among observations gives an adaptive smoother with an exact linear-time classical implementation. A second design couples paths through a controlled phase. For a structured family with coherent access to phase masks, we can prove a quantum query advantage for both learning a curve and generating a fresh observation. Every quantum run contributes.
+
+\Sub{What changes between the two experiments?}
+\begin{center}\small
+\begin{tabular}{@{}p{.20\linewidth}p{.35\linewidth}p{.37\linewidth}@{}}
+\toprule
+&\textbf{Interactions among records}&\textbf{Interactions between paths}\\
+\midrule
+Input & Ordinary independent records & Records and two queryable masks per context\\[3pt]
+Output & All $K$ fitted bin masses & A fitted curve and a sampler for the joint density\\[3pt]
+Classical cost & $O(N+K)$ arithmetic operations & $\Omega(M^{1/4})$ entry queries in the worst case at fixed error\\[3pt]
+Quantum cost & A circuit can reproduce the filter & At most $4N$ coherent mask calls to fit and two per fresh draw\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $M=2^m$ is the number of mask entries per context and also the number of contexts. The separation holds for $N$ polynomial in the address length $m$, with a sufficiently large sample for the requested accuracy. A query counts one mask access. It ignores memory construction and physical gate times.
+
+\Sub{Where the advantage ends}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\fill[accent] (.25,2.45) rectangle (.57,2.67);
+\node[anchor=west] at (.68,2.55){Quantum fit};
+\fill[warm] (4.25,2.45) rectangle (4.57,2.67);
+\node[anchor=west] at (4.68,2.55){Classical fit with cached masks};
+\foreach \y/\n/\a/\b in {1.67/{4,096}/.08605/.12374,.56/{32,768}/.04597/.03005}{
+\node[anchor=east,ink] at (1.98,\y){$N=\n$};
+\fill[accent] (2.26,\y+.035) rectangle ({2.26+63*\a},\y+.36);
+\fill[warm] (2.26,\y-.36) rectangle ({2.26+63*\b},\y-.035);
+\node[anchor=west] at ({2.32+63*\a},\y+.197){\a};
+\node[anchor=west] at ({2.32+63*\b},\y-.197){\b};
+}
+\end{tikzpicture}
+\end{center}
+{\small Mean integrated absolute error in the learned curve at $M=256$ over 240 simulated datasets. Both methods have a budget of $4N$ mask accesses. At 32,768 observations a classical machine can read both masks in every context. Page 8 gives the controls and the uncertainty.}
+
+\keybox{\textbf{Interpretation.} The separation needs coherent access to a large structured source. A classical file containing all the masks is expensive to load and efficient to process once read. This analysis gives no general hardware speedup for ordinary density estimation.}
+
+\newpage
+\Sec{An interaction among the observed Droplets}
+\Sub{1 \quad Derive the two-site transition}
+With unit prior and quadratic discrepancy the self-dual root minimizes $2[(u-1)^2+\beta d^2u/2]$ over $u\ge0$. It is $a_R(d)=[1-d^2/R^2]_+$, where $R=2/\sqrt\beta$. At radius two the normalized amplitudes at distances zero and one are $a=4/5$ and $b=3/5$. Use the rotation
+\[
+ R_0=\begin{pmatrix}a&-b\\ b&a\end{pmatrix},\qquad c=2a^2b^2=0.4608.
+\]
+Divide a circle into an even number $K\ge4$ of bins. Choose uniformly between the two nearest-neighbor perfect matchings. For each bond with $r$ observations, initialize one qubit per observation to $R_0|0\rangle$. Multiply a path $v\in\{0,1\}^r$ by
+$\exp(i\theta\sum_{i<j}v_i v_j)$.
+Undo the rotations and move each record to its partner bin when its bit reads one. All bits count. For two records the post-phase coefficient matrix has determinant $a^2b^2(e^{i\theta}-1)$, which proves entanglement for nontrivial phase.
+
+\Sub{2 \quad Eliminate the unobserved paths exactly}
+For one bit, the off-diagonal entry of its reduced state is $ab(a^2+b^2e^{i\theta})^{r-1}$ up to conjugation. Terms involving two spectator bits cancel, and each remaining spectator contributes the same factor. Undoing the rotation gives the switch probability
+\[
+ s(r)=c\left[1-\operatorname{Re}(a^2+b^2e^{i\theta})^{r-1}\right],\quad r\ge1,\qquad s(0)=0.
+\]
+With counts $n_j$, frequencies $p_j=n_j/N$ and $s_j=s(n_j+n_{j+1})$, averaging the two matchings gives the complete fitted mass vector
+\begin{equation}
+ \boxed{q_j=p_j+\tfrac12[s_{j-1}(p_{j-1}-p_j)+s_j(p_{j+1}-p_j)].}
+\end{equation}
+This map preserves positivity and total mass. With two observations and $\theta=\pi$, the switch probability is $0.331776$. Removing the interaction gives zero, while fully dephasing before readout gives $0.4608$.
+\Sub{3 \quad Compare costs and statistical error}
+An array of powers through $N$ gives (1) in $O(N+K)$ time. For any fixed data, its matrix $T_p$ is doubly stochastic. For true masses $p^*$, split $T_pp-p^* =T_p(p-p^*)+(T_pp^*-p^*)$. Contraction, the one-bin range of motion and histogram bias give $\E\|Kq-f\|_1\le\sqrt{K/N}+2L/K$ for a periodic $L$-Lipschitz density, interpreting $Kq$ as bin heights.
+
+For fixed $\rho=|a^2+b^2e^{i\theta}|<1$, replacing all $s_j$ by $c$ changes the vector in $\ell^1$ by at most $cK/[N(1-\rho)]$, since $r\rho^{r-1}\le1/(1-\rho)$. At $K\asymp N^{1/3}$ this correction is smaller in order than ordinary statistical error. Changing $\theta$ with $N$ still leaves (1) efficient.
+
+\newpage
+\Sec{A contact interaction that mixes the paths}
+\Sub{4 \quad Specify the extra physical resource}
+Take an even number $m$ of two-path systems and let $M=2^m$. Each symmetric split uses two equally distant points inside the Droplet, giving equal root amplitudes after normalization. Choose a Hadamard splitter $H$ and a phase $-1$ when both members of a pair occupy their contact branches. The two-path labels can belong to distinct Droplets. These optical controls and the following masks are engineering choices. Ignorance minimization fixes only the initial relative magnitudes.
+
+In each context $z\in\{1,\ldots,M\}$, two masks give signs $F_z(x),G_z(x)$ at $m$-bit addresses $x$. A classical call reads one sign. A coherent call applies the corresponding reversible bit lookup in superposition, including phase kickback. The training data themselves are ordinary samples. We require no quantum access to the training file.
+\[
+ U=H^{\otimes m}\left(\prod_{j=1}^{m/2}\cz_{2j-1,2j}\right)H^{\otimes m},
+ \qquad \cz=\operatorname{diag}(1,1,1,-1).
+\]
+For a single pair the normalized transform of $(1,1,1,-1)$ is the same vector. Expanding each pair gives, with $d=x\oplus y$,
+\[
+ U_{yx}=\frac{(-1)^{\sum_j d_{2j-1}d_{2j}}}{\sqrt M}.
+\]
+Each element has identical magnitude. The phase couples the two paths within each pair and cannot be written as a product of one-bit phases.
+
+\Sub{5 \quad Recover a signed contrast without selecting a rare port}
+Write $|F_z\rangle=M^{-1/2}\sum_xF_z(x)|x\rangle$ and similarly for $G_z$. Split an ancilla into two arms, prepare the two masked states, and apply $U$ on the first arm. Interfering the arms yields
+\begin{align*}
+ |\Psi_z\rangle&=\frac{|0\rangle U|F_z\rangle+|1\rangle|G_z\rangle}{\sqrt2},\\
+ s_z&=\E[A\mid z]=\frac{G_z^\top U F_z}{M},
+ \qquad \Prb(A=\pm1\mid z)=\frac{1\pm s_z}{2}.
+\end{align*}
+The measured bit $A$ is the ancilla in the $X$ basis. Each run costs at most two controlled mask calls and $O(m)$ other elementary gates with standard controls. Both ports supply an observation. A single output bit suffices.
+
+\keybox{\textbf{Interaction-off control.} With all contact phases removed, $U=I$. Taking one uniform address $x$ and returning $F_z(x)G_z(x)$ reproduces the entire bit law classically with two reads. For $m=2$ and $F=G=(1,1,1,-1)$, the measured contrast changes from $1$ to $1/2$ when the contacts are turned on.}
+The contrast is a form of \href{https://arxiv.org/pdf/1411.5729\#page=3}{Forrelation}. Fixed signs and permutations convert this flat transform to a Walsh transform. The next step connects the contrast to an unknown density.
+
+\newpage
+\Sec{Fit an unknown density using both ports}
+\Sub{6 \quad A continuous density with a shared unknown shape}
+Use uniform measure on contexts $z$, fair marks $b\in\{-1,1\}$ and uniform $t\in[0,1)$. Take any periodic $L$-Lipschitz function $h$ with $|h|\le1/2$ and assume
+\begin{equation}
+ f(z,b,t)=1+b\,s_z h(t),\qquad
+ \kappa=M^{-1}\sum_z s_z^2\ge1/4 .
+\end{equation}
+The contrast is available only via the masks. The positive lower bound on $\kappa$ ensures that the shape is observable. Both $Z$ and $T$ are uniform and independent. The mark has conditional mean $s_z h(t)$. Summing over its two values verifies normalization and $1/2\le f\le3/2$.
+
+For a scalar density, divide $[0,1)$ into $2M$ equal cells indexed by $(z,b)$, and let $t$ be the fractional coordinate within a cell. Formula (2) is then the ordinary density with respect to Lebesgue measure. If $h(0)=h(1)=0$ it is continuous across cells. Its global Lipschitz bound can grow as $2ML$. The nonparametric unknown is the entire function $h$, shared across the cells.
+
+\Sub{7 \quad Recover the curve from the observations}
+For each independent record $(Z_i,B_i,T_i)$ run two independent trials $A_i,A_i'$ at its context. Their noises are independent of the recorded mark given the context. Then
+\[
+ \E[B_i A_i\mid T_i=t]=\kappa h(t),\qquad \E[A_iA_i']=\kappa .
+\]
+Use $J\ge3$ equal bins $I_j$ for $t$. The radius-two squared Droplet on offsets $-1,0,1$ gives the normalized convolution $D$ with weights $(9,16,9)/34$, acting periodically. Define
+\[
+ r_j=\frac{J}{N}\sum_{i=1}^N B_iA_i\one_{T_i\in I_j},\quad
+ \wk=\max\left(\frac14,\frac1N\sum_i A_iA_i'\right),\quad
+ \wh_j=\clip_{[-1/2,1/2]}\frac{(Dr)_j}{\wk}.
+\]
+The answer is a classical $J$-value shape and a generator for $\widehat f=1+b s_z\wh(t)$. To generate a sample choose $z,t$ uniformly, obtain one fresh $A$, then draw $b$ with probability $(1+bA\wh(t))/2$. Marginalizing $A$ gives exactly the fitted law. No rejection is used.
+
+\Sub{8 \quad Accuracy of the whole distribution}
+Let $\Pi_J h$ denote bin averages. Each summand before scaling in $r_j$ has second moment $1/J$. Hence $\E\|r-\kappa\Pi_J h\|_1\le\sqrt{J/N}$ using bin heights, and $\E|\wk-\kappa|\le N^{-1/2}$. The convolution contracts $L^1$, while $\|D\Pi_Jh-h\|_1\le(1+18/34)L/J$. Splitting the numerator and normalization errors, using $\wk\ge1/4$ and $\|D\Pi_Jh\|_\infty\le1/2$, gives
+\begin{equation}
+ \boxed{\E\|\widehat f-f\|_1\le\E\|\wh-h\|_1\le
+ 4\sqrt{J/N}+2/\sqrt N+{26L}/{(17J)}.}
+\end{equation}
+At fixed $L$, $J\asymp N^{1/3}$ gives $O(N^{-1/3})$ risk, independent of $M$. Explicitly printing every context would require at least $M$ outputs.
+
+\newpage
+\Sec{Why classical queries reveal little}
+\Sub{9 \quad Construct a distribution over difficult masks}
+This is a worst-case lower bound proved by averaging over random inputs. It uses the Gaussian sign construction behind \href{https://arxiv.org/pdf/0910.4698\#page=24}{Aaronson's Theorem 19}. We give the argument for the contact circuit explicitly. In every context independently draw a standard normal vector $R\in\mathbb R^M$ and a fair sign $\sigma$. Set
+\[
+ F=\sign R,\qquad G=\sigma\sign(UR),\qquad
+ S=\sigma s=\frac{\sign(UR)^\top U\sign R}{M}.
+\]
+Only entries of $F,G$ are available to the algorithms. Neither $R$ nor $\sigma$ is supplied. The two normal variables $R_x,(UR)_y$ have correlation $U_{yx}$. For standard normal projections along axes making angle $\alpha$, the random signs disagree with probability $\alpha/\pi$ by rotational symmetry. Consequently
+\[
+ \lambda=\E S=\frac2{\pi M}\sum_{x,y} U_{yx}\arcsin U_{yx}
+ =\frac{2\sqrt M}{\pi}\arcsin(M^{-1/2})\ge \frac2\pi.
+\]
+In particular $\E s^2\ge4/\pi^2$. Since the $M$ squared contrasts are independent and bounded by one, Hoeffding's inequality gives
+\[
+ \Prb(\kappa<1/4)\le \Delta_M:=\exp\{-2M(4/\pi^2-1/4)^2\}.
+\]
+All subsequent averaging uses the independent prior, with this failure probability charged explicitly. No physical filtering of masks or data is needed.
+
+\Sub{10 \quad Bound the information in any adaptive record}
+Suppose a classical algorithm reveals $a$ distinct $F$ entries and $d$ distinct $G$ entries at one context, $k=a+d$. Given $\sigma$, their underlying Gaussian coordinates have covariance
+\[
+ \Gamma_\sigma=\begin{pmatrix}I&\sigma V^\top\\ \sigma V&I\end{pmatrix},
+ \qquad \|V\|\le\|V\|_F=\sqrt{ad/M}\le \delta:=\frac{k}{2\sqrt M}.
+\]
+Here $V$ is the corresponding submatrix of $U$. For $k\le\sqrt M$, every eigenvalue is between $1-\delta$ and $1+\delta$. Bounding the determinant and the quadratic form in the normal density, then integrating over the specified orthant, puts its probability between
+\[
+ 2^{-k}e^{-k\operatorname{atanh}\delta}
+ \quad\text{and}\quad 2^{-k}e^{k\operatorname{atanh}\delta}.
+\]
+With equal prior odds, the absolute posterior mean of $\sigma$ from these signs alone is at most
+\begin{equation}
+ \tanh(k\operatorname{atanh}\delta)\le k^2/\sqrt M .
+\end{equation}
+For larger $k$ the last bound is trivial. Fixing an algorithm's coins and complete transcript fixes the requested indices. The likelihood of that transcript is the probability of the specified replies. Adaptive selection incurs no extra factor. This argument will apply even when the algorithm chooses which new context to emit.
+
+\newpage
+\Sec{A lower bound on the fitted generator}
+\Sub{11 \quad Test a useful feature of a new observation}
+Let a classical method receive $N$ independent records and make at most $q$ mask queries in total, including training, preprocessing and one new draw. Let $R_*$ be its worst-case expected $L^1$ error for the fitted law on instances satisfying (2). The risk refers to the law conditional on the fitted model, averaged over training and fitting randomness. A discrete implementation can draw uniform within-cell coordinates separately.
+
+For the lower bound give the learner even the curve $h_0(t)=2t(1-t)$, whose integral is $1/3$. Write $\mathcal Z$ for the contexts seen in the training set. Consider the bounded test on the generated observation
+\[
+ T(z,b,t)=\sigma_z b\,\one_{z\notin\mathcal Z}.
+\]
+The hidden signs are used only in the proof. The test prevents a sampler from succeeding by repeating observed contexts. For a genuine new observation the prior-averaged score is
+\[
+ \E T_{\rm true}=\frac{\lambda}{3}(1-1/M)^N.
+\]
+Indeed an independent uniform context has the displayed probability of being new, and the expected signed mark there is $\lambda\int h_0$.
+
+\Sub{12 \quad Allow the algorithm to choose its own output}
+After fixing a complete classical transcript, the returned context and mark are fixed. If the context is old the score is zero. Otherwise the training likelihood contains no term from that context, since the marginal on $z$ is uniform. Independence across contexts and (4) then give $|\E T_{\rm classical}|\le q^2/\sqrt M$. This also covers an adaptive search for an unusually easy context.
+
+A bounded test changes by at most the $L^1$ error. On the exceptional masks with $\kappa<1/4$ allow a loss of two. Therefore
+\begin{equation}
+ \boxed{R_*\ \ge\ \frac{2}{3\pi}(1-1/M)^N-\frac{q^2}{\sqrt M}-2\Delta_M.}
+\end{equation}
+For $N=\operatorname{poly}(m)$ and $M=2^m$, achieving $R_*\le0.05$ requires $q=\Omega(M^{1/4})=\Omega(2^{m/4})$ classical entry queries. This is a query lower bound for approximate sampling at fixed statistical accuracy. It uses neither exact amplitude computation nor any conjecture about generic quantum circuits.
+
+\Sub{13 \quad An evaluator would also suffice}
+Given approximate heights $g_+,g_-$ at a uniform $(z,t)$, use the clipped half-difference $(g_+-g_-)/2$ as the mean of a new mark. Its expected absolute error is bounded by the mean absolute error of the two heights. Hence a classical compact evaluator achieving the same $L^1$ target could also generate a sample using two evaluations. The next page shows that learning the shared curve itself can be hard even when no generator is requested.
+
+\newpage
+\Sec{The unknown curve can itself be hard to learn}
+\Sub{14 \quad Remove any requirement to generate hard samples}
+Suppose the only output is a classical curve $\wh$ approximating $h$. Compare two experiments with $h=\eta h_0$ and $\eta=\pm1$, using the same mask prior. Recovering $h$ with expected $L^1$ error $0.05$ on every promised instance determines $\eta$ from the sign of $\int\wh$ with error at most $0.15+\Delta_M$, since a wrong sign costs at least $1/3$. We show that a classical algorithm with too few queries cannot distinguish these experiments.
+
+\Sub{15 \quad Approximate the training law with controlled error}
+Let $S_\tau$ replace each sign in $S$ by $c_\tau(x)=\clip_{[-1,1]}(x/\tau)$. Since $\Prb(|R_i|\le\tau)\le\tau$, the expected squared change of either sign vector is at most $M\tau$. Cauchy--Schwarz and orthogonality give $\E|S-S_\tau|\le2\sqrt\tau$. The smoothed scalar is $2/(\tau\sqrt M)$-Lipschitz in $R$.
+
+For completeness, let $R'$ be an independent copy. The path $R\cos u+R'\sin u$, $0\le u\le\pi/2$, has an independent standard normal velocity at each point. For a $D$-Lipschitz function the expected absolute directional derivative along the path is at most $D\sqrt{2/\pi}$. Integrating bounds its mean absolute deviation by $2D$. With $\tau=M^{-1/3}$ this gives
+\[
+ \E|S-\lambda|\le4\sqrt\tau+4/(\tau\sqrt M)=8 M^{-1/6}.
+\]
+For the proof alone, give each training mark mean $\eta\sigma_z\lambda h_0(t)$ in place of $\eta s_z h_0(t)$. The joint law of masks and training data changes by at most $4NM^{-1/6}$ in total variation, by coupling the marks. All subsequent queries and processing preserve this bound.
+
+\Sub{16 \quad Compare the complete classical transcripts}
+The probability of a repeated training context is at most $N(N-1)/(2M)$. On distinct contexts, compare either modified experiment with a reference law that uses independent fair training marks and the same masks. For fixed records, coins and adaptive replies, the likelihood ratio is
+\[
+ \prod_{i=1}^N\left(1+\eta B_i\lambda h_0(T_i)\mu_{Z_i}\right),
+ \quad \mu_z=\E_{\rm ref}[\sigma_z\mid\text{revealed mask signs}].
+\]
+The product follows from independence under the reference law. By (4) the sum of the absolute perturbations is at most $\sum_z k_z^2/(2\sqrt M)\le q^2/(2\sqrt M)$, where $k_z$ counts distinct queries at $z$. For $q=o(M^{1/4})$ the ratio is uniformly $1+o(1)$. If $N$ grows polynomially in $m$, both corrections above vanish too. The two transcript laws thus have vanishing total variation. Equal-prior error tends to $1/2$, contradicting the required recovery of $\eta$.
+
+\newpage
+\Sec{Numerical checks and an experimental test}
+\Sub{17 \quad Verify the circuit before drawing conclusions}
+Run \texttt{python3 interacting\_droplets.py} with NumPy. The script checks the record interaction against direct state vectors for one through eight records at four angles. The largest probability discrepancy was $3.11\times10^{-15}$. For $M=4,16,64,256$ it checks the contact transform against the explicit path matrix and sums the probabilities of both ancilla ports.
+
+Across 4,096 independent mask pairs at $M=1,024$, the mean signed contrast was $0.63653$ with standard error $0.00021$ versus the prediction $0.63672$. This statistic tests the path sum. It cannot establish a complexity lower bound by itself.
+
+\Sub{18 \quad Learn a continuous shape and check two classical controls}
+We used one fixed set of $M=256$ contexts with $\kappa=0.40714$ and $h(t)=2t(1-t)$. Each row averages 240 independent training sets. The first three errors are for $h$. The final column is the error of the full quantum fitted density, $M^{-1}\sum_z|s_z|\,\|\wh-h\|_1$. Integration used 256 midpoints per bin.
+\begin{center}\small
+\begin{tabular}{@{}rr rrr r@{}}
+\toprule
+$N$ & $J$ & Quantum & Random pairs & Cached masks & Joint quantum\\
+\midrule
+64 & 8 & .27477 & .41033 & .33333 & .17516\\
+512 & 16 & .15974 & .42929 & .31676 & .10183\\
+4,096 & 32 & .08605 & .39713 & .12374 & .05485\\
+32,768 & 64 & .04597 & .35172 & .03005 & .02930\\
+\bottomrule
+\end{tabular}
+\end{center}
+The random-pair control uses the same fit with two unbiased scores $MU_{yx}F_z(x)G_z(y)$ from independent uniform address pairs. Each score has second moment $M$. The cache reads both masks in full for the most frequent contexts affordable with $4N$ entry reads. It estimates the curve by regression on their exact contrasts, returning zero with no full context. Once all contexts fit the budget it uses exact $\kappa$. The quantum version needs at most $4N$ coherent calls. These are different physical resources.
+
+At $N=4,096$, the standard errors for the quantum and cached curve fits were $0.00128$ and $0.00189$. At $32,768$ they were $0.00046$ and $0.00028$. The cache wins once both tables fit. At that last fit, 200,000 generated marks gave a mean signed score of $0.20576$ versus $0.20402$ predicted. All draws were retained. These finite simulations check the estimator outside as well as inside the limited-data regime. They give no timing evidence.
+
+\Sub{19 \quad A decisive hardware comparison}
+First run the four-path contact test on page 3 with both ports counted. Then sweep $m$ at fixed error and $N\ll M$, charge for constructing and querying the masks, and compare with caching and classical Walsh transforms. Reject a practical advantage if the full cost fails to improve at matched error. The \href{https://arxiv.org/pdf/physics/9712041\#page=6}{1997 pairing proposal} motivated the path sum. The two estimators here change its law. Neither requires a rare coincidence in the ideal circuit.
+\end{document}
