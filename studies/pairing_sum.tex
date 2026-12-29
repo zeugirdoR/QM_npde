@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scale=0.93]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F42}\definecolor{teal}{HTML}{006F69}\definecolor{quiet}{HTML}{405868}\definecolor{mist}{HTML}{EAF4F2}
+\hypersetup{pdftitle={The 1997 pairing sum as a density estimator and as a circuit},pdfauthor={QM\string_npde project},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\linespread{1.04}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}QM\_npde}\fancyhead[R]{\sffamily\footnotesize\color{quiet}THE 1997 PAIRING SUM}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}
+\newcommand{\sect}[1]{\par\vspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\callout}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\medskip}
+\newcommand{\haf}{\operatorname{haf}}\newcommand{\ii}{\mathrm i}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\src}[1]{\href{https://github.com/zeugirdoR/QM_npde/blob/main/src/pairing_sum/#1}{\texttt{\detokenize{#1}}}}
+\newtheorem{prop}{Proposition}
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{21}{25}\selectfont The 1997 pairing sum as a density estimator\\ and as a circuit\par}
+{\sffamily\small\color{quiet}QM\_npde research project \quad\textbullet\quad 29 December 2026\par}
+
+\callout{\textbf{Result.} The squared sum over pairings proposed in \cite{r97} can be run on one qubit per observation plus one for the query, and a separate width for every pair costs no further qubit. As a density estimator it does not help. In exact calculations on four one-dimensional densities with up to 19 observations, no version of it met our criterion of beating both a simple squared kernel and the averaged classical path sum of the same 1997 paper. The four-qubit hardware run tests the circuit only.}
+
+\sect{1\quad The sum and its weights}
+Let $X_1,\dots,X_n$ be the observations, $X_0=x$ the query, $N=n+1$ even, and $A_{ij}=\exp\{-(X_i-X_j)^2/2s\}$ for $i\ne j$. The ``QM'' variation of \cite{r97} squares the sum over maximally disconnected paths, that is over the ways to pair all $N$ points:
+\[
+ \widehat p(x)\propto|\haf A(x)|^2,\qquad \haf A(x)=\sum_{\text{pairings}}\ \prod_{\{i,j\}}A_{ij}=\sum_{i=1}^n c_i\,e^{-(x-X_i)^2/2s},
+\]
+where $c_i$ is the pairing sum of the observations other than $X_i$.
+So the pairing sum is the simple squared kernel $|\sum_ie^{-(x-X_i)^2/2s}|^2$ with weights $c_i$, and the weights explain its behaviour. If $X_i$ is isolated, the other observations pair well without it and $c_i$ is large: \emph{isolated observations get the most weight}. For 19 Gaussian observations and width $s=1.12$ times the sample variance, the most extreme observation has on average $2.6$ times the mean weight, and $7.4$ times at $s=0.08$. If the observations form separated clusters, only a query that leaves every cluster even has a sizeable sum: \emph{an odd cluster attracts the query, an even one repels it}.
+
+\sect{2\quad The circuit}
+Prepare $\ket+^{\otimes N}$, apply $\exp(\ii\theta_{ij}Z_iZ_j)$ to every pair, apply $H$ to every qubit and measure.
+
+\begin{prop}\label{p1} The amplitude of the outcome $1\cdots1$ is $\sum_E\prod_{e\in E}\ii\sin\theta_e\prod_{e\notin E}\cos\theta_e$, over the graphs $E$ on the $N$ points in which every point has odd degree. If $\theta=tA$ it equals $(\ii t)^{N/2}\haf A+O(t^{N/2+1})$ as $t\to0$.\end{prop}
+\begin{proof} The amplitude is the mean over signs $\varepsilon\in\{\pm1\}^N$ of $\prod_i\varepsilon_i\prod_{i<j}(\cos\theta_{ij}+\ii\,\varepsilon_i\varepsilon_j\sin\theta_{ij})$. Expand the product. The mean keeps the terms in which every $\varepsilon_i$ has an even power, so every point has odd degree. Such a graph has at least $N/2$ edges, with equality only for a pairing.\end{proof}
+
+\begin{prop} \textbf{A width for every pair.} For weights $a_h$, $\haf(\sum_ha_hA_h)$ is the sum over all pairings and all assignments of a width to each pair of the product of the corresponding $a_hA_h(i,j)$. Hence angles $\theta_{ij}=t\sum_ha_hA_h(i,j)$ add all of them coherently, with no width register.\end{prop}
+\begin{proof} The pairing sum is linear in each pair's entry.\end{proof}
+
+\begin{prop} \textbf{One width shared by all pairs.} Let a register in the state $\sum_h\sqrt{\pi_h}\ket h$ select the angles. If its outcome is not used, the outcomes of the other qubits have exactly the law obtained by drawing $h$ from $\pi$ anew for every shot. The widths interfere only if shots are kept or rejected on the register's outcome in another basis.\end{prop}
+\begin{proof} The coupling is diagonal in $h$, so tracing out the register leaves the mixture with weights $\pi_h$.\end{proof}
+
+\begin{prop}\label{p4} \textbf{Keeping every shot.} If only the query qubit is used, $P(1)=\frac12\bigl(1-\prod_{j}\cos2\theta_{0j}\bigr)$, which is $\sum_j\theta_{0j}^2$ to leading order: an ordinary kernel sum with kernel $\theta^2$.\end{prop}
+\begin{proof} Given the signs $\varepsilon$ of the other qubits, $P(1)=\sin^2(\sum_j\theta_{0j}\varepsilon_j)$. Average over independent fair signs.\end{proof}
+
+The quantum part of the estimator therefore lies entirely in which shots are kept. \src{identities.py} and \src{width_register.py} check the propositions against direct enumeration and state vectors.
+
+\sect{3\quad Does it estimate a density better?}
+We computed $\haf A$ exactly for all subsets of up to 19 observations. Settings come from the data only, by leave-two-out likelihood for the squared estimators and leave-one-out likelihood for the ordinary kernel. ``Averaged'' means averaged over 16 widths, equally spaced in $\log s$ (the prior $dh/h$ of \cite{r97}), with weights from the same likelihood, or, for the classical path sum, from the path sum itself. The two interfering rows need fixed weights: $s^{-N/8}$ on the amplitude for a shared width and $s^{-1/4}$ for each pair, which normalize the squared kernels up to constants. The criterion was fixed before the averaged runs: a version wins on a density if it beats both the averaged simple squared kernel and the averaged classical path sum by more than three standard errors.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$1000\times$ squared Hellinger distance, $n=19$ & Gaussian & slight skew & heavy tail & two bumps\\
+\midrule
+Fitted Gaussian & $13.3\pm1.6$ & $12.6\pm1.4$ & $15.3\pm1.6$ & $101.2\pm1.5$\\
+Ordinary kernel, one width & $22.7\pm1.9$ & $24.6\pm1.8$ & $23.4\pm1.8$ & $31.8\pm2.2$\\
+Classical path sum of 1997, averaged & $28.4\pm3.2$ & $31.6\pm5.3$ & $34.5\pm5.2$ & $27.4\pm2.0$\\
+Simple squared kernel, averaged & $14.2\pm1.3$ & $14.2\pm1.2$ & $13.6\pm1.3$ & $46.1\pm3.1$\\
+\midrule
+Pairings, one width & $22.5\pm1.9$ & $26.0\pm2.1$ & $25.3\pm2.0$ & $72.5\pm2.1$\\
+Pairings, averaged & $20.0\pm1.7$ & $23.3\pm1.9$ & $21.7\pm1.9$ & $78.6\pm1.7$\\
+Pairings, shared widths interfering & $24.1\pm1.9$ & $26.5\pm2.1$ & $25.1\pm2.3$ & $100.4\pm1.6$\\
+Pairings, own width for each pair & $29.2\pm2.6$ & $31.7\pm3.0$ & $34.7\pm3.2$ & $46.9\pm1.4$\\
+Pairs and singles, averaged & $17.3\pm1.6$ & $18.2\pm1.7$ & $17.4\pm1.4$ & $35.4\pm2.3$\\
+\bottomrule
+\end{tabular}
+
+{\footnotesize 90 repeats. Densities: $N(0,1)$; $.8N(-.2,.85)+.2N(.8,.85)$; $.8N(0,.8)+.2N(0,1.8)$; $.5N(-1.5,.36)+.5N(1.5,.36)$.}
+\end{center}
+
+\textbf{No version met the criterion}, here or with 11 and 15 observations. Four further observations:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Squaring itself helps near a Gaussian. Smoothing widens the curve and squaring narrows it, and for a Gaussian population the two cancel exactly at any complex width with $|s|$ equal to the variance. But a fitted Gaussian does at least as well there, and a phase chosen from the data did not help (\src{squared_kernel.py}).
+\item With the literal factors of \cite{r97}, one $1/h$ for each directed step and then squared, averaging selects tiny widths and puts a spike on every observation (error near $600$ near a Gaussian). The table therefore uses the likelihood weights just described.
+\item Allowing singles repairs the parity problem and beats the simple squared kernel on two bumps, but not the classical path sum. The weights are positive and at most one, a case in which matchings can be approximated efficiently on an ordinary computer \cite{js89,frac}.
+\item Squaring the sum over \emph{all} loops, a permanent, was up to about $4\%$ better than the simple squared kernel near a Gaussian with $11$ observations when the width was chosen in hindsight, and much worse when it was chosen from the data (\src{loops.cpp}).
+\end{itemize}
+
+\sect{4\quad What the circuit costs, and what a classical computer can do}
+At small angles the circuit computes the pairing sum but rarely gives the wanted outcome. At larger angles it succeeds more often but adds other graphs. For Gaussian data and $s=1.12$ times the variance:
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Mean chance that all qubits read 1 & $n=3$ & $n=7$ & $n=11$ & $n=15$ & $n=19$\\
+\midrule
+$t=0.3$ & $0.0022$ & $0.0014$ & $0.0018$ & $0.0019$ & $0.0016$\\
+$t=\pi/4$ & $0.064$ & $0.046$ & $0.026$ & $0.014$ & $0.0092$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These rates are far from hopeless, but the finite-angle estimators are worse than the pairing sum. With 11 Gaussian observations the averaged error is $46.3\pm1.8$ at $t=0.3$ and $87.1\pm3.5$ at $t=\pi/4$, against $25.3\pm1.0$ for the simple squared kernel on the same samples.
+
+Amplitudes of such commuting circuits are hard to compute in general \cite{bms}. The instances here are not general. If $A=BB^{\mathsf T}$ with $B$ of rank $r$, Wick's theorem gives $\haf A=\mathbb E\prod_i(Bg)_i$ for a standard normal $g\in\mathbb R^r$, an $r$-dimensional integral of a polynomial. (The diagonal of $A$ does not enter the pairing sum, so $A_{ii}=1$ is allowed.) For one-dimensional data and a Gaussian kernel, rank $5$ reproduced an eight-point sum to $0.1\%$ at $s=0.3$ and better at $s=1.12$. A case for a quantum computer would need many dimensions or narrow kernels, and an estimator worth computing.
+
+\sect{5\quad Four qubits on ibm\_kingston}
+The plan and three criteria were committed before the run (commit \href{https://github.com/zeugirdoR/QM_npde/commit/9ff371d}{\texttt{9ff371d}}; \src{hardware.py}). The observations are $-1.5$, $-1.0$ and $1.5$: two together and one alone. Thirteen circuits, one for each query $x=-3,-2.5,\dots,3$, used $4096$ shots each and $t=\pi/4$, with the kernel averaged over $s=0.15,0.4,1.1,3$, so every pair has its own width. The same shots give two curves: the rate of $1111$, and the rate at which the query alone reads $1$. Two further circuits test interference with four nearby points and $t=0.4$, with and without the sign of one coupling reversed. This changes the sign of one pairing and leaves the probability of each single pairing as it was. The job \texttt{dcq44t1fk25c7381p8s0} used $19$ seconds of machine time, with $16.8$ two-qubit gates per circuit and no error suppression.
+
+\begin{center}\includegraphics[width=\linewidth]{pairing_sum_hardware.pdf}\end{center}
+
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{Met.} The curve from $1111$ peaks at the isolated observation. Its squared Hellinger distance to its own exact curve is $0.0041$, and $0.125$ to the exact curve of the other record.
+\item \emph{Met.} The rate of $1111$ is $0.0312$, and $0.0103$ with one sign reversed, a difference of $6.7$ standard errors. The exact values are $0.0336$ and $0.0067$. Without interference the two would agree to leading order.
+\item \emph{Met.} When every shot is kept the curve favours the pair: $52.3\%$ of it lies at $x<0$ (exact $53.9\%$). Its distance to its own exact curve is $0.0022$, and $0.155$ to the other.
+\end{enumerate}
+Device errors are visible: they raise the low rates, for instance from $0.047$ to $0.097$ at $x=3$ in the second curve. Both distances to the exact curves are two to three times those predicted by the noise model of \texttt{ibm\_fez}. The run confirms the circuit, the interference between pairings and the preference for the isolated observation. With three observations it says nothing about density estimation, and four qubits are no challenge for a classical computer.
+
+\sect{6\quad Limits}
+The densities are one-dimensional, the samples have at most 19 observations, and only Gaussian kernels were used. The relative weight of singles and pairs was fixed at one. Larger samples, more dimensions and other weights were not tried. The calculations were made in floating point; \src{pairs.cpp} checks the shared pairing-sum and permanent routines against direct enumeration for seven points.
+
+\textbf{Records.} Programs and recorded outputs are in \href{https://github.com/zeugirdoR/QM_npde/tree/main/src/pairing_sum}{\texttt{src/pairing\_sum}}, whose README lists the commands. The calculations, circuits and text were produced by Claude (Anthropic) working with C.~C.~Rodr\'iguez.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{r97} C.~C.~Rodr\'iguez, \href{https://arxiv.org/abs/physics/9712041}{Cross validated non parametric Bayesianism by Markov chain Monte Carlo}, 1997, Section 3.
+\bibitem{js89} M.~Jerrum and A.~Sinclair, \href{https://webspace.maths.qmul.ac.uk/m.jerrum/papers/SIAMperm.pdf}{Approximating the permanent}, SIAM J.\ Comput.\ 18 (1989) 1149--1178.
+\bibitem{frac} \href{https://arxiv.org/abs/2102.02708}{Fractionally log-concave and sector-stable polynomials: counting planar matchings and more}, 2021, for the conditions on the weights in \cite{js89}.
+\bibitem{bms} M.~J.~Bremner, A.~Montanaro and D.~J.~Shepherd, \href{https://arxiv.org/abs/1504.07999}{Average-case complexity versus approximate simulation of commuting quantum computations}, 2015.
+\end{thebibliography}}
+\end{document}

@@ -24,6 +24,12 @@ Each batch starts with the observations in memory and ends with eight normalized
 
 [Progress report 03, pp. 10–11](paper/progress.pdf#page=10) · [Hardware study and source](hardware/) · [Two-page results](hardware/IBM_Fez_Droplet_results.pdf) · [Measurements](hardware/actual/hardware.json) · [Experiment ZIP](hardware/IBM_Fez_Droplet_experiment.zip)
 
+## The 1997 pairing sum on four qubits
+
+The original "QM" proposal squares a sum over all ways to pair the observations and the query. It runs on one qubit per observation plus one, and giving every pair its own width needs no extra qubit. In exact calculations with up to 19 observations it did not improve density estimation: no version beat both a simple squared kernel and the averaged classical path sum of the same paper. A test on `ibm_kingston` with three observations met its three criteria, fixed in advance. Keeping only the shots in which every qubit reads 1 favours the isolated observation. Keeping every shot gives an ordinary kernel curve.
+
+[Four-page note](studies/pairing_sum.pdf) · [Code, commands and counts](src/pairing_sum/)
+
 ## Can we load the observations on current hardware?
 
 [Progress report 03](paper/progress.pdf), pages 7–9, examines the work between a CSV file and the final density. The hybrid controller encodes 65,536 observations as 30 angles after fitting a classical pilot. The complete empirical-root loader uses fewer logical qubits but requires much more work per shot.

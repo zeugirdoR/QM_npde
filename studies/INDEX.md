@@ -12,6 +12,7 @@ Each **bundle** is a complete archived package for that study or check. **Code**
 | Result | Implementation | Records |
 |---|---|---|
 | [IBM Fez experiment](../hardware/IBM_Fez_Droplet_results.pdf) | [Benchmark](../hardware/benchmark.py) · [Classical controls](../hardware/independent.py) | [Measurements](../hardware/actual/hardware.json) · [Retrieval](../hardware/actual/ibm_verification.json) · [Bundle](../hardware/IBM_Fez_Droplet_experiment.zip) |
+| [The 1997 pairing sum on four qubits](pairing_sum.pdf) | [Circuits and fixed criteria](../src/pairing_sum/hardware.py) · [Commands](../src/pairing_sum/README.md) | [Counts](../src/pairing_sum/results/hardware.json) |
 | [Offline pilot](../hardware/OFFLINE.md) | [IBM layout check](../hardware/check_ibm_layout.py) | [Aer results](../hardware/results/offline.json) · [CPU repeat](../hardware/results/cpu_recheck.json) |
 
 ## Data encoding and hardware feasibility
@@ -31,6 +32,7 @@ Each **bundle** is a complete archived package for that study or check. **Code**
 | Report or technical note | Materials |
 |---|---|
 | [From path sums to a photonic density estimator](photonic_density.pdf) | [Script](droplet_photon.py) · [TeX](photonic_density.tex) · [Check](check_photonic.py) |
+| [The 1997 pairing sum as a density estimator and as a circuit](pairing_sum.pdf) | [Code and results](../src/pairing_sum/) · [TeX](pairing_sum.tex) |
 | [Complex amplitudes in a Droplet walk](complex_droplet.pdf) | [Script](complex_droplet.py) · [TeX](complex_droplet.tex) |
 | [Interacting Droplets and classical simulation](interacting_droplets.pdf) | [Script](interacting_droplets.py) · [TeX](interacting_droplets.tex) |
 | [Collision-generated phase masks](droplet_collisions.pdf) | [Script](droplet_collisions.py) · [TeX](droplet_collisions.tex) |
