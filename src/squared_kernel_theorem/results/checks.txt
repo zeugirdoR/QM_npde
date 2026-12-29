@@ -1,0 +1,14 @@
+ [PASS] Lemma 1: the squared kernel reproduces N(0,1) for |s| = 1, at any phase  
+ [PASS] Lemma 1: and not for |s| = 0.7 or 1.4  
+ [PASS] Theorem 3: C(theta) against quadrature  C(0) = 0.19071 = (sqrt 2 - 4/sqrt 15)/2
+ [PASS] Theorem 3: with the variance estimated, against quadrature  0.28446
+ [PASS] Theorem 3: a complex phase lowers both constants  known variance 0.1747 at 0.85 (8.4% lower); estimated 0.2783 at 0.70 (2.2% lower)
+ [PASS] Fitted Gaussian constant 1/4 is below every phase  
+ [PASS] Theorem 4: squared bias in the skew and kurtosis directions, real kernel  0.1641, 0.2031 against 1/4; at theta = .8: 0.2280, 0.2635
+ [PASS] Theorem 4: the squared kernel loses to the fitted Gaussian at beta^2 = .7 and wins at .9 (skew)  beta^2 > 0.802 (skew), 1.470 (kurtosis)
+ [PASS] Theorem 2a: best linear risk above (sqrt(log n) - sqrt(pi)/2)/(2 pi n)  n x risk: 0.225, 0.395, 0.548, 0.679, 0.898, 1.166
+ [PASS] Same metric: n x MISE of the squared kernel tends to a constant, which every linear kernel exceeds for n >= 31  0.3014 (real), 0.2860 (theta .7); best linear reaches that at n = 30
+ [PASS] Theorem 2b: 1 - Re K(2t) <= 4(1 - Re K(t)) on 300 random mixtures  
+ [PASS] Theorem 1: limit error at most (1 + 4 gamma) Delta, 200 random densities  largest ratio 0.149
+ [PASS] Theorem 1: at the Gaussian, n = 40, error below 4(gamma^2 - 1)/n  0.00933 against 0.04142; first-order value 2C(0)/n = 0.00954
+13/13 checks passed

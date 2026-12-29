@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scale=0.93]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F42}\definecolor{teal}{HTML}{006F69}\definecolor{quiet}{HTML}{405868}\definecolor{mist}{HTML}{EAF4F2}
+\hypersetup{pdftitle={Squared complex kernels near a Gaussian},pdfauthor={QM\string_npde project},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\linespread{1.04}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}QM\_npde}\fancyhead[R]{\sffamily\footnotesize\color{quiet}SQUARED COMPLEX KERNELS NEAR A GAUSSIAN}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}
+\newcommand{\sect}[1]{\par\vspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\callout}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\medskip}
+\newcommand{\ii}{\mathrm i}\newcommand{\E}{\mathbb E}\newcommand{\re}{\operatorname{Re}}\newcommand{\He}{\mathrm{He}}\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\ph}{\hat p}\newcommand{\ps}{\hat\psi}\newcommand{\fh}{\hat f}
+\newcommand{\src}[1]{\href{https://github.com/zeugirdoR/QM_npde/blob/main/src/squared_kernel_theorem/#1}{\texttt{\detokenize{#1}}}}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}\newtheorem*{cor}{Corollary}
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{21}{25}\selectfont Squared complex kernels near a Gaussian\par}
+{\sffamily\small\color{quiet}QM\_npde research project \quad\textbullet\quad 29 December 2026\par}
+
+\callout{\textbf{Result.} C.~C.~Rodr\'iguez recalled a proof that for densities close to a Gaussian, squared sums of complex kernels beat the best classical estimator. This is a reconstruction, not the original proof. It holds for ``best classical'' in the sense of the best kernel average: near a Gaussian the squared kernel has risk of order $1/n$, while every ordinary kernel has at least order $n^{-4/5}$ and every linear kernel, even one designed with knowledge of $f$, at least order $\sqrt{\log n}/n$. It also beats a fitted Gaussian at a suitable distance from the Gaussian, but not at the Gaussian itself. The complex phase helps by up to $8\%$ at the Gaussian. The gain is statistical. The estimator runs on an ordinary computer.}
+
+\sect{1\quad Setting}
+Let $X_1,\dots,X_n$ be independent with density $f$ on $\mathbb R$, standardized to mean $0$ and variance $1$. For $\re(1/s)>0$ put
+\[
+ K_s(u)=e^{-u^2/2s},\qquad \ps(x)=\frac1n\sum_iK_s(x-X_i),\qquad \ph=|\ps|^2/\n{\ps}^2 .
+\]
+Norms without index are in $L^2$. Let $\varphi$ be the standard normal density, $\Delta=\n{\sqrt f-\sqrt\varphi}$, and $s=e^{\ii\theta}$ with $|\theta|<\pi/2$. In the original units this is $s=\sigma^2e^{\ii\theta}$. The squared Hellinger distance is $H^2=\frac12\n{\sqrt{\ph}-\sqrt f}^2$.
+
+\begin{lem}[Smoothing and squaring cancel]\label{l1} $|K_s*\varphi|^2/\n{K_s*\varphi}^2=\varphi$ if and only if $|s|=1$. Then
+$\gamma^2:=\n{K_s}^2/\n{K_s*\varphi}^2=2\cos(\theta/2)/\sqrt{2\cos\theta}$.\end{lem}
+\begin{proof} $K_s*\varphi=\sqrt{s/(1+s)}\,e^{-x^2/2(1+s)}$, so the squared modulus is proportional to $e^{-x^2\re\frac1{1+s}}$, and $\re\frac1{1+s}=\frac{1+\re s}{1+2\re s+|s|^2}=\frac12$ exactly when $|s|^2=1$. For $|s|=1$, $\n{K_s}^2=\sqrt{\pi/\cos\theta}$ and $\n{K_s*\varphi}^2=\sqrt{2\pi}/(2\cos(\theta/2))$.\end{proof}
+
+\begin{lem}\label{l2} For nonzero $a,b\in L^2$, $\bigl\|\,|a|/\n a-|b|/\n b\,\bigr\|\le 2\n{a-b}/\n b$.\end{lem}
+\begin{proof} $\bigl||a|-|b|\bigr|\le|a-b|$ pointwise, and $\bigl\||a|/\n a-|b|/\n b\bigr\|\le\bigl|\n b-\n a\bigr|/\n b+\bigl\||a|-|b|\bigr\|/\n b$.\end{proof}
+
+\sect{2\quad The squared kernel has risk of order $1/n$}
+\begin{thm}\label{t1} Let $|s|=1$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] If $f=\varphi$, then $\E\n{\sqrt{\ph}-\sqrt\varphi}^2\le4(\gamma^2-1)/n$ for every $n$.
+\item[(b)] For every density $f$ and every $n$, $\bigl(\E\n{\sqrt{\ph}-\sqrt f}^2\bigr)^{1/2}\le 2\gamma/\sqrt n+(1+4\gamma)\Delta$.
+\item[(c)] With the estimated width $s=\hat\sigma^2e^{\ii\theta}$ and $\int x^4f\le M$, $\E\n{\sqrt{\ph}-\sqrt f}^2\le C(M,\theta)\,(1/n+\Delta^2)$.
+\item[(d)] If $f\le M$ and $\Delta\le\Delta_0(\theta)$, then $\E\n{\ph-f}^2\le C(M,\theta)\,(1/n+\Delta^2)$.
+\end{enumerate}\end{thm}
+\begin{proof} (a) $\ps$ is a mean of $n$ independent elements of $L^2$, each of norm $\n{K_s}$ and mean $K_s*\varphi$. So $\E\n{\ps-K_s*\varphi}^2=(\n{K_s}^2-\n{K_s*\varphi}^2)/n$. Apply Lemma~\ref{l2} with $b=K_s*\varphi$ and Lemma~\ref{l1}.
+
+(b) $\n{\ps-K_s*\varphi}\le\n{\ps-K_s*f}+\n{K_s*(f-\varphi)}$. The first term has mean square at most $\n{K_s}^2/n$. The second is at most $\n{K_s}\,\n{f-\varphi}_1\le2\n{K_s}\Delta$, by Cauchy--Schwarz. Lemma~\ref{l2} bounds the distance from $\sqrt{\ph}$ to $\sqrt\varphi$, and $\sqrt\varphi$ is at distance $\Delta$ from $\sqrt f$.
+
+(c) Changing the width changes a mean of translates by at most $\n{K_{\hat s}-K_s}\le L|\hat\sigma^2-1|$ when $|\hat\sigma^2-1|\le\frac12$. Moreover $\E(\hat\sigma^2-1)^2\le C(M)/n$. The remaining event has probability at most $C(M)/n$ by Chebyshev, and there the squared distance is at most $4$.
+
+(d) $(\ph-f)^2=(\sqrt{\ph}-\sqrt f)^2(\sqrt{\ph}+\sqrt f)^2$ and $|\ps|\le1$, so $\sqrt{\ph}\le2/\n{K_s*\varphi}$ on the event $\n{\ps-K_s*\varphi}\le\frac12\n{K_s*\varphi}$, and (b) applies. If $\Delta_0$ is small, the bounded difference inequality gives the complement probability at most $e^{-cn}$ for $n\ge n_0$. There $\n{\ph}^2\le\sup\ph\le1/\n{\ps}^2\le n/\n{K_s}^2$, because all inner products of translates of $K_s$ are positive. The finitely many smaller $n$ only change the constant.\end{proof}
+
+\sect{3\quad Every kernel average does worse}
+A linear kernel estimator is $\fh_n(x)=\frac1n\sum_iG(x-X_i)$ with real $G\in L^2$. It may take negative values, and $G$ may depend on $n$ and on the unknown $f$. Hats on $G$ and $f$ below denote Fourier transforms.
+
+\begin{thm}\label{t2} \begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] For every $G$, with $q=|\hat f|^2$,\quad $\displaystyle\E\n{\fh_n-f}^2\ \ge\ \frac1{2\pi}\int\frac{q(1-q)}{1+(n-1)q}\,dt$. If $\Delta\le n^{-1/2}\log n$ this is at least $c\sqrt{\log n}/n$ for large $n$. For $f=\varphi$ and every $n\ge2$ it is at least $(\sqrt{\log n}-\sqrt\pi/2)/(2\pi n)$.
+\item[(b)] There are $c,\Delta_0>0$ such that if $\Delta\le\Delta_0$ and $G$ is any probability density, $\E\n{\fh_n-f}^2\ge c\,n^{-4/5}$ for every $n$.
+\end{enumerate}\end{thm}
+\begin{proof} By Parseval, since the empirical characteristic function has mean $\hat f$ and variance $(1-q)/n$,
+\[
+ \E\n{\fh_n-f}^2=\frac1{2\pi}\int\Bigl(q\,|1-\hat G|^2+|\hat G|^2\,\tfrac{1-q}n\Bigr)dt .
+\]
+(a) Minimize over the number $\hat G(t)$ for each $t$ (Watson and Leadbetter \cite{wl}). Where $q\ge1/n$ the integrand is at least $(1-q)/2n$. For $\varphi$, $q=e^{-t^2}$ and this holds for $t^2\le\log n$; integrate. In general $|\hat f-\hat\varphi|\le\n{f-\varphi}_1\le2\Delta$, so $\frac12\hat\varphi\le|\hat f|\le\frac32\hat\varphi$ where $\hat\varphi\ge4\Delta$. Then $q\ge1/n$ on an interval $|t|\le T$ with $T\sim\sqrt{\log n}$, and $1-q\ge\frac12$ for $t^2\ge\log 4.5$.
+
+(b) Let $g=1-\re\hat G\ge0$. From $1-\cos2u\le4(1-\cos u)$, $g(2t)\le4g(t)$. Put $b=\int_1^2g^2$. For small $\Delta_0$, $|\hat f|$ is bounded below on $[1,2]$ and $1-q\ge\frac12$ for $t\ge1$. So the bias part is at least $c_1b$. On $I_j=[2^j,2^{j+1}]$, $\int_{I_j}g^2\le2^j16^jb$, and $|\hat G|^2\ge(1-g)^2\ge\frac12-g^2$, so $\int_{I_j}|\hat G|^2\ge2^j(\frac12-16^jb)$. If $b\le\frac14$, take the largest $j\ge0$ with $16^jb\le\frac14$. Then $2^j\ge\frac12(4b)^{-1/4}$ and the variance part is at least $c_2b^{-1/4}/n$. Finally $\min_b(c_1b+c_2b^{-1/4}/n)=c\,n^{-4/5}$. If $b>\frac14$ the bias part alone is bounded below.\end{proof}
+
+\begin{cor} Fix $\theta$ and $M$. There are $\varepsilon>0$ and $n_0$ such that for all $n\ge n_0$ and all standardized $f\le M$, in mean integrated squared error the squared kernel with $|s|=1$ beats\\
+\hspace*{1em}(i) every probability kernel with every bandwidth, if $\Delta\le\varepsilon n^{-2/5}$;\\
+\hspace*{1em}(ii) every linear kernel estimator, if $\Delta\le\varepsilon(\log n)^{1/4}n^{-1/2}$.\end{cor}
+\begin{proof} Compare Theorem~\ref{t1}(d) with Theorem~\ref{t2}.\end{proof}
+Both sides may use the true mean and variance; the kernels may use all of $f$. The corollary covers kernels fixed in advance, not kernels chosen from the data.
+
+\sect{4\quad What the complex phase buys}
+\begin{thm}\label{t3} Let $f=\varphi$, $c=\cos\theta$ and $\kappa=1/(8\cos^2\frac\theta2)$. With known variance, $n\,\E H^2\to C(\theta)$, where
+\[
+ C(\theta)=\frac12\left[\frac{\cos(\theta/2)}{\sqrt{2c}}+\frac12\re\left\{(1+\bar s)\sqrt{\frac{1+s}{3+s}}\right\}-\frac{2(1+c)}{\sqrt{(1+2c)(3+2c)}}\right].
+\]
+With $s=\hat\sigma^2e^{\ii\theta}$ the limit is $\tilde C(\theta)=C(\theta)+4\kappa^2c+2\kappa^2$. In particular
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule & real, $\theta=0$ & best phase & reduction\\\midrule
+$C$, variance known & $\frac12\bigl(\sqrt2-\frac4{\sqrt{15}}\bigr)=0.1907$ & $0.1747$ at $\theta=0.85$ & $8.4\%$\\
+$\tilde C$, variance estimated & $0.2845$ & $0.2783$ at $\theta=0.70$ & $2.2\%$\\\bottomrule\end{tabular}\end{center}
+\end{thm}
+\begin{proof} Let $\bar\psi=K_s*\varphi$ and $w(x,y)=K_s(x-y)/\bar\psi(x)$, so $\E w(x,X)=1$ and $|\bar\psi|=\n{\bar\psi}\sqrt\varphi$. For $h=\ps-\bar\psi$,
+\[
+ \Bigl||\bar\psi+h|-|\bar\psi|-\re(h\overline{\bar\psi})/|\bar\psi|\Bigr|\le\min\bigl(2|h|,\,|h|^2/|\bar\psi|\bigr).
+\]
+The square of the right side has expected integral $o(1/n)$, by dominated convergence with the integrable bound $4\,\E|h(x)|^2$. After normalization, $\sqrt{\ph}-\sqrt\varphi=\sqrt\varphi\,\frac1n\sum_i\eta(x,X_i)$ up to a term of that order, where $\eta(x,y)=\re w(x,y)-\int\varphi(x')\re w(x',y)\,dx'$ has mean zero in $y$. Hence $C=\frac12\iint\varphi\varphi\,\eta^2=\frac12\bigl[\frac12\E|w|^2+\frac12\re\E w^2-\E m(Y)^2\bigr]$ with $m(y)=\int\varphi\,w(\cdot,y)$. These are Gaussian integrals. For $|s|=1$, $\E|w|^2=\gamma^2$, $\E w^2=(1+\bar s)\sqrt{(1+s)/(3+s)}$ and $m(y)=\frac{2\cos(\theta/2)}{\sqrt{1+2c}}e^{-y^2/2(1+2c)}$, which is real.
+
+If the variance is estimated, $|s|$ moves by $\frac1n\sum\He_2(X_i)$ to first order, which adds $\kappa\He_2(x)\He_2(y)$ to $\eta$. Since $\E[\re w\,\He_2\He_2]=2\re(1+s)^{-2}=c/(2\cos^2\frac\theta2)=4\kappa c$, the addition to $C$ is $4\kappa^2c+2\kappa^2$. All moments of $\sqrt n(\hat\sigma^2-1)$ are bounded, so the expectations converge.\end{proof}
+
+\sect{5\quad Against a fitted Gaussian}
+At the Gaussian the normal density with fitted mean and variance has $n\,\E H^2\to\frac14$, below $\tilde C(\theta)$ for every $\theta$. By the local asymptotic minimax theorem, no estimator has a smaller worst-case limit than $\frac14$ over shrinking neighbourhoods within the normal family. So the squared kernel cannot beat this classical estimator \emph{at} the Gaussian. Slightly away from it, it can.
+
+\begin{thm}\label{t4} Let $f_n=\varphi\,(1+\beta g/\sqrt n)$ with $g$ bounded, $\int g^2\varphi=1$ and $g$ orthogonal in $L^2(\varphi)$ to $1,x,x^2$. Then
+\[
+ n\,\E H^2\to\tfrac14+\tfrac{\beta^2}8\ \text{ (fitted Gaussian)},\qquad
+ n\,\E H^2\to\tilde C(\theta)+\tfrac{\beta^2}2\n{\tfrac12g-Tg}^2_{L^2(\varphi)}\ \text{ (squared kernel, } s=\hat\sigma^2e^{\ii\theta}),
+\]
+where $T$ is linear, continuous on $L^2(\varphi)$, and $T\He_k=\re\{\rho^k\He_k(\rho x)\}$ minus its mean, $\rho^2=1/(1+s)$.\end{thm}
+\begin{proof} The expansion of Theorem~\ref{t3} holds along $f_n$, since $f_n\le2\varphi$ for large $n$. The mean of $\eta$ under $f_n$ is $\beta Tg/\sqrt n$ with $Tg(x)=\int\eta(x,y)g(y)\varphi(y)\,dy$, while $\sqrt{f_n}=\sqrt\varphi(1+\beta g/2\sqrt n)+o(n^{-1/2})$. The mean and variance of $f_n$ are $0$ and $1$. The formula for $T\He_k$ is Mehler's: $w(x,y)=\sum_k\rho^k\He_k(\rho x)\He_k(y)/k!$.\end{proof}
+Bounded $g$ are dense and $T$ is continuous, so $g$ can be taken as close as desired to the skewness direction $\He_3/\sqrt6$ or the kurtosis direction $\He_4/\sqrt{24}$. For the real kernel, $T\He_3=\frac18\He_3-\frac38\He_1$ and $T\He_4=\frac1{16}\He_4-\frac38\He_2$. The squared biases $\n{\frac12g-Tg}^2$ are $\frac{63}{384}=0.164$ and $\frac{13}{64}=0.203$, against $\frac14$. The squared kernel follows part of the departure and the fitted Gaussian follows none of it. Therefore, for large $n$:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item the squared real kernel beats the fitted Gaussian for $\beta^2\ge0.81$ in the skewness direction and $\beta^2\ge1.48$ in the kurtosis direction;
+\item along the same sequences $\Delta=O(n^{-1/2})$, so by the corollary the squared kernel with the known width $|s|=1$ also beats every linear kernel estimator, in mean integrated squared error;
+\item the phase that helps at the Gaussian hurts here: at $\theta=0.8$ the squared biases are $0.228$ and $0.263$.
+\end{itemize}
+
+\sect{6\quad Simulation}
+The squared kernels use $s=\hat\sigma^2e^{\ii\theta}$ and no tuning. The two kernel methods use their best fixed bandwidth in hindsight. ``Gaussian start'' is the kernel correction of a fitted Gaussian \cite{hg}. The skewed law is a standardized gamma density with skewness $0.3$.
+\begin{center}\small\begin{tabular}{@{}lccccccc@{}}\toprule
+& \multicolumn{2}{c}{Gaussian} & \multicolumn{5}{c}{skewness $0.3$}\\\cmidrule(lr){2-3}\cmidrule(l){4-8}
+$n\,\E H^2$ & $n=200$ & $1000$ & $n=50$ & $100$ & $200$ & $400$ & $1000$\\\midrule
+Fitted Gaussian & $\mathbf{0.254}$ & $\mathbf{0.252}$ & $\mathbf{0.353}$ & $0.449$ & $0.641$ & $1.014$ & $2.188$\\
+Squared, real & $0.290$ & $0.288$ & $\mathbf{0.354}$ & $\mathbf{0.415}$ & $\mathbf{0.548}$ & $0.794$ & $1.597$\\
+Squared, $\theta=0.6$ & $0.284$ & $0.283$ & $0.359$ & $0.433$ & $0.591$ & $0.888$ & $1.844$\\
+Best kernel average & $0.720$ & $1.166$ & $0.490$ & $0.616$ & $0.765$ & $0.929$ & $1.239$\\
+Best Gaussian start & $0.534$ & $0.686$ & $0.490$ & $0.581$ & $0.666$ & $\mathbf{0.753}$ & $\mathbf{0.938}$\\\bottomrule
+\end{tabular}\end{center}
+Standard errors are at most $0.011$ for $n\le400$ and $0.013$ at $n=1000$. The first two rows have at most $0.007$ for $n\le400$. At $n=100$ and $200$ the untuned squared real kernel beats all four others. At $n=1000$ its fixed width costs too much.
+
+\sect{7\quad What this does not show}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Not every classical method is beaten.} A fitted Gaussian wins at the Gaussian. One that also estimates the skewness coefficient and halves it has, to first order, limit $\frac14+\frac1{32}+\frac{\beta^2}{32}$ in the skewness direction, below the squared real kernel for every $\beta$.
+\item \emph{The advantage is local.} For a fixed $f\ne\varphi$ whose limit in Lemma~\ref{l1} is not $f$, the fixed width leaves a bias, and ordinary kernels win for large $n$.
+\item \emph{It is not a quantum advantage.} $\ph(x)$ is the squared modulus of a sum of $n$ complex numbers. A classical computer evaluates it at the cost of an ordinary kernel average. A circuit that prepares $\ps$ inherits the statistical gain but cannot gain on the classical evaluation of the same formula by this argument.
+\item Theorem~\ref{t1}(a) and (b) hold in $\mathbb R^d$ with $\gamma^d$ for $\gamma$, by the same proof. The other statements are proved for $d=1$ only.
+\end{itemize}
+
+\textbf{Records.} \src{checks.py} verifies the formulas and inequalities numerically; \src{simulate.cpp} gives the table. The reconstruction, checks and text were produced by Claude (Anthropic) working with C.~C.~Rodr\'iguez. The proofs have not been checked by a proof assistant or an outside reader.
+
+{\small\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{r97} C.~C.~Rodr\'iguez, \href{https://arxiv.org/abs/physics/9712041}{Cross validated non parametric Bayesianism by Markov chain Monte Carlo}, 1997. Section 3 proposes squared sums with negative or complex kernels.
+\bibitem{wl} G.~S.~Watson and M.~R.~Leadbetter, On the estimation of the probability density, I, Ann.\ Math.\ Statist.\ 34 (1963) 480--491. Cited from memory.
+\bibitem{hg} N.~L.~Hjort and I.~K.~Glad, Nonparametric density estimation with a parametric start, Ann.\ Statist.\ 23 (1995) 882--904. Cited from memory.
+\end{thebibliography}}
+\end{document}
