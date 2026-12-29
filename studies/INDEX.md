@@ -5,6 +5,15 @@ Start with the [progress paper](../paper/progress.pdf) or [reproduction guide](.
 Each **bundle** is a complete archived package for that study or check. **Code** opens a browsing copy of its sources. Standalone early studies have direct script links. The final lists include additional circuits, demonstrations and the invariant-distance tests.
 
 
+## Physical quantum hardware
+
+[Sections 9 and 10](../paper/progress.pdf#page=10) cover the first seven-qubit runs on IBM Fez. Both jobs used 64 shots per input on 25 inputs. The [study guide](../hardware/) distinguishes the 24 known-law scores from the archived check and explains the timing protocol.
+
+| Result | Implementation | Records |
+|---|---|---|
+| [IBM Fez experiment](../hardware/IBM_Fez_Droplet_results.pdf) | [Benchmark](../hardware/benchmark.py) · [Classical controls](../hardware/independent.py) | [Measurements](../hardware/actual/hardware.json) · [Retrieval](../hardware/actual/ibm_verification.json) · [Bundle](../hardware/IBM_Fez_Droplet_experiment.zip) |
+| [Offline pilot](../hardware/OFFLINE.md) | [IBM layout check](../hardware/check_ibm_layout.py) | [Aer results](../hardware/results/offline.json) · [CPU repeat](../hardware/results/cpu_recheck.json) |
+
 ## Data encoding and hardware feasibility
 
 [Sections 6–8 of the report](../paper/progress.pdf) track the cost of loading individual rows, preparing a histogram state and sending selected features to a quantum circuit. The [encoding folder](../encoding/) includes a CSV example and [downloadable kit](../encoding/QM_npde_encoding.zip). The numerical comparisons use offline models.

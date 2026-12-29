@@ -13,3 +13,10 @@ __pycache__/
 /encoding/demo-run/
 /encoding/my-run/
 /encoding/empirical*.qasm
+
+# Locally generated IBM results and environments
+/hardware/build/
+/hardware/new_offline/
+/hardware/fresh_hardware_run/
+/hardware/actual/*.tmp
+/hardware/actual/ibm_recheck.json

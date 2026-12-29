@@ -5,3 +5,5 @@ studies/*.png binary
 paper/*.pdf binary
 encoding/*.zip binary
 encoding/compiled.csv whitespace=cr-at-eol
+hardware/*.zip binary
+hardware/*.pdf binary

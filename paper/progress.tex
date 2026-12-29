@@ -26,6 +26,7 @@
 \newcommand{\repo}{https://github.com/zeugirdoR/QM_npde}
 \newcommand{\study}[2]{\href{\repo/blob/main/studies/#1}{#2}}
 \newcommand{\enc}[2]{\href{\repo/blob/main/encoding/#1}{#2}}
+\newcommand{\hw}[2]{\href{\repo/blob/main/hardware/#1}{#2}}
 \newcommand{\hdr}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\hdr{QM\_npde}\quad{\sffamily\footnotesize\color{quiet}QUANTUM INFERENCE}}
@@ -52,9 +53,9 @@
 \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
 \pdfbookmark[1]{Overview}{overview}
 {\sffamily\bfseries\fontsize{26}{29}\selectfont Quantum Droplets for multivariate\\nonparametric density estimation\par}
-{\sffamily\color{quiet}QM\_npde research project\quad\textbullet\quad 29 December 2026\quad\textbullet\quad Progress report 02\par}
+{\sffamily\color{quiet}QM\_npde research project\quad\textbullet\quad 29 December 2026\quad\textbullet\quad Progress report 03\par}
 \sub{Abstract}
-Can a quantum circuit estimate an unknown joint density more accurately and in less time than a classical computer given the same observations? We construct a circuit that prepares the empirical square root, smooths its amplitudes and yields a normalized joint density without postselection. We prove Hellinger consistency at fixed dimension. Strong high-order dependence produces striking gains over estimators that omit the relevant interaction. A classical calculation of that interaction reproduces the gain. In two wider simulation studies, simpler classical rules also achieved lower mean Hellinger distance than the tested coherent circuits. We also traced the input from rows to gates. A 15-qubit hybrid circuit uses 30 angles after a classical fit. A 12-qubit loader for the whole empirical root requires thousands of two-qubit gates. Hardware feasibility was assessed by offline compilation and simulation.
+Can a quantum circuit estimate an unknown joint density more accurately and in less time than a classical computer given the same observations? We construct an empirical square-root estimator and prove Hellinger consistency at fixed dimension. In simulations, a classical calculation of the relevant high-order interaction reproduces the apparent gain from coherence. We also ran a seven-qubit hybrid estimator on IBM Fez. Across 24 matched datasets its mean Hellinger distance was 0.05490, compared with 0.05340 for dephasing and 0.04905 for classical random swaps. Including an additional diagnostic input, the coherent job took 10.079 seconds from rows to densities. Random swaps took 12.783 milliseconds. This first hardware test shows that the hybrid fit runs without postselection and gives no evidence of a joint advantage.
 
 A different conclusion holds when the probes encounter the physical source directly. Under specified optical access and noise assumptions, the project derives separated worst-case bounds for integrated squared error. These bounds concern information per exposure. They leave open the computational question for stored data.
 
@@ -77,7 +78,7 @@ Rodriguez [1] proposed summing paths in a density estimator. If each observation
 \vspace{-7pt}
 \smallnote{\textbf{Figure 1.} Mean unsquared Hellinger distance over 256 independently generated datasets in dimensions 6, 9, 12 and 15. Lower is better. The coherent result uses ideal probabilities. The classical refit searches all orders and reuses all rows for estimation. Section 2 gives the design and bound.}
 \callout{\textbf{Decision criterion.} For stored observations, the target is a reproducible reduction in both population Hellinger distance and total elapsed time for the same density output. None of the experiments establishes that joint advantage.}
-\guide{\study{growing_order_droplets.md}{Hidden interactions}\sel\study{full_root_derivation.md}{Full joint estimator}\sel\study{three_sample.md}{Repeated exchanges}\sel\study{oscillator_lab.pdf}{Optical model}}
+\guide{\study{growing_order_droplets.md}{Hidden interactions}\sel\study{full_root_derivation.md}{Full joint estimator}\sel\hw{README.md}{IBM Fez experiment}\sel\study{oscillator_lab.pdf}{Optical model}}
 
 \pagehead{01}{A circuit for the whole joint density}{ESTIMATOR AND GUARANTEE}
 Let $X_1,\ldots,X_N$ be independent draws from a density $f$ on $[0,1)^d$. Divide each axis into $B=2^b$ bins. For $M=B^d$ cells, write $P_j$ for the true mass and $n_j$ for the count. A unit vector of nonnegative amplitudes $a$ represents density $M a_j^2$ in cell $j$. The project uses the self-dual ignorance discrepancy
@@ -311,8 +312,8 @@ At fixed precision and for a fixed pilot library, host work scales approximately
 \textbf{End-to-end check.} We regenerated the seven-qubit input from the example CSV and recovered all eight archived cell masses to within $10^{-15}$. For a periodic chain at each sample size, the portable decoder also agreed with the original 15-qubit simulation to within $10^{-15}$ in every cell using identical counts and wire order.
 \guide{\enc{hybrid.py}{CSV encoder and decoder}\sel\enc{demo.csv}{Example rows}\sel\enc{input_audit.txt}{CPU records}\sel\enc{input_audit.py}{Timing protocol}}
 
-\pagehead{08}{Which experiments can run today?}{HARDWARE FEASIBILITY}
-We compiled the actual programs for two \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/fake-provider}{offline IBM device snapshots}. Every mapped instruction and wire combination passed the target check. This establishes compatibility with the recorded instruction sets. A live processor may have different calibrations, gate errors or available connections. No circuit was submitted to hardware.
+\pagehead{08}{What offline models predict}{HARDWARE FEASIBILITY}
+We compiled the actual programs for two \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/fake-provider}{offline IBM device snapshots}. Every mapped instruction and wire combination passed the target check. This establishes compatibility with the recorded instruction sets. A live processor may have different calibrations, gate errors or connections. Sections 9 and 10 report the subsequent physical test.
 
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
@@ -356,10 +357,106 @@ For the seven-qubit example, compare the decoded cell law $\widehat q$ with $q_\
 
 At high shot count, the two modeled word distributions differed from the ideal by $H=0.148$ and $0.219$. Feeding those same distributions through the decoder gave discrepancies of $0.00335$ and $0.00609$. This attenuation on a single input gives no general bound on how much information the decoder retains.
 
-The seven-qubit circuit is the first candidate for a live test. More shots reduced sampling error but left a gap under both noise models. The 15-qubit circuit merits a separate noise and timing test. The 12-qubit tree required 4,510--6,651 two-qubit layers before any smoothing. A small register alone gives little assurance that a useful signal survives.
+We chose the seven-qubit circuit for the first hardware run. More simulated shots reduced sampling error but left a gap under both models. The 15-qubit circuit merits a separate noise and timing test. The 12-qubit tree required 4,510--6,651 two-qubit layers before any smoothing. A small register alone gives little assurance that a useful signal survives.
 \guide{\enc{compiled.csv}{Mapping records}\sel\enc{compile_cost.py}{Compiler test}\sel\enc{noise.txt}{Noise records}\sel\enc{noise_check.py}{Noise simulation}\sel\enc{README.md}{Run the examples}}
 
-\pagehead{09}{What the evidence supports}{CONCLUSIONS AND RECORDS}
+\pagehead{09}{The first run on IBM Fez}{PHYSICAL EXPERIMENT}
+On 29 December 2026 we ran the seven-qubit hybrid estimator from section 7 on \texttt{ibm\_fez}. Classical random swaps gave lower mean error in less time than either hardware run. We found no clear benefit from preserving coherence.
+
+\sub{Same observations, circuit and decoder}
+We drew six independent samples of 256 rows from each of four three-dimensional laws (Table 8). Each law has constant density in each octant of the unit cube. Thus $H=\|\sqrt{p}-\sqrt{\widehat p}\|_2/\sqrt{2}$ on the eight cell masses is the exact population distance. A 25th input, the original example with fixed counts, served only as an implementation check. Its population density is unknown.
+
+For each input the controller encoded all seven nonconstant Walsh modes in 14 angles. Each job used 27 exchanges in nine layers with $g=0.12$ and $\delta=0.74$. Both mapped to 132 CZ gates at depth 269 on the same seven physical qubits. The coherent job used zero phase masks. The dephased job independently applied $I$ or $Z$ with equal probability on each wire before each layer, drawing fresh masks per shot. We decoded all 64 shots per input in each job.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Platform & Estimator & Mean $H$ & Time for 25 fits\\
+\midrule
+IBM Fez & Coherent butterfly & 0.054903 & 10.079 s\\
+ & Dephased butterfly & 0.053399 & 12.337 s\\
+\addlinespace
+CPU & Random swaps, 64 draws & \textbf{0.049052} & 12.783 ms\\
+ & Exact dephased means & 0.049128 & 13.107 ms\\
+ & Exact coherent means & 0.049834 & 14.346 ms\\
+ & Validation-selected pilot & 0.052933 & 4.760 ms\\
+ & Half-count histogram & 0.056361 & 0.191 ms\\
+ & Empirical histogram & 0.057648 & \textbf{0.175 ms}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{\textbf{Table 7.} Lower is better in both columns. Mean $H$ covers 24 matched samples. Time covers 25 fits from in-memory rows to normalized masses, including encoding and readout. Section 10 separates elapsed time from QPU usage. The CPU reference for the coherent circuit propagates 128 amplitudes.}
+
+\sub{Did interference improve the estimate?}
+\begin{center}
+\begin{tikzpicture}[x=.51cm,y=.58cm]
+\foreach \x/\v in {-5/{$-5$},0/{$0$},5/{$+5$},10/{$+10$}}{
+ \draw[rulec,thin] (\x,-.48)--(\x,3.42);
+ \node[below,font=\sffamily\scriptsize,text=quiet] at (\x,-.5) {\v};}
+\draw[quiet] (0,-.48)--(0,3.42);
+\foreach \y/\txt/\lo/\midpt/\hi/\clr/\val in {
+ 3/IBM dephased/-1.040/1.504/3.912/teal/{+1.50},
+ 2/CPU pilot/-2.836/1.970/6.905/teal/{+1.97},
+ 1/CPU exact coherent/3.090/5.069/7.038/rust/{+5.07},
+ 0/CPU random swaps/3.373/5.851/8.397/rust/{+5.85}}{
+ \node[anchor=east,font=\sffamily\small] at (-5.26,\y) {\txt};
+ \draw[\clr,line width=1pt] (\lo,\y)--(\hi,\y);
+ \foreach \u in {\lo,\hi}{\draw[\clr] (\u,\y-.14)--(\u,\y+.14);}
+ \fill[\clr] (\midpt,\y) circle (2.4pt);
+ \node[anchor=west,font=\sffamily\small\bfseries,text=\clr] at (10.52,\y) {\val};}
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\smallnote{\textbf{Figure 3.} Mean $H$ for coherent hardware minus each comparator, in thousandths. Positive values favor the comparator. Lines are exploratory 95\% percentile intervals from 10,000 paired bootstrap resamples within laws. They exclude device drift and have no multiple-comparison adjustment.}
+
+Coherence won 8 comparisons, lost 13 and tied 3 against dephasing. The mean gap was $+0.00150$ (interval $[-0.00104,0.00391]$). Against random swaps it was $+0.00585$ (interval $[0.00337,0.00840]$). With just six samples per law, these results concern the tested mixture.
+\guide{\hw{IBM_Fez_Droplet_results.pdf}{Experiment note}\sel\hw{actual/hardware.json}{Raw shots and scores}\sel\hw{benchmark.py}{Matched benchmark}\sel\hw{independent.py}{CPU controls}}
+
+\pagehead{10}{From observations to readout}{HARDWARE COST AND DIAGNOSTICS}
+\sub{Why the classical control is informative}
+Averaging the independent masks removes off-diagonal terms before each layer. On $\ket{01},\ket{10}$ the ideal gate swaps the excitation with probability $\sin^2 g$. Draw the initial bits independently with probabilities $(1-F_i)/2$ of one, then randomly swap each pair at that rate. This samples the entire ideal dephased word law. The deterministic control propagates only the means. Decoding them can differ from averaging finite-shot fits because the decoder clips gains and squares amplitudes.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Population & IBM coherent & IBM dephased & CPU swaps & Half-count\\
+\midrule
+Uniform & 0.01828 & 0.01835 & 0.01970 & 0.05356\\
+Independent coordinates & 0.08242 & 0.08114 & 0.07512 & 0.05500\\
+Three-way parity & 0.04198 & 0.04111 & 0.03923 & 0.05408\\
+Two clusters & 0.07693 & 0.07300 & 0.06216 & 0.06280\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{\textbf{Table 8.} Mean $H$ over six samples per law. The half-count histogram adds $1/2$ to each count before normalizing. It performed well for independent coordinates but poorly on uniform data. These small groups cannot establish a class of densities favoring quantum computation.}
+
+\sub{Where the time went}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Client stage, seconds & Coherent & Dephased\\
+\midrule
+Pilot, feature angles and masks & 0.00918 & 0.00797\\
+Build, route and bind circuit & 0.02990 & 0.02679\\
+Check routed probabilities & 0.03209 & 0.03692\\
+Submit and receive job ID & 0.68654 & 0.64583\\
+Wait for completion and download & 9.31190 & 11.61189\\
+Unpack words and decode densities & 0.00894 & 0.00773\\
+\midrule
+Total elapsed & \textbf{10.07853} & \textbf{12.33712}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{\textbf{Table 9.} Each hardware method ran once, coherent first. One setting per input gave 25 coherent bindings. Fresh masks required 1,600 dephased bindings. CPU times in Table 7 are medians of 11 warm batches in shuffled order. Both platforms exclude data generation, file export and truth scoring.}
+
+The two jobs spanned 23.394 s including a 0.978 s gap. Shared connection and discovery took another 6.348 s, giving 29.742 s overall. IBM charged 3 and 4 QPU seconds, respectively, within these elapsed times. Coherent hardware took 788 times as long as random swaps in this run. Repeated jobs in both orders are needed to assess latency across queues and calibrations.
+
+\sub{What the decoder can hide}
+The ideal exchanges conserve excitation count. On the archived input the expected count was 1.564. The hardware means were 2.063 and 2.109, yet the decoded distances to the corresponding exact outputs were only 0.01105 and 0.00899. The shift warrants separate gate and readout checks. A second retrieval by job ID reproduced all 3,200 measured words in order.
+\smallnote{Coherent job \texttt{dcph7r4f4m3s73cn7sm0}\sel Dephased job \texttt{dcph7tsf4m3s73cn7sog}}
+\guide{\hw{actual/ibm_verification.json}{IBM retrieval record}\sel\hw{README.md}{Protocol and job IDs}\sel\hw{IBM_Fez_Droplet_experiment.zip}{Download experiment}\sel\href{\repo/blob/main/tools/verify_hardware.py}{Offline check}}
+
+\pagehead{11}{What the evidence supports}{CONCLUSIONS AND RECORDS}
 \sub{Conditions on the density and on access}
 \textbf{An arbitrary density at fixed dimension.} The root construction is consistent under grid refinement. Its address needs $d\log_2 B$ qubits, while the full grid contains $B^d$ masses. The measurement and loading costs can erase any benefit of the compact address. No dimension-free convergence rate follows.
 
@@ -371,10 +468,10 @@ The seven-qubit circuit is the first candidate for a live test. More shots reduc
 
 \textbf{Coherent memory.} The hybrid and histogram encoders need no quantum random-access memory (QRAM). A reversible lookup for 65,536 rows would require 16 address bits plus storage and routing. \href{https://arxiv.org/abs/2506.16682}{Shen et al.} reported two- and three-layer bucket-brigade demonstrations with query fidelities up to 0.800 and 0.604. Access at our full benchmark scale remains an assumption in the query analysis.
 
-\callout{\textbf{Open question.} No condition on the underlying density alone is known from these studies to guarantee lower Hellinger error and shorter elapsed time on a quantum processor. A convincing test would fix the output and data access, then charge both systems for loading, fitting, sampling, decoding and the same set of queries.}
+\callout{\textbf{Open question.} No density condition in these studies guarantees both lower Hellinger error and shorter runtime on a quantum processor. The IBM Fez pilot measured the cost of eight output masses. A larger study should repeat matched jobs across calibrations and vary dimension, resolution and shot count.}
 
 \sub{Reproducing the report}
-Run \texttt{python3 -I tools/verify\_results.py} and \texttt{python3 -I tools/verify\_encoding.py} from the \href{\repo}{repository root}. The first checks six archives. The second checks the encoding records. The \enc{README.md}{encoding kit} takes ordinary CSV rows through circuit generation and decodes the supplied simulated counts. These exploratory checks cannot certify analytical proofs or hardware performance.
+To rescore the IBM shots offline, run \texttt{python3 -I tools/verify\_hardware.py} from the \href{\repo}{repository root}. The \hw{README.md}{hardware package} includes the original shots, the CPU controls and the code for repeating the experiment. The \href{\repo/blob/main/REPRODUCING.md}{reproduction guide} covers the simulation and input checks.
 
 \sub{Selected references}
 {\small\setlength{\parskip}{3pt}

@@ -4,15 +4,16 @@ The [paper](paper/progress.pdf) synthesizes several lines of work. Each original
 
 ## 1. Check the records without executing the study programs
 
-From the root of a clean checkout, use Python 3.10 or later. The summary script reads only ZIP members and uses the standard library. The optional first command checks file integrity on systems with GNU coreutils.
+From the root of a clean checkout, use Python 3.10 or later. The three verification scripts use the standard library and read local files only. The optional first command checks file integrity on systems with GNU coreutils.
 
 ~~~sh
 sha256sum --check --quiet SHA256SUMS
 python3 -I tools/verify_results.py
 python3 -I tools/verify_encoding.py
+python3 -I tools/verify_hardware.py
 ~~~
 
-Successful runs end with `All checks passed.` and `All encoding checks passed.` This verifies stored calculations and reported rounding. It cannot certify the proofs, repeat a physical experiment or benchmark the system running the script.
+The hardware check independently decodes 50 densities from the saved CPU pilots and 3,200 raw words, checks the two job records, and rescores the 24 known-law datasets. It checks the archived interval endpoints against the paper. The numerical replay in section 6 regenerates the bootstrap draws. Offline verification cannot certify the proofs or repeat a physical experiment.
 
 | Paper location | Record or calculation | Study package |
 |---|---|---|
@@ -23,7 +24,9 @@ Successful runs end with `All checks passed.` and `All encoding checks passed.` 
 | Table 2 | Separate 240-dataset mode selection comparison in the butterfly follow-up | [Butterfly](studies/three_sample.zip) and [analysis](studies/three_sample.md) |
 | Table 3 | Optical bounds from `reference/comparison.txt` | [Optical sensing](studies/oscillator_lab.zip) |
 | Section 5 | Four-direction comparison from `reference/four.txt` | [Matched photon budgets](studies/squeezed_benchmark.zip) |
-| Section 9 | Local Hessian pilot at an anisotropic peak | [Hessian](studies/hessian_droplets.zip) |
+| Section 9, Table 7 and Figure 3 | Mean population Hellinger scores and paired comparisons on 24 samples | [Hardware and CPU fits](hardware/actual/hardware.json) |
+| Section 10, Tables 8 and 9 | Means within each law and timing breakdowns for both physical jobs | [Coherent](hardware/actual/coherent.json) · [Dephased](hardware/actual/dephased.json) · [Second retrieval](hardware/actual/ibm_verification.json) |
+| Section 11 | Local Hessian pilot at an anisotropic peak | [Hessian](studies/hessian_droplets.zip) |
 
 The original summary script checks Figure 1, the directional experiment, Table 1 and the reductions in section 5. For the remaining results use the linked derivations and study-specific scripts. The [original square-root rotation package](studies/root_circuit.zip) studies a different finite model from the consistent construction in section 1.
 
@@ -111,9 +114,29 @@ Compare with the [48 mapping records](encoding/compiled.csv) and [noise summarie
 
 Each noisy seven-qubit output law was estimated using 262,144 simulated shots. At each smaller budget, 600 multinomial resamples of the estimated law were decoded. This procedure isolates the effect on the fitted distribution under the chosen models. It gives no timing or fidelity measurement for a live device.
 
-## 6. Build the paper
+## 6. Reproduce the IBM Fez comparison offline
 
-The LaTeX source includes both figures and all six tables. A TeX Live installation with pdfLaTeX, Palatino, TeX Gyre Heros, Latin Modern, AMS math, TikZ, booktabs, tabularx, fancyhdr, microtype, geometry and hyperref suffices.
+Use the [hardware study](hardware/) for the full protocol, the [two-page note](hardware/IBM_Fez_Droplet_results.pdf) for the results and the [self-contained ZIP](hardware/IBM_Fez_Droplet_experiment.zip) for a portable copy. From the repository root, a Python 3.12 environment with the recorded package versions can regenerate the inputs and scores without a cloud account.
+
+~~~sh
+python3.12 -m venv build/fez-env
+build/fez-env/bin/python -m pip install -r hardware/requirements.txt
+build/fez-env/bin/python hardware/verify.py hardware/actual/hardware.json
+build/fez-env/bin/python hardware/verify.py hardware/results/offline.json
+build/fez-env/bin/python hardware/check_ibm_layout.py
+~~~
+
+The full verifier matches the input SHA-256 fingerprint, checks the original count decoder, recomputes each score using the Hellinger affinity and regenerates the paired bootstrap intervals. The layout test uses a local FakeFez snapshot. Its circuit depth of 270 is a preflight check. Both physical circuits had depth 269 and 132 CZ gates.
+
+The first input contains hand-set counts. Its score against its own ideal circuit output measures implementation error. The other 24 inputs are independent samples of 256 three-variable observations with known laws. The benchmark times all 25 fits and scores only the 24 known populations. Raw words are packed as integers with wire zero in the low bit. See the [offline study](hardware/OFFLINE.md) for the four laws and their seeds.
+
+To run a new **local simulation** and CPU timing trial, use `build/fez-env/bin/python hardware/benchmark.py --out build/fez-local`. Fresh IBM submissions require an explicit live option and consume quota. The [hardware instructions](hardware/README.md) separate those submissions from verification of the archived results.
+
+The portable archive contains the same hardware records, scripts, independent verifier and required encoding files as the checkout. Run `python3 -I tools/package_hardware.py` from the repository root to rebuild it. Inside the extracted `IBM_Fez_Droplet` directory, `sha256sum --check --quiet SHA256SUMS` verifies the packaged files.
+
+## 7. Build the paper
+
+The LaTeX source includes all three figures and nine tables. A TeX Live installation with pdfLaTeX, Palatino, TeX Gyre Heros, Latin Modern, AMS math, TikZ, booktabs, tabularx, fancyhdr, microtype, geometry and hyperref suffices.
 
 ~~~sh
 mkdir -p build

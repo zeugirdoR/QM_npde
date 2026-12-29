@@ -1,0 +1,6 @@
+# Python 3.12 packages used for the IBM Fez experiment and offline replay.
+numpy==2.6.0
+scipy==1.18.1
+qiskit==2.6.3
+qiskit-ibm-runtime==0.53.0
+qiskit-aer==0.18.4

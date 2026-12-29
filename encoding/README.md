@@ -1,10 +1,10 @@
 # From multivariate observations to a Droplet circuit
 
-[Progress report 02, pages 7–9](../paper/progress.pdf) · [Reproduction commands](../REPRODUCING.md) · [Original 24-file kit](QM_npde_encoding.zip)
+[Progress report 03, pages 7–9](../paper/progress.pdf) · [Reproduction commands](../REPRODUCING.md) · [Original 24-file kit](QM_npde_encoding.zip)
 
 The repository adds the [saved synthetic state](demo_state.json), [input cross-checks](input_path_checks.txt), [loader checks](loader_checks.txt), a [repeat timing](input_audit_repeat.txt) and [package versions](requirements-models.txt) to the original download. Run the examples below from this directory. The reproduction guide gives equivalent commands from the repository root.
 
-This offline kit accompanies [QM_npde at commit fd5dc9b](https://github.com/zeugirdoR/QM_npde/tree/fd5dc9b1ddde8e488341cebe3e038ac653152d21). It adds a CSV front end, a count decoder, an alternative empirical state loader and local compilation tests. It never connects to a quantum service. All observations and counts in the examples are synthetic. No hardware result is claimed.
+This offline kit accompanies [QM_npde at commit fd5dc9b](https://github.com/zeugirdoR/QM_npde/tree/fd5dc9b1ddde8e488341cebe3e038ac653152d21). It adds a CSV front end, a count decoder, an alternative empirical state loader and local compilation tests. It never connects to a quantum service. All observations and counts in the examples are synthetic. The [IBM Fez study](../hardware/) uses this encoder and records the separate physical results.
 
 ## 1. Encode a sample, then decode the returned counts
 
