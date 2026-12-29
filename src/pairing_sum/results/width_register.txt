@@ -1,0 +1,7 @@
+avg circuit vs formula, max error 2.8e-16  chance of the wanted outcome, mean over x 0.0913
+mix circuit vs formula, max error 2.2e-16  chance of the wanted outcome, mean over x 0.0518
+width register ignored = random width per shot: max difference 2.8e-16
+pair: chance 0.0497
+avg   two-qubit gates 80.9 | error of the read-out curve x1000: ideal shots 0.27, noise model 0.82 | hits per 1000 shots, noise model 79
+mix   two-qubit gates 80.9 | error of the read-out curve x1000: ideal shots 0.57, noise model 3.86 | hits per 1000 shots, noise model 44
+pair  two-qubit gates 16.9 | error of the read-out curve x1000: ideal shots 0.45, noise model 0.98 | hits per 1000 shots, noise model 48

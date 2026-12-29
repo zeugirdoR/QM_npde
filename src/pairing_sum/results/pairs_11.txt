@@ -1,0 +1,49 @@
+self-test: hafnian error 0.0e+00, permanent-minor error 2.7e-15
+
+== gaussian, n=11 training points, 1500 repeats (Hellinger^2 x1000, lower is better)
+  kernel average: hindsight 23.60, from data 41.37+-0.94 | fitted Gaussian 26.64+-0.76
+  simple squared real    hindsight  24.95+-0.63 (width 1.55, phase 0.0) | from data  29.61+-0.79 vs kernel -11.76+-0.56 vs fitted  +2.96+-0.72
+  simple squared complex hindsight  24.77+-0.61 (width 1.55, phase 0.8) | from data  33.91+-0.94 vs kernel  -7.46+-0.78 vs fitted  +7.26+-0.80
+  pairings       real    hindsight  34.17+-0.74 (width 2.16, phase 0.0) vs simple  +9.21+-0.59 | from data  35.60+-0.80 vs simple  +6.00+-0.70 vs kernel  -5.76+-0.78 vs fitted  +8.96+-0.79
+  pairings       complex hindsight  28.39+-0.66 (width 1.55, phase 0.8) vs simple  +3.62+-0.41 | from data  46.75+-1.02 vs simple +12.84+-0.96 vs kernel  +5.38+-0.96 vs fitted +20.10+-0.94
+  singles+pairs  real    hindsight  26.34+-0.60 (width 1.55, phase 0.0) vs simple  +1.39+-0.23 | from data  34.38+-0.87 vs simple  +4.77+-0.41 vs kernel  -6.99+-0.40 vs fitted  +7.73+-0.80
+  singles+pairs  complex hindsight  24.74+-0.61 (width 1.12, phase 0.8) vs simple  -0.03+-0.19 | from data  43.40+-0.99 vs simple  +9.49+-0.73 vs kernel  +2.03+-0.63 vs fitted +16.76+-0.91
+  all loops      real    hindsight  25.08+-0.69 (width 3.00, phase 0.0) vs simple  +0.13+-0.30
+  all loops      complex hindsight  24.52+-0.65 (width 3.00, phase 1.2) vs simple  -0.25+-0.21
+  weight pairings give the most extreme point, relative to average, real kernel, by width: 0.08:5.71 0.15:5.06 0.30:4.12 0.58:3.14 1.12:2.38 2.16:1.82
+
+== near: slight skew, n=11 training points, 1500 repeats (Hellinger^2 x1000, lower is better)
+  kernel average: hindsight 23.95, from data 41.61+-0.91 | fitted Gaussian 27.80+-0.75
+  simple squared real    hindsight  25.85+-0.62 (width 1.55, phase 0.0) | from data  29.89+-0.75 vs kernel -11.71+-0.58 vs fitted  +2.10+-0.70
+  simple squared complex hindsight  25.65+-0.61 (width 1.55, phase 0.8) | from data  33.49+-0.87 vs kernel  -8.12+-0.75 vs fitted  +5.69+-0.74
+  pairings       real    hindsight  34.06+-0.85 (width 1.55, phase 0.0) vs simple  +8.21+-0.69 | from data  35.89+-0.81 vs simple  +6.00+-0.67 vs kernel  -5.71+-0.74 vs fitted  +8.10+-0.79
+  pairings       complex hindsight  28.58+-0.64 (width 1.55, phase 0.8) vs simple  +2.93+-0.36 | from data  48.11+-1.08 vs simple +14.63+-0.96 vs kernel  +6.51+-0.99 vs fitted +20.32+-0.99
+  singles+pairs  real    hindsight  27.08+-0.60 (width 1.55, phase 0.0) vs simple  +1.24+-0.23 | from data  34.49+-0.83 vs simple  +4.60+-0.42 vs kernel  -7.12+-0.39 vs fitted  +6.69+-0.78
+  singles+pairs  complex hindsight  25.59+-0.60 (width 1.12, phase 0.8) vs simple  -0.06+-0.19 | from data  44.34+-0.95 vs simple +10.85+-0.70 vs kernel  +2.73+-0.61 vs fitted +16.55+-0.89
+  all loops      real    hindsight  26.09+-0.68 (width 3.00, phase 0.0) vs simple  +0.24+-0.31
+  all loops      complex hindsight  25.55+-0.64 (width 3.00, phase 1.2) vs simple  -0.10+-0.22
+  weight pairings give the most extreme point, relative to average, real kernel, by width: 0.08:5.48 0.15:4.88 0.30:3.96 0.58:3.02 1.12:2.32 2.16:1.79
+
+== near: heavy tail, n=11 training points, 1500 repeats (Hellinger^2 x1000, lower is better)
+  kernel average: hindsight 24.32, from data 40.90+-0.87 | fitted Gaussian 28.02+-0.76
+  simple squared real    hindsight  25.39+-0.62 (width 1.55, phase 0.0) | from data  28.91+-0.73 vs kernel -11.99+-0.53 vs fitted  +0.89+-0.65
+  simple squared complex hindsight  24.91+-0.61 (width 1.55, phase 0.8) | from data  32.08+-0.86 vs kernel  -8.81+-0.76 vs fitted  +4.06+-0.73
+  pairings       real    hindsight  36.41+-0.85 (width 2.16, phase 0.0) vs simple +11.03+-0.70 | from data  37.77+-0.88 vs simple  +8.86+-0.68 vs kernel  -3.13+-0.73 vs fitted  +9.75+-0.83
+  pairings       complex hindsight  29.60+-0.67 (width 2.16, phase 0.8) vs simple  +4.69+-0.37 | from data  46.99+-1.10 vs simple +14.90+-0.99 vs kernel  +6.09+-0.94 vs fitted +18.97+-1.01
+  singles+pairs  real    hindsight  27.55+-0.62 (width 1.55, phase 0.0) vs simple  +2.17+-0.25 | from data  34.53+-0.83 vs simple  +5.62+-0.39 vs kernel  -6.36+-0.39 vs fitted  +6.51+-0.75
+  singles+pairs  complex hindsight  25.76+-0.62 (width 1.55, phase 0.8) vs simple  +0.84+-0.19 | from data  42.55+-0.97 vs simple +10.46+-0.74 vs kernel  +1.65+-0.60 vs fitted +14.53+-0.90
+  all loops      real    hindsight  27.14+-0.71 (width 3.00, phase 0.0) vs simple  +1.76+-0.31
+  all loops      complex hindsight  25.33+-0.65 (width 3.00, phase 1.2) vs simple  +0.42+-0.20
+  weight pairings give the most extreme point, relative to average, real kernel, by width: 0.08:5.96 0.15:5.35 0.30:4.43 0.58:3.41 1.12:2.56 2.16:1.90
+
+== far: two bumps, n=11 training points, 1500 repeats (Hellinger^2 x1000, lower is better)
+  kernel average: hindsight 44.21, from data 61.15+-1.03 | fitted Gaussian 108.65+-0.53
+  simple squared real    hindsight  62.68+-1.24 (width 0.21, phase 0.0) | from data  81.19+-1.13 vs kernel +20.04+-0.80 vs fitted -27.46+-0.88
+  simple squared complex hindsight  62.57+-1.23 (width 0.21, phase 0.4) | from data  84.65+-1.25 vs kernel +23.50+-0.91 vs fitted -24.00+-0.98
+  pairings       real    hindsight  91.85+-0.85 (width 0.80, phase 0.0) vs simple +29.17+-1.05 | from data 100.78+-0.65 vs simple +19.59+-0.96 vs kernel +39.64+-0.87 vs fitted  -7.87+-0.55
+  pairings       complex hindsight  85.19+-1.06 (width 0.58, phase 0.8) vs simple +22.62+-1.08 | from data  98.63+-1.23 vs simple +13.98+-1.09 vs kernel +37.48+-1.09 vs fitted -10.02+-1.00
+  singles+pairs  real    hindsight  45.70+-0.84 (width 0.21, phase 0.0) vs simple -16.99+-0.60 | from data  60.52+-0.92 vs simple -20.67+-0.60 vs kernel  -0.63+-0.54 vs fitted -48.13+-0.72
+  singles+pairs  complex hindsight  44.05+-0.78 (width 0.21, phase 0.8) vs simple -18.52+-0.63 | from data  61.73+-1.00 vs simple -22.92+-0.78 vs kernel  +0.58+-0.68 vs fitted -46.92+-0.78
+  all loops      real    hindsight  62.33+-1.81 (width 0.42, phase 0.0) vs simple  -0.35+-1.16
+  all loops      complex hindsight  60.44+-1.69 (width 0.42, phase 0.4) vs simple  -2.13+-1.03
+  weight pairings give the most extreme point, relative to average, real kernel, by width: 0.08:2.76 0.15:2.37 0.30:1.98 0.58:1.69 1.12:1.55 2.16:1.41

@@ -1,0 +1,11 @@
+t 0.2 circuit amplitude / ((it)^4 haf) = (0.3736+0.6939j)
+t 0.05 circuit amplitude / ((it)^4 haf) = (0.9486+0.2667j)
+t 0.0125 circuit amplitude / ((it)^4 haf) = (0.9967+0.0685j)
+per-pair widths: explicit sum 10.107459233870241  haf of mixed kernel 10.107459233870268
+P(probe=1), all outcomes kept 0.4929359258306074  formula 0.4929359258306082
+width 1.12 rank 3 shortcut/exact 1.00215
+width 1.12 rank 4 shortcut/exact 1.00006
+width 1.12 rank 5 shortcut/exact 1.0
+width 0.3 rank 3 shortcut/exact 1.11524
+width 0.3 rank 4 shortcut/exact 1.00976
+width 0.3 rank 5 shortcut/exact 1.00077

@@ -1,0 +1,36 @@
+== gaussian n=11 R=500: fitted Gaussian 26.59+-1.25
+  simple squared                one width  27.24+-1.26 | averaged  25.30+-1.03 | averaged minus simple averaged +0.00+-0.00
+  circuit t=0.3, pairs          one width  47.74+-1.77 | averaged  46.29+-1.76 | averaged minus simple averaged +20.99+-1.55
+  circuit t=0.785, pairs        one width  86.75+-3.42 | averaged  87.07+-3.46 | averaged minus simple averaged +61.77+-3.40
+  circuit t=0.3, singles too    one width  40.18+-1.47 | averaged  36.00+-1.29 | averaged minus simple averaged +10.70+-0.78
+  circuit t=0.785, singles too  one width  61.49+-2.02 | averaged  51.12+-1.70 | averaged minus simple averaged +25.82+-1.40
+== near: slight skew n=11 R=500: fitted Gaussian 28.09+-1.30
+  simple squared                one width  27.81+-1.24 | averaged  26.39+-1.05 | averaged minus simple averaged +0.00+-0.00
+  circuit t=0.3, pairs          one width  49.56+-1.81 | averaged  47.91+-1.77 | averaged minus simple averaged +21.52+-1.56
+  circuit t=0.785, pairs        one width  88.08+-3.33 | averaged  87.84+-3.37 | averaged minus simple averaged +61.45+-3.30
+  circuit t=0.3, singles too    one width  39.96+-1.51 | averaged  36.73+-1.31 | averaged minus simple averaged +10.34+-0.81
+  circuit t=0.785, singles too  one width  61.54+-2.00 | averaged  51.42+-1.73 | averaged minus simple averaged +25.03+-1.39
+== near: heavy tail n=11 R=400: fitted Gaussian 28.46+-1.47
+  simple squared                one width  29.10+-1.53 | averaged  26.83+-1.27 | averaged minus simple averaged +0.00+-0.00
+  circuit t=0.3, pairs          one width  56.86+-2.34 | averaged  54.43+-2.35 | averaged minus simple averaged +27.60+-2.13
+  circuit t=0.785, pairs        one width 101.69+-4.77 | averaged 101.76+-4.82 | averaged minus simple averaged +74.93+-4.76
+  circuit t=0.3, singles too    one width  46.43+-1.87 | averaged  41.24+-1.67 | averaged minus simple averaged +14.40+-1.03
+  circuit t=0.785, singles too  one width  66.64+-2.35 | averaged  56.15+-2.10 | averaged minus simple averaged +29.32+-1.73
+== far: two bumps n=11 R=400: fitted Gaussian 110.04+-1.18
+  simple squared                one width  82.86+-2.34 | averaged  77.94+-2.01 | averaged minus simple averaged +0.00+-0.00
+  circuit t=0.3, pairs          one width 106.42+-1.43 | averaged 112.08+-1.35 | averaged minus simple averaged +34.14+-1.99
+  circuit t=0.785, pairs        one width 145.25+-2.09 | averaged 144.64+-2.05 | averaged minus simple averaged +66.70+-2.69
+  circuit t=0.3, singles too    one width  55.01+-1.72 | averaged  56.88+-1.64 | averaged minus simple averaged -21.06+-1.02
+  circuit t=0.785, singles too  one width  90.27+-2.48 | averaged  75.37+-2.11 | averaged minus simple averaged -2.57+-1.69
+== gaussian n=15 R=150: fitted Gaussian 20.46+-1.77
+  simple squared                one width  22.48+-1.97 | averaged  20.94+-1.69 | averaged minus simple averaged +0.00+-0.00
+  circuit t=0.3, pairs          one width  50.29+-3.13 | averaged  49.40+-3.27 | averaged minus simple averaged +28.46+-2.88
+  circuit t=0.785, pairs        one width  84.65+-5.05 | averaged  83.89+-5.18 | averaged minus simple averaged +62.94+-4.94
+  circuit t=0.3, singles too    one width  38.38+-2.28 | averaged  34.43+-2.22 | averaged minus simple averaged +13.49+-1.51
+  circuit t=0.785, singles too  one width  55.38+-3.32 | averaged  46.33+-3.04 | averaged minus simple averaged +25.39+-2.75
+== near: slight skew n=15 R=150: fitted Gaussian 18.46+-1.50
+  simple squared                one width  22.93+-2.18 | averaged  20.34+-1.71 | averaged minus simple averaged +0.00+-0.00
+  circuit t=0.3, pairs          one width  49.56+-2.95 | averaged  48.91+-3.13 | averaged minus simple averaged +28.56+-3.26
+  circuit t=0.785, pairs        one width  86.19+-5.09 | averaged  86.18+-5.23 | averaged minus simple averaged +65.84+-5.36
+  circuit t=0.3, singles too    one width  37.72+-2.36 | averaged  33.81+-2.11 | averaged minus simple averaged +13.47+-1.64
+  circuit t=0.785, singles too  one width  55.99+-3.23 | averaged  45.58+-2.75 | averaged minus simple averaged +25.24+-2.55

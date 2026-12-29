@@ -1,0 +1,60 @@
+== gaussian n=15 R=300  (error x1000; differences: vs simple squared averaged, vs 1997 classical averaged) typical width: 1997 weights 0.043, normalized 2.334
+  fitted Gaussian                         19.42+-1.31    -2.23+-0.97   -32.66+-4.62
+  ordinary kernel, one width              33.99+-1.55   +12.35+-0.98   -18.08+-4.43
+  1997 classical paths, averaged          52.07+-4.62   +30.43+-4.46    +0.00+-0.00
+  simple squared, one width               22.27+-1.40    +0.62+-0.48   -29.81+-4.46
+  simple squared, averaged                21.64+-1.14    +0.00+-0.00   -30.43+-4.46
+  pairs, one width                        30.70+-1.49    +9.05+-1.18   -21.38+-4.19
+  pairs, averaged, 1997 weights          609.90+-12.91  +588.26+-12.88  +557.83+-12.13
+  pairs, averaged, normalized weights     37.37+-1.63   +15.73+-1.49   -14.70+-4.11
+  pairs, averaged, predictive weights     29.11+-1.45    +7.47+-1.15   -22.96+-4.17
+  pairs, widths interfere (shared)        36.84+-2.02   +15.20+-1.87   -15.23+-3.59
+  pairs, widths interfere (per pair)      52.65+-3.06   +31.00+-2.92    +0.57+-3.15
+  pairs, per pair, spread 4x, tuned       31.09+-1.46    +9.45+-1.14   -20.98+-4.18
+  singles+pairs, one width                27.40+-1.48    +5.76+-0.83   -24.67+-4.37
+  singles+pairs, averaged                 25.49+-1.25    +3.84+-0.50   -26.59+-4.34
+== near: slight skew n=15 R=300  (error x1000; differences: vs simple squared averaged, vs 1997 classical averaged) typical width: 1997 weights 0.045, normalized 2.339
+  fitted Gaussian                         19.54+-1.23    -1.82+-0.92   -28.03+-3.87
+  ordinary kernel, one width              33.30+-1.42   +11.94+-0.88   -14.27+-3.63
+  1997 classical paths, averaged          47.58+-4.00   +26.22+-3.69    +0.00+-0.00
+  simple squared, one width               20.95+-1.18    -0.41+-0.37   -26.63+-3.69
+  simple squared, averaged                21.36+-1.08    +0.00+-0.00   -26.22+-3.69
+  pairs, one width                        32.23+-1.55   +10.87+-1.25   -15.35+-3.40
+  pairs, averaged, 1997 weights          594.17+-12.99  +572.81+-12.89  +546.59+-12.25
+  pairs, averaged, normalized weights     37.97+-1.81   +16.61+-1.52    -9.61+-3.24
+  pairs, averaged, predictive weights     30.33+-1.48    +8.97+-1.15   -17.24+-3.38
+  pairs, widths interfere (shared)        37.08+-2.26   +15.72+-1.97   -10.50+-2.61
+  pairs, widths interfere (per pair)      52.14+-3.29   +30.78+-3.04    +4.56+-2.01
+  pairs, per pair, spread 4x, tuned       33.28+-1.57   +11.92+-1.30   -14.30+-3.43
+  singles+pairs, one width                28.45+-1.42    +7.09+-0.92   -19.12+-3.64
+  singles+pairs, averaged                 25.39+-1.14    +4.03+-0.51   -22.19+-3.56
+== near: heavy tail n=15 R=300  (error x1000; differences: vs simple squared averaged, vs 1997 classical averaged) typical width: 1997 weights 0.048, normalized 2.353
+  fitted Gaussian                         21.60+-1.32    -0.87+-0.99   -42.18+-6.15
+  ordinary kernel, one width              34.82+-1.43   +12.35+-0.75   -28.96+-5.85
+  1997 classical paths, averaged          63.77+-6.21   +41.30+-5.94    +0.00+-0.00
+  simple squared, one width               23.20+-1.28    +0.73+-0.39   -40.57+-5.93
+  simple squared, averaged                22.47+-1.12    +0.00+-0.00   -41.30+-5.94
+  pairs, one width                        36.58+-1.78   +14.11+-1.31   -27.19+-5.32
+  pairs, averaged, 1997 weights          640.26+-13.28  +617.79+-13.19  +576.49+-12.47
+  pairs, averaged, normalized weights     43.40+-2.56   +20.93+-2.27   -20.37+-4.55
+  pairs, averaged, predictive weights     35.32+-1.77   +12.85+-1.33   -28.45+-5.31
+  pairs, widths interfere (shared)        47.06+-3.49   +24.59+-3.20   -16.71+-3.57
+  pairs, widths interfere (per pair)      67.22+-4.38   +44.75+-4.10    +3.45+-3.20
+  pairs, per pair, spread 4x, tuned       37.30+-1.82   +14.83+-1.35   -26.47+-5.23
+  singles+pairs, one width                31.21+-1.62    +8.74+-0.97   -32.56+-5.82
+  singles+pairs, averaged                 28.51+-1.39    +6.04+-0.64   -35.26+-5.75
+== far: two bumps n=15 R=300  (error x1000; differences: vs simple squared averaged, vs 1997 classical averaged) typical width: 1997 weights 0.035, normalized 1.729
+  fitted Gaussian                        104.55+-1.00   +39.64+-1.44   +61.22+-2.34
+  ordinary kernel, one width              44.08+-1.45   -20.83+-0.96    +0.75+-2.13
+  1997 classical paths, averaged          43.33+-2.59   -21.58+-2.39    +0.00+-0.00
+  simple squared, one width               64.04+-2.31    -0.87+-0.68   +20.71+-2.52
+  simple squared, averaged                64.91+-2.00    +0.00+-0.00   +21.58+-2.39
+  pairs, one width                        85.25+-1.45   +20.34+-1.60   +41.91+-2.44
+  pairs, averaged, 1997 weights          471.26+-9.86  +406.35+-10.00  +427.92+-9.54
+  pairs, averaged, normalized weights    117.15+-1.08   +52.24+-2.03   +73.82+-2.63
+  pairs, averaged, predictive weights     92.43+-1.21   +27.52+-1.67   +49.09+-2.40
+  pairs, widths interfere (shared)       104.45+-1.28   +39.54+-1.93   +61.12+-2.39
+  pairs, widths interfere (per pair)      56.29+-1.33    -8.62+-1.56   +12.96+-2.03
+  pairs, per pair, spread 4x, tuned       78.13+-1.42   +13.22+-1.55   +34.80+-2.47
+  singles+pairs, one width                48.81+-1.69   -16.10+-1.04    +5.48+-2.10
+  singles+pairs, averaged                 50.37+-1.56   -14.54+-0.89    +7.04+-2.09
