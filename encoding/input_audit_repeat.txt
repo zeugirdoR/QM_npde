@@ -1,0 +1,5 @@
+N  features_ms  qasm_ms  cached_decode_ms  median_QASM_bytes  CX
+256 3.2725 0.5223 0.3282 25355.5000 504.0000
+4096 3.3673 0.5259 0.3387 25352.0000 504.0000
+65536 4.2468 0.5396 0.3327 25354.0000 504.0000
+Distinct demo programs after reordering only the third split: 4

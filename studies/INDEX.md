@@ -5,6 +5,18 @@ Start with the [progress paper](../paper/progress.pdf) or [reproduction guide](.
 Each **bundle** is a complete archived package for that study or check. **Code** opens a browsing copy of its sources. Standalone early studies have direct script links. The final lists include additional circuits, demonstrations and the invariant-distance tests.
 
 
+## Data encoding and hardware feasibility
+
+[Sections 6–8 of the report](../paper/progress.pdf) track the cost of loading individual rows, preparing a histogram state and sending selected features to a quantum circuit. The [encoding folder](../encoding/) includes a CSV example and [downloadable kit](../encoding/QM_npde_encoding.zip). The numerical comparisons use offline models.
+
+| Result | Implementation | Records |
+|---|---|---|
+| Empirical state preparation | [Histogram compiler](../encoding/load_histogram.py) | [Amplitude checks](../encoding/loader_checks.txt) |
+| Data to circuit and back | [CSV interface](../encoding/hybrid.py) | [Input checks](../encoding/input_path_checks.txt) |
+| Host overhead | [Timing protocol](../encoding/input_audit.py) | [Times](../encoding/input_audit.txt) |
+| Hardware mapping | [Qiskit transpilation](../encoding/compile_cost.py) | [Gate counts and depths](../encoding/compiled.csv) |
+| Decoder sensitivity | [Aer simulation](../encoding/noise_check.py) | [Distances](../encoding/noise.txt) |
+
 ## Photonic designs, geometry and physical access
 
 | Report or technical note | Materials |

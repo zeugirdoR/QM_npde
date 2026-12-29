@@ -25,6 +25,7 @@
 \linespread{1.045}
 \newcommand{\repo}{https://github.com/zeugirdoR/QM_npde}
 \newcommand{\study}[2]{\href{\repo/blob/main/studies/#1}{#2}}
+\newcommand{\enc}[2]{\href{\repo/blob/main/encoding/#1}{#2}}
 \newcommand{\hdr}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\hdr{QM\_npde}\quad{\sffamily\footnotesize\color{quiet}QUANTUM INFERENCE}}
@@ -51,9 +52,9 @@
 \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
 \pdfbookmark[1]{Overview}{overview}
 {\sffamily\bfseries\fontsize{26}{29}\selectfont Quantum Droplets for multivariate\\nonparametric density estimation\par}
-{\sffamily\color{quiet}QM\_npde research project\quad\textbullet\quad 29 December 2026\quad\textbullet\quad Progress report 01\par}
+{\sffamily\color{quiet}QM\_npde research project\quad\textbullet\quad 29 December 2026\quad\textbullet\quad Progress report 02\par}
 \sub{Abstract}
-Can a quantum circuit estimate an unknown joint density more accurately and in less time than a classical computer given the same observations? We construct a circuit that prepares the empirical square root, smooths its amplitudes and yields a normalized joint density without postselection. We prove Hellinger consistency at fixed dimension. Strong high-order dependence produces striking gains over estimators that omit the relevant interaction. A classical calculation of that interaction reproduces the gain. In two wider simulation studies, simpler classical rules also achieved lower mean Hellinger distance than the tested coherent circuits. No quantum processor was timed.
+Can a quantum circuit estimate an unknown joint density more accurately and in less time than a classical computer given the same observations? We construct a circuit that prepares the empirical square root, smooths its amplitudes and yields a normalized joint density without postselection. We prove Hellinger consistency at fixed dimension. Strong high-order dependence produces striking gains over estimators that omit the relevant interaction. A classical calculation of that interaction reproduces the gain. In two wider simulation studies, simpler classical rules also achieved lower mean Hellinger distance than the tested coherent circuits. We also traced the input from rows to gates. A 15-qubit hybrid circuit uses 30 angles after a classical fit. A 12-qubit loader for the whole empirical root requires thousands of two-qubit gates. Hardware feasibility was assessed by offline compilation and simulation.
 
 A different conclusion holds when the probes encounter the physical source directly. Under specified optical access and noise assumptions, the project derives separated worst-case bounds for integrated squared error. These bounds concern information per exposure. They leave open the computational question for stored data.
 
@@ -242,7 +243,123 @@ At 8.5263 incident photons per scheduled use and $\eta=0.931$, a separate calcul
 An independent squeezer has lower noise along one known axis. If the same drive can act on two independent probes at gains $1/\sqrt2$, they reproduce the joint readout. The broad-class comparison with independent squeezing remains open at $10^6$ and $10^7$ slots. At $10^{10}$ slots our bound favors independent projections over this fixed joint readout. Neither optical comparison establishes a Hellinger or runtime advantage on stored files.
 \guide{\study{oscillator_lab.pdf}{Optical assumptions and bounds}\sel\study{squeezed_benchmark.pdf}{Matched photon budgets}\sel\study{projection_advantage.pdf}{Random projections}}
 
-\pagehead{06}{What the evidence supports}{CONCLUSIONS AND RECORDS}
+\pagehead{06}{What does it cost to load the sample?}{STATE PREPARATION}
+A sample of $N$ rows and $d$ variables has $Nd$ entries. Reading and binning them costs $O(Nd)$ at fixed numerical precision. With $b$ bits per variable, $m=bd$ address qubits label $M=2^m$ cells. For eight bins per axis, four variables need 12 address qubits and 4,096 cells. Ten need only 30 address qubits but already have over a billion cells. The register size gives little indication of preparation time.
+
+\sub{Sequential loading with a classical count record}
+In section 1 an observation with address $x$ transfers amplitude out of the reservoir. The supplied decomposition computes and uncomputes a conjunction on $m$ address bits. Each row uses $2(m-1)$ Toffoli gates, two $R_y$ rotations and $2+2w(x)$ direct CNOT gates, where $w$ counts set bits. This costs $O(Nm)$ controlled gates per pass. For $d=4$ and $b=3$ the full implementation has 33 qubits including marker, flags and workspace. The address alone uses 12.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Sequential loading}& Histogram tree\\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Rows & Toffoli gates & Estimated total CNOTs & CNOTs\\
+\midrule
+256 & 5,632 & 37,376 & 4,094\\
+4,096 & 90,112 & 598,016 & 4,094\\
+65,536 & 1,441,792 & 9,568,256 & 4,094\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{\textbf{Table 4.} One preparation of the unsmoothed empirical root on 4,096 cells. The sequential estimate assumes six CNOTs per Toffoli and mean address weight six, hence 146 CNOTs per row. These are implementation counts before hardware mapping, smoothing, amplification or repeated shots.}
+
+\sub{Prepare the same root from a histogram}
+The empirical root depends on counts alone. At a binary address prefix, let $L$ and $R$ be the counts in its two children. A controlled rotation of the next bit by
+\[
+ \theta=2\operatorname{atan2}(\sqrt R,\sqrt L)
+ \quad\text{gives}\quad
+ \sqrt{\frac{L}{L+R}}\ket0+\sqrt{\frac{R}{L+R}}\ket1 .
+\]
+Use angle zero on empty branches. Multiplying the conditional probabilities down a path telescopes to $n_j/N$ at leaf $j$. A Gray-code sequence of \href{https://arxiv.org/abs/quant-ph/0407010}{uniformly controlled rotations} uses $2^k$ rotations at level $k$ and $2^k$ CNOTs for $k>0$. Summing over the levels gives $M-1$ rotations and $M-2$ CNOTs on $m$ qubits. The dense angle compiler costs $O(M\log M)$ after binning.
+
+The maximum absolute amplitude error over three seeded ideal checks was $1.90\times10^{-15}$. At 65,536 rows the estimated CNOT count falls by a factor of about 2,337. This saving comes from aggregating repeated addresses on the host. The state cannot recover individual rows, and each destructive readout requires fresh preparation. The exponential dependence on $bd$ remains.
+
+\callout{\textbf{Cost per shot.} At 65,536 rows, even a single sequential pass uses over a million Toffoli gates. The histogram tree removes the dependence of gate count on sample size at fixed resolution. Neither count includes the repeated preparations used by amplitude amplification.}
+\guide{\enc{load_histogram.py}{Histogram compiler}\sel\enc{demo12.qasm}{12-qubit program}\sel\enc{loader_checks.txt}{Amplitude checks}\sel\study{full_root_derivation.md}{Sequential circuit}}
+
+\pagehead{07}{How 65,536 rows become 30 angles}{HYBRID INPUT}
+The connected estimator from section 3 sends a fixed number of features to the quantum processor. Preparing those features already requires a statistical fit. Two datasets can produce the same quantum input while retaining different classical pilots and giving different final estimates.
+
+\sub{What crosses the device boundary}
+\textbf{1.\ Fit the pilot locally.} Scale each variable into $[0,1)$, record the coordinate map and bin the rows. The program uses the first 75\% of rows to fit candidates, selects on the last 25\% and refits on all rows. Separately, it computes Walsh statistics on three disjoint groups. The three group histograms alone can lose information about the pilot split.
+
+\textbf{2.\ Encode the selected modes.} Rank the absolute nonconstant coefficients of the pilot root. For each selected mode $i$, compute agreement $F_i$ and centered score $T_i$ as in section 3. The device starts in the product state
+\[
+  \bigotimes_{i=1}^k R_z(\lambda T_i)\,R_y(\arccos F_i)\ket0 .
+\]
+The seven-qubit example takes 14 angles. All three 15-qubit fitted programs take 30. The same settings can be reused for 64 shots, with fresh state preparation on each shot. IBM's \href{https://quantum.cloud.ibm.com/docs/en/guides/sampler-examples}{parameterized circuit interface} also permits batching settings. The supplied files contain explicit angles.
+
+\textbf{3.\ Decode locally.} Save the wire order with the pilot. Use every measured word to estimate the $k$ means. Combine these with 4,080 classical scores when $M=4,096$ and $k=15$. Project the gains onto the fixed budget, invert the Walsh transform, square and normalize. The decoder still stores $O(M)$ values. Numerical ties can change the wire order across software versions.
+
+\sub{Measured host work}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Rows & Pilot, features and angles & Emit OpenQASM & Cached decode\\
+\midrule
+256 & 3.656 ms & 0.606 ms & 0.348 ms\\
+4,096 & 3.813 ms & 0.600 ms & 0.369 ms\\
+65,536 & 4.725 ms & 0.598 ms & 0.359 ms\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{\textbf{Table 5.} Median of ten per-dataset medians per row, five repeats after warmup, one CPU thread. Cases span five families in 3--6 dimensions at 4,096 cells. The study decoder uses a compiled projection. The portable CSV wrapper uses NumPy. Timings exclude file I/O, offline tuning, device compilation, network, simulation, quantum execution and density queries.}
+
+At fixed precision and for a fixed pilot library, host work scales approximately as $O(Nd+M\log M)$. More bits enlarge both the grid and the implemented candidate library. The released hybrid code accepts at least 16 rows, $d\ge2$ and $2\le bd\le16$. The small quantum input is possible because the classical computer keeps the rest of the fit.
+
+\textbf{End-to-end check.} We regenerated the seven-qubit input from the example CSV and recovered all eight archived cell masses to within $10^{-15}$. For a periodic chain at each sample size, the portable decoder also agreed with the original 15-qubit simulation to within $10^{-15}$ in every cell using identical counts and wire order.
+\guide{\enc{hybrid.py}{CSV encoder and decoder}\sel\enc{demo.csv}{Example rows}\sel\enc{input_audit.txt}{CPU records}\sel\enc{input_audit.py}{Timing protocol}}
+
+\pagehead{08}{Which experiments can run today?}{HARDWARE FEASIBILITY}
+We compiled the actual programs for two \href{https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/fake-provider}{offline IBM device snapshots}. Every mapped instruction and wire combination passed the target check. This establishes compatibility with the recorded instruction sets. A live processor may have different calibrations, gate errors or available connections. No circuit was submitted to hardware.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& & &\multicolumn{2}{c}{Mapped two-qubit gates}\\
+\cmidrule(l){4-5}
+Circuit & Logical qubits & Input CNOTs & FakeMiami & FakeFez\\
+\midrule
+Small butterfly & 7 & 162 & 102--105 & 132--138\\
+Fitted butterfly & 15 & 504 & 369--387 & 561--570\\
+Histogram tree & 12 & 4,094 & 5,850--6,330 & 8,295--9,074\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallnote{\textbf{Table 6.} Qiskit 2.6.3 and IBM Runtime 0.53.0, optimization level 3, seeds 14, 32 and 75. The 15-qubit range covers three sample sizes. The input column counts all logical CNOTs before compilation. The compiler can consolidate interactions or add routing gates. The tree prepares only the empirical root.}
+
+\sub{How much does noise change the decoded density?}
+For the seven-qubit example, compare the decoded cell law $\widehat q$ with $q_\star$, the output of the same decoder given exact noiseless means. We estimate $\E H(\widehat q,q_\star)$ for a fixed 256-row input. This measures implementation error. It leaves population error $H(\widehat q,f)$ unmeasured.
+
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=.70cm]
+\foreach \x in {0,2,4,6,8}{
+ \draw[rulec,thin] (\x,-.45)--(\x,2.47);
+ \node[below,font=\sffamily\scriptsize,text=quiet] at (\x,-.5) {\x};}
+\foreach \y/\labeltext/\a/\bval in {2/Ideal/4.578/1.185,1/FakeMiami/6.550/3.553,0/FakeFez/8.499/6.222}{
+ \node[anchor=east,font=\sffamily\small] at (-.15,\y) {\labeltext};
+ \draw[line width=1pt,rulec] (\bval,\y)--(\a,\y);
+ \fill[teal] (\bval,\y) circle (2.4pt);
+ \node[fill=rust,inner sep=2.15pt] at (\a,\y) {};
+ \node[anchor=south,inner sep=2pt,font=\sffamily\scriptsize\bfseries,text=teal] at (\bval,\y+.06) {\bval};
+ \node[anchor=south,inner sep=2pt,font=\sffamily\scriptsize\bfseries,text=rust] at (\a,\y+.06) {\a};}
+\node[anchor=west,font=\sffamily\footnotesize,text=quiet] at (-1.92,-1.52) {Mean $H$ in thousandths};
+\fill[teal] (3.1,-1.52) circle (2.4pt);
+\node[anchor=west,font=\sffamily\footnotesize,text=teal] at (3.21,-1.52) {1,024 shots};
+\node[fill=rust,inner sep=2.15pt] at (6.02,-1.52) {};
+\node[anchor=west,font=\sffamily\footnotesize,text=rust] at (6.13,-1.52) {64 shots};
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\smallnote{\textbf{Figure 2.} Each point averages 600 multinomial resamples. Qiskit Aer 0.18.4 estimated each noisy word law from 262,144 simulated shots at mapping seed 14. The ideal law came from a statevector. Monte Carlo standard errors for the six means ranged from 0.000018 to 0.000127. They exclude device drift and uncertainty in the noise models.}
+
+At high shot count, the two modeled word distributions differed from the ideal by $H=0.148$ and $0.219$. Feeding those same distributions through the decoder gave discrepancies of $0.00335$ and $0.00609$. This attenuation on a single input gives no general bound on how much information the decoder retains.
+
+The seven-qubit circuit is the first candidate for a live test. More shots reduced sampling error but left a gap under both noise models. The 15-qubit circuit merits a separate noise and timing test. The 12-qubit tree required 4,510--6,651 two-qubit layers before any smoothing. A small register alone gives little assurance that a useful signal survives.
+\guide{\enc{compiled.csv}{Mapping records}\sel\enc{compile_cost.py}{Compiler test}\sel\enc{noise.txt}{Noise records}\sel\enc{noise_check.py}{Noise simulation}\sel\enc{README.md}{Run the examples}}
+
+\pagehead{09}{What the evidence supports}{CONCLUSIONS AND RECORDS}
 \sub{Conditions on the density and on access}
 \textbf{An arbitrary density at fixed dimension.} The root construction is consistent under grid refinement. Its address needs $d\log_2 B$ qubits, while the full grid contains $B^d$ masses. The measurement and loading costs can erase any benefit of the compact address. No dimension-free convergence rate follows.
 
@@ -252,10 +369,12 @@ An independent squeezer has lower noise along one known axis. If the same drive 
 
 \textbf{A physical source.} A single, unsplittable encoding of each event and several relevant directions can favor an entangled probe. The comparison depends on the allowed probes, the noise, the resolution and the loss. A stored copy of every displacement changes the information available.
 
+\textbf{Coherent memory.} The hybrid and histogram encoders need no quantum random-access memory (QRAM). A reversible lookup for 65,536 rows would require 16 address bits plus storage and routing. \href{https://arxiv.org/abs/2506.16682}{Shen et al.} reported two- and three-layer bucket-brigade demonstrations with query fidelities up to 0.800 and 0.604. Access at our full benchmark scale remains an assumption in the query analysis.
+
 \callout{\textbf{Open question.} No condition on the underlying density alone is known from these studies to guarantee lower Hellinger error and shorter elapsed time on a quantum processor. A convincing test would fix the output and data access, then charge both systems for loading, fitting, sampling, decoding and the same set of queries.}
 
 \sub{Reproducing the report}
-From a clone of \href{\repo}{zeugirdoR/QM\_npde}, run \texttt{python3 -I tools/verify\_results.py}. It recomputes headline summaries from six archives and checks the parity identity. Each study bundle contains its own evidence and instructions. The checker reads saved records. It cannot validate a physical channel, certify an analytical proof or measure hardware. The \href{\repo/tree/main/examples/three_sample}{seven-qubit example} includes OpenQASM and a decoder. The studies are exploratory. No test suite is a representative sample of all densities.
+Run \texttt{python3 -I tools/verify\_results.py} and \texttt{python3 -I tools/verify\_encoding.py} from the \href{\repo}{repository root}. The first checks six archives. The second checks the encoding records. The \enc{README.md}{encoding kit} takes ordinary CSV rows through circuit generation and decodes the supplied simulated counts. These exploratory checks cannot certify analytical proofs or hardware performance.
 
 \sub{Selected references}
 {\small\setlength{\parskip}{3pt}

@@ -1,0 +1,6 @@
+# Tested together on Python 3.12 for offline checks. No QPU access.
+numpy==2.6.0
+scipy==1.18.1
+qiskit==2.6.3
+qiskit-ibm-runtime==0.53.0
+qiskit-aer==0.18.4

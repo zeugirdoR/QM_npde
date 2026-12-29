@@ -1,0 +1,11 @@
+ideal H(word,ideal word) 0.0 H(decoded,ideal decoded) 0.0
+64 shots, mean H(decoded,ideal decoded) 0.004578 MCSE 7.3e-05
+1024 shots, mean H(decoded,ideal decoded) 0.001185 MCSE 1.8e-05
+OrderedDict({'sx': 272, 'rz': 200, 'cz': 102, 'measure': 7, 'x': 4}) 128
+fake_miami H(word,ideal word) 0.147989 H(decoded,ideal decoded) 0.003346
+64 shots, mean H(decoded,ideal decoded) 0.00655 MCSE 0.000109
+1024 shots, mean H(decoded,ideal decoded) 0.003553 MCSE 3.7e-05
+OrderedDict({'sx': 337, 'rz': 233, 'cz': 132, 'measure': 7, 'x': 6}) 128
+fake_fez H(word,ideal word) 0.218917 H(decoded,ideal decoded) 0.006087
+64 shots, mean H(decoded,ideal decoded) 0.008499 MCSE 0.000127
+1024 shots, mean H(decoded,ideal decoded) 0.006222 MCSE 3.9e-05

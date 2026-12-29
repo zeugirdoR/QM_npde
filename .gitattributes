@@ -3,3 +3,5 @@ studies/*.zip binary
 studies/*.pdf binary
 studies/*.png binary
 paper/*.pdf binary
+encoding/*.zip binary
+encoding/compiled.csv whitespace=cr-at-eol

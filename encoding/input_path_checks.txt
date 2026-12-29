@@ -1,0 +1,6 @@
+Seven wires, CSV to decoded mass, maximum difference 6.94e-17
+Seven-wire state matches the archived program up to global phase.
+Twelve wires, maximum amplitude error 3.02e-16
+Fifteen wires, 256 rows, maximum mass difference 2.17e-18
+Fifteen wires, 4096 rows, maximum mass difference 5.42e-19
+Fifteen wires, 65536 rows, maximum mass difference 6.51e-19

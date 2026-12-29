@@ -9,9 +9,10 @@ From the root of a clean checkout, use Python 3.10 or later. The summary script 
 ~~~sh
 sha256sum --check --quiet SHA256SUMS
 python3 -I tools/verify_results.py
+python3 -I tools/verify_encoding.py
 ~~~
 
-A successful run ends with `All checks passed.` This verifies stored calculations and reported rounding. It cannot certify the proofs, repeat a physical experiment or benchmark the system running the script.
+Successful runs end with `All checks passed.` and `All encoding checks passed.` This verifies stored calculations and reported rounding. It cannot certify the proofs, repeat a physical experiment or benchmark the system running the script.
 
 | Paper location | Record or calculation | Study package |
 |---|---|---|
@@ -22,9 +23,9 @@ A successful run ends with `All checks passed.` This verifies stored calculation
 | Table 2 | Separate 240-dataset mode selection comparison in the butterfly follow-up | [Butterfly](studies/three_sample.zip) and [analysis](studies/three_sample.md) |
 | Table 3 | Optical bounds from `reference/comparison.txt` | [Optical sensing](studies/oscillator_lab.zip) |
 | Section 5 | Four-direction comparison from `reference/four.txt` | [Matched photon budgets](studies/squeezed_benchmark.zip) |
-| Section 6 | Local Hessian pilot at an anisotropic peak | [Hessian](studies/hessian_droplets.zip) |
+| Section 9 | Local Hessian pilot at an anisotropic peak | [Hessian](studies/hessian_droplets.zip) |
 
-The summary script checks Figure 1, the directional experiment, Table 1 and the reductions in section 5. For the remaining results use the linked derivations and study-specific scripts. The [original square-root rotation package](studies/root_circuit.zip) studies a different finite model from the consistent construction in section 1.
+The original summary script checks Figure 1, the directional experiment, Table 1 and the reductions in section 5. For the remaining results use the linked derivations and study-specific scripts. The [original square-root rotation package](studies/root_circuit.zip) studies a different finite model from the consistent construction in section 1.
 
 ## 2. Decode one circuit
 
@@ -61,9 +62,58 @@ The two studies in Table 1 each use two disjoint cohorts of 240 primary datasets
 
 The CPU statistic is the median over 30 balanced datasets of the median of three timed trials after a warmup. Fitting and 1,024 queries are timed. Offline calibration, truth integration, compilation and device access are excluded. CPU simulation time cannot estimate quantum hardware runtime. Directional routing uses a separate 24-case comparison at 48 dimensions. Optical comparisons count scheduled physical exposures and use integrated squared error.
 
-## 5. Build the paper
+## 5. From CSV observations to gate counts and decoded probabilities
 
-The LaTeX source includes the chart and tables. A TeX Live installation with pdfLaTeX, Palatino, TeX Gyre Heros, Latin Modern, AMS math, TikZ, booktabs, tabularx, fancyhdr, microtype, geometry and hyperref suffices.
+Sections 6–8 of the paper introduce three different costs. Table 4 counts full-state preparation, Table 5 times classical feature preparation and decoding, and Table 6 counts gates after hardware mapping. Figure 2 compares decoded outputs with the ideal decoder output for a single fixed sample. Those distances answer a different question from the population Hellinger scores in Table 1.
+
+### Reproduce the seven-qubit input and the 12-qubit loader
+
+Use a Python 3.12 environment with NumPy and SciPy. The commands below run from the repository root. The supplied CSV and counts are synthetic. Keep private rows, generated programs and saved decoder states in a private location. The repository ignores the top-level build folder.
+
+~~~sh
+mkdir -p build/encoding
+python3 encoding/hybrid.py encode encoding/demo.csv --bits 1 --modes encoding/demo_modes.json --output build/encoding
+python3 encoding/hybrid.py decode build/encoding/state.json encoding/counts.json > build/encoding/decoded.json
+python3 tools/check_input_path.py
+python3 encoding/load_histogram.py --check -o build/encoding/demo12.qasm
+~~~
+
+The first two commands recreate [seven.qasm](encoding/seven.qasm) up to numerical precision and recover [eight masses and density heights](encoding/decoded.json). The saved [wire order](encoding/demo_modes.json) resolves near ties reproducibly. For independent observations omit the demo modes and use the resulting state with the matching terminal counts. The [encoder guide](encoding/README.md) describes coordinate scaling, bit ordering and grid limits.
+
+The final command checks three seeded 4,096-cell histograms and emits the largest sample's empirical-root circuit. The [recorded checks](encoding/loader_checks.txt) cover preparation before smoothing. The explicit statevector check requires at most 12 address bits. Export alone accepts up to 20.
+
+### Rerun the classical timing and 15-qubit checks
+
+Extract [the butterfly package](studies/three_sample.zip) and use its numerical dependencies and a C++17 compiler. These commands use a writable copy. They never submit a quantum job.
+
+~~~sh
+scratch=$(mktemp -d)
+unzip -q studies/three_sample.zip -d "$scratch/tri"
+(cd "$scratch/tri" && bash build.sh)
+python3 encoding/input_audit.py "$scratch/tri"
+python3 tools/check_input_path.py --study "$scratch/tri"
+~~~
+
+[Original host times](encoding/input_audit.txt) supply Table 5. A [repeat run](encoding/input_audit_repeat.txt) shows ordinary timing variation. Each sample size has ten examples across five families at 4,096 cells. Timing uses the archived compiled decoder with cached inputs, excluding the simulator. The portable CSV wrapper implements the budget projection in NumPy. The final check compares 64 identical simulated measurement words and the same wire assignment for one four-dimensional periodic chain at each sample size. See [the input checks](encoding/input_path_checks.txt).
+
+### Reproduce compilation and the noise sensitivity check
+
+Use a separate environment with Python 3.12 and the [recorded numerical and Qiskit versions](encoding/requirements-models.txt). The compiler and noise check access local models only. No API key or processor reservation is needed.
+
+~~~sh
+mkdir -p build/encoding
+python3 tools/check_input_path.py --statevectors
+python3 encoding/compile_cost.py . > build/encoding/compiled.csv
+python3 encoding/noise_check.py . > build/encoding/noise.txt
+~~~
+
+Compare with the [48 mapping records](encoding/compiled.csv) and [noise summaries](encoding/noise.txt). The complete mapping file contains eight logical programs, two offline backends and three transpiler seeds. Table 6 summarizes five programs, including three fitted sample sizes. The other three files cover the controller and amplified root examples. A different compiler, seed or calibration snapshot can change routing and gate counts.
+
+Each noisy seven-qubit output law was estimated using 262,144 simulated shots. At each smaller budget, 600 multinomial resamples of the estimated law were decoded. This procedure isolates the effect on the fitted distribution under the chosen models. It gives no timing or fidelity measurement for a live device.
+
+## 6. Build the paper
+
+The LaTeX source includes both figures and all six tables. A TeX Live installation with pdfLaTeX, Palatino, TeX Gyre Heros, Latin Modern, AMS math, TikZ, booktabs, tabularx, fancyhdr, microtype, geometry and hyperref suffices.
 
 ~~~sh
 mkdir -p build
