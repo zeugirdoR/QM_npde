@@ -1,0 +1,4 @@
+Simulated tests (hardware4.py --rehearse) with an extra shift of squared size 9e-6 on every set, runs stopped after two minutes
+the swap removes the extra shift: 48 tests, mean score 3.3e-05, shared shift -1.5e-08, criteria 1, 2, 3 hold in 100%, 100%, 100%, all three in 100%
+the swap does not remove it, and it differs between the sets: 51 tests, mean score 3.5e-05, shared shift 2.1e-06, criteria 1, 2, 3 hold in 100%, 94%, 100%, all three in 94%
+the swap does not remove it, and it is the same on every set: 51 tests, mean score 4.2e-05, shared shift 8.6e-06, criteria 1, 2, 3 hold in 92%, 0%, 100%, all three in 0%

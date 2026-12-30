@@ -109,4 +109,8 @@ The blind test left a constant shift, mostly in the direction of the middle qubi
 1. Swap. In half of the runs the source and the fit exchange roles. The misfit changes sign and most of the shift does not, so half the difference of the two estimates keeps only the misfit. This adds an error of second order in the misfit, 6e-7 on average for these sources.
 2. Sets. The runs are shared among four separate sets of three qubits, whose shifts differ.
 
-Together they lower the systematic error from 7.8e-6 to 1.7e-6 at about the contrast seen on Kingston (`results/balanced.txt`). This has not been tested on hardware.
+Together they lower the systematic error from 7.8e-6 to 1.7e-6 at about the contrast seen on Kingston (`results/balanced.txt`).
+
+## Second blind test
+
+The plan, the criteria and the rule for stopping early are at the top of `hardware4.py`, committed before any job. It measures 24 new sealed sources with the swap, on four sets of qubits side by side, and asks whether the shared shift is gone.
