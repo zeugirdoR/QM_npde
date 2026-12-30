@@ -10,5 +10,5 @@
  [PASS] Same metric: n x MISE of the squared kernel tends to a constant, which every linear kernel exceeds for n >= 31  0.3014 (real), 0.2860 (theta .7); best linear reaches that at n = 30
  [PASS] Theorem 2b: 1 - Re K(2t) <= 4(1 - Re K(t)) on 300 random mixtures  
  [PASS] Theorem 1: limit error at most (1 + 4 gamma) Delta, 200 random densities  largest ratio 0.149
- [PASS] Theorem 1: at the Gaussian, n = 40, error below 4(gamma^2 - 1)/n  0.00933 against 0.04142; first-order value 2C(0)/n = 0.00954
+ [PASS] Theorem 1: at the Gaussian, n = 40, error below 2(gamma^2 - 1)/n  0.00933 against 0.02071; first-order value 2C(0)/n = 0.00954
 13/13 checks passed

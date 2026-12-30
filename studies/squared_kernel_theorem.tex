@@ -23,7 +23,7 @@
 {\sffamily\bfseries\fontsize{21}{25}\selectfont Squared complex kernels near a Gaussian\par}
 {\sffamily\small\color{quiet}QM\_npde research project \quad\textbullet\quad 29 December 2026\par}
 
-\callout{\textbf{Result.} C.~C.~Rodr\'iguez recalled a proof that for densities close to a Gaussian, squared sums of complex kernels beat the best classical estimator. This is a reconstruction, not the original proof. It holds for ``best classical'' in the sense of the best kernel average: near a Gaussian the squared kernel has risk of order $1/n$, while every ordinary kernel has at least order $n^{-4/5}$ and every linear kernel, even one designed with knowledge of $f$, at least order $\sqrt{\log n}/n$. It also beats a fitted Gaussian at a suitable distance from the Gaussian, but not at the Gaussian itself. The complex phase helps by up to $8\%$ at the Gaussian. The gain is statistical. The estimator runs on an ordinary computer.}
+\callout{\textbf{Result.} C.~C.~Rodr\'iguez recalled a proof that for densities close to a Gaussian, squared sums of complex kernels beat the best classical estimator. This is a reconstruction, not the original proof. It holds for ``best classical'' in the sense of the best kernel average: near a Gaussian the squared kernel has risk of order $1/n$, while every ordinary kernel has at least order $n^{-4/5}$ and every linear kernel, even one designed with knowledge of $f$, at least order $\sqrt{\log n}/n$. It also beats a fitted Gaussian at a suitable distance from the Gaussian, but not at the Gaussian itself. The complex phase helps by up to $8\%$ at the Gaussian. The gain is statistical. The estimator runs on an ordinary computer. The lemmas, theorems and corollary are checked by the proof assistant Lean 4, apart from the exceptions listed in Section~8.}
 
 \sect{1\quad Setting}
 Let $X_1,\dots,X_n$ be independent with density $f$ on $\mathbb R$, standardized to mean $0$ and variance $1$. For $\re(1/s)>0$ put
@@ -36,13 +36,13 @@ Norms without index are in $L^2$. Let $\varphi$ be the standard normal density, 
 $\gamma^2:=\n{K_s}^2/\n{K_s*\varphi}^2=2\cos(\theta/2)/\sqrt{2\cos\theta}$.\end{lem}
 \begin{proof} $K_s*\varphi=\sqrt{s/(1+s)}\,e^{-x^2/2(1+s)}$, so the squared modulus is proportional to $e^{-x^2\re\frac1{1+s}}$, and $\re\frac1{1+s}=\frac{1+\re s}{1+2\re s+|s|^2}=\frac12$ exactly when $|s|^2=1$. For $|s|=1$, $\n{K_s}^2=\sqrt{\pi/\cos\theta}$ and $\n{K_s*\varphi}^2=\sqrt{2\pi}/(2\cos(\theta/2))$.\end{proof}
 
-\begin{lem}\label{l2} For nonzero $a,b\in L^2$, $\bigl\|\,|a|/\n a-|b|/\n b\,\bigr\|\le 2\n{a-b}/\n b$.\end{lem}
-\begin{proof} $\bigl||a|-|b|\bigr|\le|a-b|$ pointwise, and $\bigl\||a|/\n a-|b|/\n b\bigr\|\le\bigl|\n b-\n a\bigr|/\n b+\bigl\||a|-|b|\bigr\|/\n b$.\end{proof}
+\begin{lem}\label{l2} For nonzero $a,b\in L^2$, $\bigl\|\,|a|/\n a-|b|/\n b\,\bigr\|\le \sqrt2\,\n{a-b}/\n b$.\end{lem}
+\begin{proof} Let $\rho\in[0,1]$ be the inner product of the unit vectors $|a|/\n a$ and $|b|/\n b$. Their squared distance is $2(1-\rho)\le2(1-\rho^2)$. The squared distance from $|b|/\n b$ to any multiple of $|a|$ is at least $1-\rho^2$, so $1-\rho^2\le\bigl\||a|-|b|\bigr\|^2/\n b^2\le\n{a-b}^2/\n b^2$.\end{proof}
 
 \sect{2\quad The squared kernel has risk of order $1/n$}
 \begin{thm}\label{t1} Let $|s|=1$.
 \begin{enumerate}\setlength{\itemsep}{0pt}
-\item[(a)] If $f=\varphi$, then $\E\n{\sqrt{\ph}-\sqrt\varphi}^2\le4(\gamma^2-1)/n$ for every $n$.
+\item[(a)] If $f=\varphi$, then $\E\n{\sqrt{\ph}-\sqrt\varphi}^2\le2(\gamma^2-1)/n$ for every $n$.
 \item[(b)] For every density $f$ and every $n$, $\bigl(\E\n{\sqrt{\ph}-\sqrt f}^2\bigr)^{1/2}\le 2\gamma/\sqrt n+(1+4\gamma)\Delta$.
 \item[(c)] With the estimated width $s=\hat\sigma^2e^{\ii\theta}$ and $\int x^4f\le M$, $\E\n{\sqrt{\ph}-\sqrt f}^2\le C(M,\theta)\,(1/n+\Delta^2)$.
 \item[(d)] If $f\le M$ and $\Delta\le\Delta_0(\theta)$, then $\E\n{\ph-f}^2\le C(M,\theta)\,(1/n+\Delta^2)$.
@@ -60,7 +60,7 @@ A linear kernel estimator is $\fh_n(x)=\frac1n\sum_iG(x-X_i)$ with real $G\in L^
 
 \begin{thm}\label{t2} \begin{enumerate}\setlength{\itemsep}{0pt}
 \item[(a)] For every $G$, with $q=|\hat f|^2$,\quad $\displaystyle\E\n{\fh_n-f}^2\ \ge\ \frac1{2\pi}\int\frac{q(1-q)}{1+(n-1)q}\,dt$. If $\Delta\le n^{-1/2}\log n$ this is at least $c\sqrt{\log n}/n$ for large $n$. For $f=\varphi$ and every $n\ge2$ it is at least $(\sqrt{\log n}-\sqrt\pi/2)/(2\pi n)$.
-\item[(b)] There are $c,\Delta_0>0$ such that if $\Delta\le\Delta_0$ and $G$ is any probability density, $\E\n{\fh_n-f}^2\ge c\,n^{-4/5}$ for every $n$.
+\item[(b)] There are $c,\Delta_0>0$ such that if $f\in L^2$, $\Delta\le\Delta_0$ and $G$ is any probability density, $\E\n{\fh_n-f}^2\ge c\,n^{-4/5}$ for every $n$.
 \end{enumerate}\end{thm}
 \begin{proof} By Parseval, since the empirical characteristic function has mean $\hat f$ and variance $(1-q)/n$,
 \[
@@ -95,7 +95,7 @@ The square of the right side has expected integral $o(1/n)$, by dominated conver
 If the variance is estimated, $|s|$ moves by $\frac1n\sum\He_2(X_i)$ to first order, which adds $\kappa\He_2(x)\He_2(y)$ to $\eta$. Since $\E[\re w\,\He_2\He_2]=2\re(1+s)^{-2}=c/(2\cos^2\frac\theta2)=4\kappa c$, the addition to $C$ is $4\kappa^2c+2\kappa^2$. All moments of $\sqrt n(\hat\sigma^2-1)$ are bounded, so the expectations converge.\end{proof}
 
 \sect{5\quad Against a fitted Gaussian}
-At the Gaussian the normal density with fitted mean and variance has $n\,\E H^2\to\frac14$, below $\tilde C(\theta)$ for every $\theta$. By the local asymptotic minimax theorem, no estimator has a smaller worst-case limit than $\frac14$ over shrinking neighbourhoods within the normal family. So the squared kernel cannot beat this classical estimator \emph{at} the Gaussian. Slightly away from it, it can.
+At the Gaussian the normal density with fitted mean and variance has $n\,\E H^2\to\frac14$, below $\tilde C(\theta)$ for every $\theta$. Indeed its influence function $\eta_0=\frac12xy+\frac14\He_2(x)\He_2(y)$ satisfies $\iint\varphi\varphi\,\eta\,\eta_0=\iint\varphi\varphi\,\eta_0^2=\frac12$, so $2\tilde C(\theta)=\iint\varphi\varphi\,\eta^2=\frac12+\iint\varphi\varphi\,(\eta-\eta_0)^2$, and $\eta\ne\eta_0$ because $\eta(1,\cdot)$ is bounded. By the local asymptotic minimax theorem, no estimator has a smaller worst-case limit than $\frac14$ over shrinking neighbourhoods within the normal family. So the squared kernel cannot beat this classical estimator \emph{at} the Gaussian. Slightly away from it, it can.
 
 \begin{thm}\label{t4} Let $f_n=\varphi\,(1+\beta g/\sqrt n)$ with $g$ bounded, $\int g^2\varphi=1$ and $g$ orthogonal in $L^2(\varphi)$ to $1,x,x^2$. Then
 \[
@@ -129,10 +129,18 @@ Standard errors are at most $0.011$ for $n\le400$ and $0.013$ at $n=1000$. The f
 \item \emph{Not every classical method is beaten.} A fitted Gaussian wins at the Gaussian. One that also estimates the skewness coefficient and halves it has, to first order, limit $\frac14+\frac1{32}+\frac{\beta^2}{32}$ in the skewness direction, below the squared real kernel for every $\beta$.
 \item \emph{The advantage is local.} For a fixed $f\ne\varphi$ whose limit in Lemma~\ref{l1} is not $f$, the fixed width leaves a bias, and ordinary kernels win for large $n$.
 \item \emph{It is not a quantum advantage.} $\ph(x)$ is the squared modulus of a sum of $n$ complex numbers. A classical computer evaluates it at the cost of an ordinary kernel average. A circuit that prepares $\ps$ inherits the statistical gain but cannot gain on the classical evaluation of the same formula by this argument.
-\item Theorem~\ref{t1}(a) and (b) hold in $\mathbb R^d$ with $\gamma^d$ for $\gamma$, by the same proof. The other statements are proved for $d=1$ only.
+\item Theorem~\ref{t1}(a) and (b) hold in $\mathbb R^d$ with $\gamma^d$ for $\gamma$, by the same proof (not checked in Lean). The other statements are proved for $d=1$ only.
 \end{itemize}
 
-\textbf{Records.} \src{checks.py} verifies the formulas and inequalities numerically; \src{simulate.cpp} gives the table. The reconstruction, checks and text were produced by Claude (Anthropic) working with C.~C.~Rodr\'iguez. The proofs have not been checked by a proof assistant or an outside reader.
+\sect{8\quad Formal proof}
+The folder \src{lean} holds a proof in Lean 4 with the library Mathlib. It uses only the three standard axioms of Lean. It covers Lemmas~\ref{l1}--\ref{l2}, Theorems~\ref{t1}--\ref{t4} and the corollary, for standardized $f$ and $d=1$. Its README, \src{lean/README.md}, matches each statement to its Lean name.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Different proofs.} Theorem~\ref{t1}(d) uses Hoeffding's inequality for the projection of $\ps$ on $K_s*\varphi$. Theorem~\ref{t2}(b) uses one integer scale and gives $c=1/(25600\pi)$, $\Delta_0=1/40$. Theorem~\ref{t1}(c) bounds $\n{K_{\hat s}-K_s}$ for every width, without a separate bad event.
+\item \emph{Also covered.} The inequality $\tilde C(\theta)>\frac14$ for every $\theta$. The values at $\theta=0$. A phase that helps, $\cos\theta=\frac45$, with $C\le0.1783$. The formulas for $T\He_3$ and $T\He_4$ at $\theta=0$, their squared biases $\frac{63}{384}$ and $\frac{13}{64}$, and the thresholds $0.81$ and $1.48$ of Section~5, along bounded $g$ as close as desired to the two directions. The comparison with every linear kernel along the same sequences.
+\item \emph{Not covered.} The change of units, the general formula for $T\He_k$, the best phases in the table of Theorem~\ref{t3} and the values at them, the squared biases at $\theta=0.8$, the cited minimax theorem, Section~7 and the simulation.
+\end{itemize}
+
+\textbf{Records.} \src{checks.py} verifies the formulas and inequalities numerically; \src{simulate.cpp} gives the table. The reconstruction, checks and text were produced by Claude (Anthropic) working with C.~C.~Rodr\'iguez. The formal proof was also written by Claude. No outside reader has checked that its statements say what this note says.
 
 {\small\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
 \bibitem{r97} C.~C.~Rodr\'iguez, \href{https://arxiv.org/abs/physics/9712041}{Cross validated non parametric Bayesianism by Markov chain Monte Carlo}, 1997. Section 3 proposes squared sums with negative or complex kernels.

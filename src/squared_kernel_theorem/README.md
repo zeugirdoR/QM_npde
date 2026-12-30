@@ -1,6 +1,6 @@
 # Squared complex kernels near a Gaussian
 
-Checks and simulation for [the note](../../studies/squared_kernel_theorem.pdf).
+Checks, simulation and formal proof for [the note](../../studies/squared_kernel_theorem.pdf). The [Lean proof](lean/) has its own README.
 
 ~~~sh
 python3 checks.py                 # formulas and inequalities of the proofs, NumPy only

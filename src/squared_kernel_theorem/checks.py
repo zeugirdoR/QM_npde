@@ -43,5 +43,5 @@ for _ in range(200):
 chk("Theorem 1: limit error at most (1 + 4 gamma) Delta, 200 random densities", worst <= 1, f"largest ratio {worst:.3f}")
 G = np.random.default_rng(1).normal(size=(4000, 40)); E = []
 for S in G: z = np.exp(-(x[:, None] - S[None]) ** 2 / 2).sum(1); E.append(nrm(z / nrm(z) - np.sqrt(phi)) ** 2)
-chk("Theorem 1: at the Gaussian, n = 40, error below 4(gamma^2 - 1)/n", np.mean(E) < 4 * (gam2 - 1) / 40, f"{np.mean(E):.5f} against {4*(gam2-1)/40:.5f}; first-order value 2C(0)/n = {2*C(0)/40:.5f}")
+chk("Theorem 1: at the Gaussian, n = 40, error below 2(gamma^2 - 1)/n", np.mean(E) < 2 * (gam2 - 1) / 40, f"{np.mean(E):.5f} against {2*(gam2-1)/40:.5f}; first-order value 2C(0)/n = {2*C(0)/40:.5f}")
 print(f"{ok}/{tot} checks passed")
