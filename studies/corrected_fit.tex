@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scale=0.93]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[left=20mm,right=20mm,top=19mm,bottom=17mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F42}\definecolor{teal}{HTML}{006F69}\definecolor{quiet}{HTML}{405868}\definecolor{mist}{HTML}{EAF4F2}
+\hypersetup{pdftitle={Correcting a fitted family},pdfauthor={QM\string_npde project},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\linespread{1.0}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}QM\_npde}\fancyhead[R]{\sffamily\footnotesize\color{quiet}CORRECTING A FITTED FAMILY}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}
+\newcommand{\sect}[1]{\par\vspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\callout}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\medskip}
+\newcommand{\ii}{\mathrm i}\newcommand{\E}{\mathbb E}\newcommand{\re}{\operatorname{Re}}\newcommand{\He}{\mathrm{He}}\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\ph}{\hat p}\newcommand{\ps}{\hat\psi}\newcommand{\fh}{\hat f}
+\newcommand{\src}[1]{\href{https://github.com/zeugirdoR/QM_npde/blob/main/src/corrected_fit/#1}{\texttt{\detokenize{#1}}}}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}\newtheorem{prop}{Proposition}
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{21}{25}\selectfont Correcting a fitted family\par}
+{\sffamily\small\color{quiet}QM\_npde research project \quad\textbullet\quad 30 December 2026\par}
+
+\callout{\textbf{Result.} The earlier notes \cite{one,two} traced the gain of the squared kernel to a fitted Gaussian and a partial correction. That works for any family with a density that can be mapped to a Gaussian. Map the data so that the fitted density becomes standard normal, smooth there with a kernel that leaves the normal density unchanged, and blend the result with the fit. With a fixed guess the risk formula is exact, and the correction beats the guess at every other density for large $n$. In tests on seven families the same rule cost little when the family was right. When it was slightly wrong the rule reduced the error, by up to about five times at $n=1000$. This is an ordinary computation, not a quantum one.}
+
+\sect{1\quad The estimator}
+Let $f_0$ be a density on $\mathbb R^d$ and $T$ an invertible map that carries it to the standard normal density $\varphi$. In one dimension $T=\Phi^{-1}\circ F_0$. For $0<\rho<1$ let
+\[M_\rho(z,y)=(1-\rho^2)^{-d/2}\exp\Bigl(-\frac{\rho^2|z|^2-2\rho\,z\cdot y+\rho^2|y|^2}{2(1-\rho^2)}\Bigr)\]
+be Mehler's kernel. Then $\varphi(z)M_\rho(z,y)$ is the normal density with mean $\rho y$ and variance $1-\rho^2$. The \emph{corrected guess} is
+\[\ph=f_0\,\bigl(1-\lambda+\lambda R\bigr),\qquad R(x)=\frac1n\sum_iM_\rho\bigl(T(x),T(X_i)\bigr),\qquad 0\le\lambda\le1.\]
+In the coordinates $z=T(x)$ this shrinks each point by the factor $\rho$, puts a normal bump of variance $1-\rho^2$ on it, averages, and blends with $\varphi$. So $\ph$ is always a density. In practice $f_0$ is the member of a family fitted by maximum likelihood, and $T$ changes with it.
+
+\sect{2\quad A fixed guess: exact risk}
+Write $g=f/f_0-1$, norms and inner products in $L^2(f_0)$, and $T_\rho g(x)=\int M_\rho(T(x),T(y))g(y)f_0(y)\,dy$. By Mehler's formula $T_\rho$ has the Hermite polynomials of $T(x)$ as eigenfunctions, with eigenvalue $\rho^k$ in degree $k$.
+\begin{thm}\label{ct1} Let $g\in L^2(f_0)$ and $V=\E_fM_{\rho^2}(T(X),T(X))-1-\n{T_\rho g}^2<\infty$. For every $n$,
+\[\E\int\frac{(\ph-f)^2}{f_0}=\n{(1-\lambda T_\rho)g}^2+\frac{\lambda^2V}n .\]
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(a)] At $f=f_0$ this equals $\lambda^2\bigl((1-\rho^2)^{-d}-1\bigr)/n$, the same for every $f_0$, and it bounds $2\,\E H^2(\ph,f_0)$.
+\item[(b)] At every $f\ne f_0$, for $\lambda>0$, it is smaller than $\n g^2$, its value for the guess $f_0$ itself, as soon as $n\,(2-\lambda\rho)\langle g,T_\rho g\rangle>\lambda V$.
+\end{itemize}\end{thm}
+\begin{proof} $\E R=1+T_\rho g$, so $\E\ph/f_0-f/f_0=\lambda T_\rho g-g$. The variance of $R(x)$ integrated against $f_0$ is $1/n$ times $\E_f\int M_\rho(T(x),T(X))^2f_0(x)\,dx-\int(1+T_\rho g)^2f_0$. The first term is $\E_fM_{\rho^2}(T(X),T(X))$, by the semigroup property. The second is $1+\n{T_\rho g}^2$, because $\int gf_0=0$. This proves the formula. (a) At $g=0$, $V+1=\sum_k\rho^{2|k|}=(1-\rho^2)^{-d}$, and $(\sqrt p-\sqrt{f_0})^2\le(p-f_0)^2/f_0$. (b) $\n g^2-\n{(1-\lambda T_\rho)g}^2=\lambda\langle g,(2T_\rho-\lambda T_\rho^2)g\rangle\ge\lambda(2-\lambda\rho)\langle g,T_\rho g\rangle$, since $0\le T_\rho\le\rho$ on functions of mean zero. And $\langle g,T_\rho g\rangle>0$ because every eigenvalue is positive.\end{proof}
+
+\sect{3\quad A fitted guess: first order}
+Let the family have $p$ parameters, let $P$ be the projection of $L^2(f_0)$ on its scores, and let $f_n=f_0(1+\beta g/\sqrt n)$ with $\n g=1$ and $Pg=0$. To first order the maximum likelihood fit moves $f_0$ by $P$ applied to the empirical noise, and $R-1$ is $T_\rho(1-P)$ applied to it, because $M_\rho$ reproduces the fit exactly at every parameter value. The two parts are orthogonal, since $\operatorname{tr}\,(1-P)PT_\rho=0$. This gives
+\[n\,\E H^2\;\to\;\frac p8+\frac{\lambda^2}8\n{T_\rho(1-P)}_{HS}^2+\frac{\beta^2}8\n{(1-\lambda T_\rho)g}^2,\]
+against $\frac p8+\frac{\beta^2}8$ for the plain fit. This is a first-order calculation, not a full proof. The correction costs at most $\frac{\lambda^2}8\bigl((1-\rho^2)^{-d}-1\bigr)$, and it wins in \emph{every} direction $g$ once $\beta$ is large enough. At $\lambda=0.5$, $\rho=0.8$ the constants at the model are almost the same for all two-parameter families:
+\begin{center}\small\begin{tabular}{llcc}\toprule Family & at parameters & plain fit & corrected\\\midrule
+Normal & 0, 1 & 0.250 & 0.273 \\
+Exponential & 1.0 & 0.125 & 0.162 \\
+Gamma & 2.0, 1.0 & 0.250 & 0.273 \\
+Gamma & 8.0, 1.0 & 0.250 & 0.273 \\
+Weibull & 1.5, 1.0 & 0.250 & 0.273 \\
+Beta & 2.0, 3.0 & 0.250 & 0.273 \\
+Student & 5.0, 0.0, 1.0 & 0.375 & 0.394 \\
+Logistic & 0.0, 1.0 & 0.250 & 0.274 \\
+\bottomrule\end{tabular}\end{center}
+For the normal family in $d$ dimensions $\n{T_\rho(1-P)}^2=(1-\rho^2)^{-d}-1-d\rho^2-\frac{d(d+1)}2\rho^4$. The growth in $d$ limits the method to few dimensions, or to small $\rho$.
+
+\sect{4\quad Choosing the blend}
+Let $\ell(\lambda,\rho)$ be the sum of $\log(1-\lambda+\lambda R_{-i}(X_i))$, where $R_{-i}$ leaves out $X_i$. The \emph{self-tuned} version maximizes $\ell$ over $\lambda\in\{0,\frac14,\frac12,\frac34,1\}$ and ten values of $\rho$ from $0.5$ to $0.995$. The \emph{averaged} version takes the mean of all these estimates with weights proportional to $e^\ell$, with half of the prior weight on the plain fit.
+
+\sect{5\quad Simulation}
+The table gives $n\,\E H^2$ from 200 samples. ``Kernel'' is the best fixed bandwidth in hindsight, on the original scale or on the logarithmic or logit scale, whichever is better. ``Mixture'' is a Gaussian mixture on the natural scale with up to four components chosen by BIC. A star marks cases where one Gaussian on that scale is exactly the truth. Bold marks the smallest value in each group.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.4pt}\begin{tabular}{llcccccccccc}\toprule
+ & & \multicolumn{5}{c}{$n=300$} & \multicolumn{5}{c}{$n=1000$}\\\cmidrule(lr){3-7}\cmidrule(lr){8-12}
+Fitted & Truth & fit & averaged & tuned & kernel & mixture & fit & averaged & tuned & kernel & mixture\\\midrule
+Normal & exact & \textbf{0.27} & 0.28 & 0.34 & 0.87 & \textbf{0.27} & \textbf{0.24} & 0.26 & 0.32 & 1.16 & \textbf{0.24} \\
+Normal & skewed (gamma 16) & 1.93 & 1.18 & 1.01 & \textbf{0.99} & 1.63 & 5.88 & 1.42 & \textbf{1.26} & 1.40 & 1.42 \\
+Normal & logistic & 1.15 & \textbf{0.98} & 1.01 & 1.14 & 1.10 & 3.14 & 1.48 & 1.36 & 1.60 & \textbf{1.17} \\
+Exponential & exact & \textbf{0.14} & 0.17 & 0.25 & 1.43 & 1.63 & \textbf{0.13} & 0.15 & 0.23 & 2.12 & 2.59 \\
+Exponential & Weibull 1.15 & 1.32 & 0.72 & \textbf{0.68} & 1.50 & 1.68 & 4.11 & 0.77 & \textbf{0.72} & 2.02 & 2.77 \\
+Gamma & exact & \textbf{0.23} & 0.24 & 0.29 & 1.06 & 1.61 & \textbf{0.24} & 0.27 & 0.33 & 1.52 & 1.37 \\
+Gamma & lognormal & 1.77 & 1.13 & 0.99 & 0.87 & \textbf{0.27}$^*$ & 5.25 & 1.33 & 1.20 & 1.16 & \textbf{0.24}$^*$ \\
+Gamma & Weibull 2 & 1.51 & 1.07 & \textbf{0.96} & 1.50 & 1.68 & 4.44 & 1.13 & \textbf{0.98} & 2.02 & 2.77 \\
+Weibull & gamma 4 & 1.79 & 1.09 & \textbf{0.96} & 1.01 & 1.54 & 5.44 & 1.33 & 1.20 & 1.43 & \textbf{1.18} \\
+Beta & exact & \textbf{0.24} & 0.25 & 0.29 & 0.95 & 0.69 & \textbf{0.27} & 0.29 & 0.35 & 1.46 & 1.42 \\
+Beta & logit-normal & 0.38 & 0.38 & 0.44 & 0.87 & \textbf{0.27}$^*$ & 0.62 & 0.56 & 0.62 & 1.16 & \textbf{0.24}$^*$ \\
+Student & exact & \textbf{0.40} & 0.41 & 0.47 & 1.53 & 1.25 & \textbf{0.36} & 0.37 & 0.40 & 2.27 & 1.15 \\
+Student & skewed & 0.74 & \textbf{0.68} & 0.75 & 1.38 & 1.28 & 1.51 & 1.07 & \textbf{0.96} & 2.01 & 1.15 \\
+Logistic & normal & 1.11 & 0.88 & 0.83 & 0.87 & \textbf{0.27}$^*$ & 3.05 & 1.19 & 0.96 & 1.16 & \textbf{0.24}$^*$ \\
+\bottomrule\end{tabular}\end{center}
+When the family is right, the averaged version costs 2 to 10\% of the risk, and 20 to 26\% for the exponential family, which has a single parameter. When the family is slightly wrong it beats the plain fit in all nine cases at $n=1000$, and in eight of nine at $n=300$, with the ninth level. The self-tuned version gains more at $n=1000$ and costs more when the family is right. Against the best kernel in hindsight the self-tuned version is better or level at $n=1000$, except for the lognormal truth, where it is $4\%$ worse. At $n=300$ that kernel is slightly better than the averaged version in three cases. A mixture chosen by BIC is better for the logistic truth and in the starred cases, and level for gamma 4 at $n=1000$.
+
+The normal family with full covariance, $n=1000$, 64 samples, up to three mixture components:
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccccccccc}\toprule
+ & \multicolumn{5}{c}{$d=2$} & \multicolumn{5}{c}{$d=5$}\\\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Truth & fit & averaged & tuned & kernel & mixture & fit & averaged & tuned & kernel & mixture\\\midrule
+exact & \textbf{0.6} & 0.6 & 0.6 & 5.2 & \textbf{0.6} & \textbf{2.5} & 2.6 & 2.6 & 40.4 & \textbf{2.5} \\
+skewed, .6 in each direction & 17.5 & 4.6 & \textbf{4.5} & 6.5 & 6.4 & 43.7 & \textbf{24.2} & 24.3 & 53.6 & 35.5 \\
+Student, 10 d.f. & 5.1 & 3.8 & 3.7 & 6.8 & \textbf{2.9} & 17.9 & 16.2 & 16.0 & 50.9 & \textbf{8.3} \\
+bent & 14.8 & 3.6 & 3.6 & 5.9 & \textbf{3.1} & 16.3 & 12.1 & \textbf{11.7} & 44.0 & 14.6 \\
+\bottomrule\end{tabular}\end{center}
+The correction still helps, and the gain shrinks with the dimension. A mixture of a few Gaussians is better for the Student truth, and for the bent one at $d=2$.
+
+When the family is badly wrong the fit is useless and the method has to act as a kernel estimator:
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.4pt}\begin{tabular}{llcccccccccc}\toprule
+ & & \multicolumn{5}{c}{$n=300$} & \multicolumn{5}{c}{$n=1000$}\\\cmidrule(lr){3-7}\cmidrule(lr){8-12}
+Fitted & Truth & fit & averaged & tuned & kernel & mixture & fit & averaged & tuned & kernel & mixture\\\midrule
+Normal & two bumps & 14.7 & 1.2 & 1.2 & 1.2 & \textbf{0.6} & 48.4 & 1.6 & 1.6 & 1.6 & \textbf{0.7} \\
+Normal & spike on a wide base & 14.2 & 3.3 & 3.3 & 3.0 & \textbf{0.7} & 46.5 & 5.2 & 5.3 & 4.5 & \textbf{0.6} \\
+Normal & gamma 2 & 18.5 & 4.4 & 4.4 & \textbf{3.2} & 3.9 & 61.0 & 8.8 & 8.8 & 6.3 & \textbf{5.8} \\
+Gamma & lognormal, $\sigma=1$ & 5.7 & 1.6 & 1.5 & 0.9 & \textbf{0.3}$^*$ & 18.2 & 2.2 & 2.2 & 1.2 & \textbf{0.2}$^*$ \\
+Student & two unequal bumps & 13.8 & 1.3 & 1.2 & 1.2 & \textbf{0.6} & 45.4 & 1.6 & 1.7 & 1.6 & \textbf{0.7} \\
+\bottomrule\end{tabular}\end{center}
+With two bumps the method is level with the best kernel at $n=1000$. It is up to $17\%$ worse for the spike, about $40\%$ worse for the gamma truth, which has an edge at zero, and about twice as bad for the wide lognormal, where the kernel works on the logarithmic scale. So the correction protects against a bad family, but a mixture or a kernel is then the better choice.
+
+\sect{6\quad Relation to earlier work}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Squared kernels.} $\sqrt{\varphi(z)}\,M_\rho(z,y)\sqrt{\varphi(y)}$ is the propagator of the harmonic oscillator in imaginary time $-\log\rho$. The squared version $f_0R^2$, normalized, equals $f_0(1+2(R-1))$ to first order, a blend with $\lambda=2$. So squaring again adds nothing at first order.
+\item \emph{Known ingredients.} Olkin and Spiegelman \cite{os} blend a fitted density with a kernel estimate. Hjort and Glad \cite{hg} multiply a fitted density by a kernel estimate of the ratio. Botev, Grotowski and Kroese \cite{bgk} smooth with a diffusion whose stationary density is a pilot estimate. Mehler's kernel is the case of the Ornstein--Uhlenbeck diffusion in the coordinates of the fit. That paper does not discuss a fitted family, a blend with it or a comparison with the plain fit, as far as we read it. This was not a full literature search, so the combination used here may be known.
+\end{itemize}
+
+\textbf{Limits.} Theorem~\ref{ct1} is proved in Lean 4 with Mathlib, for any reference measure and any measurable one-to-one $T$, using only the three standard axioms (\src{lean/}). No outside reader has checked the note. Section~3 is a first-order calculation and is not in Lean, and Sections~4 and 5 are empirical. In the first two tables the truths were chosen to be near the fitted family. \textbf{Records.} \src{cost.py} gives the table of Section~3, \src{theory.py} checks Theorem~\ref{ct1} and the first-order formula, \src{simulate.py}, \src{multid.py} and \src{far.py} give the tables of Section~5. The text, proofs and code were produced by Claude (Anthropic) working with C.~C.~Rodr\'iguez.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{one} \href{https://github.com/zeugirdoR/QM_npde/blob/main/studies/squared_kernel_theorem.pdf}{Squared complex kernels near a Gaussian}, QM\_npde, 2026.
+\bibitem{two} \href{https://github.com/zeugirdoR/QM_npde/blob/main/studies/squared_kernel_mixtures.pdf}{Squared complex kernels near a mixture}, QM\_npde, 2026.
+\bibitem{os} I.~Olkin and C.~H.~Spiegelman, A semiparametric approach to density estimation, J.\ Amer.\ Statist.\ Assoc.\ 82 (1987) 858--865. Known to us from later papers.
+\bibitem{hg} N.~L.~Hjort and I.~K.~Glad, Nonparametric density estimation with a parametric start, Ann.\ Statist.\ 23 (1995) 882--904.
+\bibitem{bgk} Z.~I.~Botev, J.~F.~Grotowski and D.~P.~Kroese, \href{https://arxiv.org/abs/1011.2602}{Kernel density estimation via diffusion}, Ann.\ Statist.\ 38 (2010) 2916--2957.
+\end{thebibliography}
+\end{document}

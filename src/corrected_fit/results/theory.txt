@@ -1,0 +1,20 @@
+(1) operator norm: sum of r^2k against quadrature
+   r=0.5  0.33333  0.33333
+   r=0.8  1.77778  1.77778
+   blend 0.5 r 0.8 n 50: exact 0.02343, simulated 0.02329 (0.00017); the guess itself 0.02565
+   blend 1.0 r 0.6 n 20: exact 0.04658, simulated 0.04593 (0.00048); the guess itself 0.02565
+(2) first order, blend .5, r .8, n = 100: n E H^2 predicted p/8 + n|g|^2/8 (fit) and p/8 + l^2|T(1-P)|^2/8 + n|(1-lT)g|^2/8 (corrected)
+   normal | true               fit 0.250  corrected 0.273
+   normal | skewed gamma       fit 0.791  corrected 0.579
+   normal | logistic           fit 0.530  corrected 0.453
+   exponential | true          fit 0.125  corrected 0.162
+   exponential | Weibull 1.15  fit 0.524  corrected 0.342
+   gamma | true                fit 0.250  corrected 0.273
+   gamma | lognormal .5        fit 0.729  corrected 0.543
+   gamma | Weibull 2           fit 0.661  corrected 0.504
+   weibull | gamma 4           fit 0.755  corrected 0.556
+   beta | true                 fit 0.250  corrected 0.273
+   beta | logit-normal .7      fit 0.288  corrected 0.295
+   student | true              fit 0.375  corrected 0.394
+   student | skewed (SU)       fit 0.489  corrected 0.458
+   logistic | normal           fit 0.529  corrected 0.456
