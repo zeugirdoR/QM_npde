@@ -1,0 +1,8 @@
+m = 1: expected per repeat from shots 6.4e-05, from calibration shots 6.3e-05; seen scatter between repeats 4.8e-05
+       all repeats together against the design: 3.3e-05, of which noise explains 9.5e-05 (chance of this much or more from noise 0.936); z by direction -1.0 0.3 -0.1 -0.9 -0.7 0.0 -0.1
+m = 3: expected per repeat from shots 3.1e-05, from calibration shots 9.5e-06; seen scatter between repeats 3.6e-05
+       all repeats together against the design: 3.9e-05, of which noise explains 1.3e-05 (chance of this much or more from noise 0.005); z by direction -1.0 1.1 -1.7 -2.8 -1.8 -1.0 2.0
+null3: change between circuits, chi2 38 for 35 degrees of freedom
+source3: change between circuits, chi2 135 for 133 degrees of freedom
+null1: change between circuits, chi2 37 for 35 degrees of freedom
+source1: change between circuits, chi2 82 for 77 degrees of freedom
