@@ -1,0 +1,5 @@
+Simulated blind tests (hardware3.py --rehearse), half on chips with even noise and half with uneven noise
+extra fixed error 0: 80 tests, mean score 3.3e-05, slope 0.996 +- 0.008, criteria 1, 2, 3 hold in 100%, 95%, 100%, all three in 95%
+extra fixed error 5e-6: 80 tests, mean score 3.9e-05, slope 0.996 +- 0.008, criteria 1, 2, 3 hold in 99%, 92%, 100%, all three in 91%
+extra fixed error 1e-5: 80 tests, mean score 4.4e-05, slope 0.996 +- 0.009, criteria 1, 2, 3 hold in 85%, 82%, 100%, all three in 71%
+extra fixed error 1.6e-5: 80 tests, mean score 5.0e-05, slope 0.996 +- 0.009, criteria 1, 2, 3 hold in 49%, 75%, 100%, all three in 40%

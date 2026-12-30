@@ -77,3 +77,7 @@ The test above needed a version of the source with its misfit switched off. `sel
 Use it while `mθ` is below about 0.35, which is `θ < 0.12` at `m = 3`. The bare runs show when the limit is passed.
 
 `results/selfcal.txt` has tests on 200 random sources and chips, each at three sizes of the misfit. Below `θ = 0.12` the error was under the limit for separate copies in 99.6% of the 562 cases. Running the source forwards and then backwards gives `F` about as well. Subtracting the offset seen when the fit is compared with itself makes the result worse.
+
+## Blind test of this calibration
+
+The plan, the criteria and the rule for stopping early are at the top of `hardware3.py`, committed before any job. It measures 24 random sources once each. Their true misfits are sealed in a file outside the repository, whose fingerprint is in `results/hardware3.json`, and they are opened only after the estimates are saved.
