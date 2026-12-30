@@ -19,6 +19,8 @@ python3 diagnose2.py        # second attempt: how solid the result is
 python3 selfcal.py test 1 25 1   # calibration without switching the misfit off, simulated
 python3 hardware3.py --report  # blind test: scores of the saved counts, NumPy only
 python3 diagnose3.py        # blind test: how solid the result is
+python3 hardware4.py --report  # second blind test: scores of the saved counts, NumPy only
+python3 diagnose4.py        # second blind test: how solid the result is
 ~~~
 
 The first four need NumPy and SciPy. The others need Qiskit 2.6.3, qiskit-aer 0.18.4 and qiskit-ibm-runtime 0.53.0.
@@ -114,3 +116,19 @@ Together they lower the systematic error from 7.8e-6 to 1.7e-6 at about the cont
 ## Second blind test
 
 The plan, the criteria and the rule for stopping early are at the top of `hardware4.py`, committed before any job. It measures 24 new sealed sources with the swap, on four sets of qubits side by side, and asks whether the shared shift is gone.
+
+**Result: all three criteria were met.** Scouting job `dcqipivqvvas73aq26l0` (4 seconds) and main job `dcqipqgq40ec73fu8mlg` (20 seconds) on ibm_kingston, 30 December 2026. Every source got 30,000 uses, calibration included:
+
+| Criterion | First blind test | Second blind test | |
+|---|---|---|---|
+| 1. Mean squared error below 5.83e-5, with a 95% margin | 4.32e-5, upper bound 5.22e-5 | 3.01e-5, upper bound 3.58e-5 | met |
+| 2. Squared size of the shared shift below 4.5e-6 | 9.3e-6 | -1.1e-6 (zero within the noise) | met |
+| 3. Slope of the estimates on the truth within 0.95 to 1.05 | 1.013 | 1.003 | met |
+
+The squared error was 48% below the limit for unbiased estimates from separate copies, and 23 of the 24 sources were below it one by one. The finite number of runs alone accounts for 2.96e-5, so no systematic error is visible (4.8e-7 with an uncertainty of 3.4e-6).
+
+What limits this result (`diagnose4.py`, written after the run):
+
+- It does not show which change removed the shift. On single sets the ordinary circuit had a shared shift of 3.3e-6 with an uncertainty of 2.6e-6, less than in the first blind test. The set used there showed no clear shift this time, with a newly compiled circuit. The cause of that shift is still unknown.
+- This is the fourth hardware test of the magnifier. The first one failed and the last three met their criteria.
+- The sources are three-qubit circuits of one family that we can run backwards, with small misfits. This is not a gain for ordinary data.
