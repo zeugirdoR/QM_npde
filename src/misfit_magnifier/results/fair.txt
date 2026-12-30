@@ -1,0 +1,9 @@
+gamma 16 (skewed)        N=  3000 ordinary at its theoretical best 2.85e-04 (degree 6)  magnified 1.15e-04  ratio 2.5
+gamma 16 (skewed)        N= 30000 ordinary at its theoretical best 4.14e-05 (degree 9)  magnified 7.60e-06  ratio 5.4
+gamma 16 (skewed)        N=100000 ordinary at its theoretical best 1.51e-05 (degree 9)  magnified 5.00e-07  ratio 30.3
+logistic (heavy tails)   N=  3000 ordinary at its theoretical best 2.74e-04 (degree 4)  magnified 1.81e-04  ratio 1.5
+logistic (heavy tails)   N= 30000 ordinary at its theoretical best 4.35e-05 (degree 8)  magnified 6.20e-06  ratio 7.0
+logistic (heavy tails)   N=100000 ordinary at its theoretical best 1.59e-05 (degree 12)  magnified 1.30e-06  ratio 12.2
+normal mixture           N=  3000 ordinary at its theoretical best 2.12e-04 (degree 4)  magnified 9.13e-05  ratio 2.3
+normal mixture           N= 30000 ordinary at its theoretical best 2.96e-05 (degree 6)  magnified 6.10e-06  ratio 4.8
+normal mixture           N=100000 ordinary at its theoretical best 1.04e-05 (degree 8)  magnified 4.00e-07  ratio 25.9

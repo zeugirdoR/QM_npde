@@ -1,0 +1,6 @@
+FakeBoston m=1 two-qubit gates 4, clean runs 0.99 | squared error, ideal / noisy: N=3000: 5.9e-04 / 6.0e-04   N=30000: 5.7e-05 / 7.1e-05   N=300000: 5.9e-06 / 1.6e-05 | bias 9.9e-06
+FakeBoston m=3 two-qubit gates 32, clean runs 0.96 | squared error, ideal / noisy: N=3000: 2.1e-04 / 2.2e-04   N=30000: 2.0e-05 / 2.6e-05   N=300000: 2.0e-06 / 5.4e-06 | bias 3.4e-06
+FakeBoston m=5 two-qubit gates 60, clean runs 0.93 | squared error, ideal / noisy: N=3000: 1.3e-04 / 2.1e-04   N=30000: 1.2e-05 / 2.8e-05   N=300000: 1.2e-06 / 1.0e-05 | bias 7.8e-06
+FakeKingston m=1 two-qubit gates 4, clean runs 0.97 | squared error, ideal / noisy: N=3000: 5.9e-04 / 6.2e-04   N=30000: 5.7e-05 / 7.6e-05   N=300000: 5.9e-06 / 2.0e-05 | bias 1.4e-05
+FakeKingston m=3 two-qubit gates 32, clean runs 0.92 | squared error, ideal / noisy: N=3000: 2.0e-04 / 2.4e-04   N=30000: 2.0e-05 / 2.6e-05   N=300000: 2.0e-06 / 3.9e-06 | bias 1.7e-06
+FakeKingston m=5 two-qubit gates 60, clean runs 0.89 | squared error, ideal / noisy: N=3000: 1.3e-04 / 2.5e-04   N=30000: 1.2e-05 / 3.5e-05   N=300000: 1.2e-06 / 9.5e-06 | bias 6.9e-06

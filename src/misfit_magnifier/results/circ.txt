@@ -1,0 +1,5 @@
+misfit angle 0.098, 1 - overlap^2 = 0.0096
+amplitudes [ 0.9952  0.0732 -0.0575  0.0133  0.0171  0.0016 -0.022  -0.0013]
+m 1 circuit against formula 4.4e-16 exact readout error 8.3e-17 smallest outcome amplitude 0.299
+m 3 circuit against formula 7.8e-16 exact readout error 6.6e-17 smallest outcome amplitude 0.182
+m 5 circuit against formula 7.2e-16 exact readout error 4.9e-17 smallest outcome amplitude 0.058
