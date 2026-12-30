@@ -1,0 +1,17 @@
+Both sides know the family of the sources (informed.py). Mean squared error of the seven amplitudes from 30,000 uses, analysis written after the tests.
+
+informed.py SEED 70, seeds 1 to 14, 980 new simulated sources
+  nothing known    separate copies 5.87e-05 +- 9.8e-07   magnifier 2.93e-05 +- 5.0e-07
+  family           separate copies 4.15e-05 +- 8.3e-07   magnifier 2.05e-05 +- 4.0e-07
+  family and draw  separate copies 3.32e-05 +- 6.9e-07   magnifier 1.77e-05 +- 3.5e-07
+  limits for unbiased estimates from separate copies: seven free numbers 5.83e-05, five free numbers 4.17e-05
+
+informed.py saved
+hardware3: smallest effective number of draws 30
+  nothing known    mean squared error 4.32e-05, one-sided 95% upper bound 5.22e-05
+  family           mean squared error 3.58e-05, one-sided 95% upper bound 4.46e-05
+  family and draw  mean squared error 3.07e-05, one-sided 95% upper bound 3.91e-05
+hardware4: smallest effective number of draws 42
+  nothing known    mean squared error 3.01e-05, one-sided 95% upper bound 3.58e-05
+  family           mean squared error 2.04e-05, one-sided 95% upper bound 2.43e-05
+  family and draw  mean squared error 1.80e-05, one-sided 95% upper bound 2.15e-05

@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scale=0.93]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,graphicx}
+\usepackage[left=20mm,right=20mm,top=19mm,bottom=17mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F42}\definecolor{teal}{HTML}{006F69}\definecolor{quiet}{HTML}{405868}\definecolor{mist}{HTML}{EAF4F2}
+\hypersetup{pdftitle={Magnifying the misfit of a fitted density},pdfauthor={QM\string_npde project},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\linespread{1.0}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}QM\_npde}\fancyhead[R]{\sffamily\footnotesize\color{quiet}MAGNIFYING THE MISFIT}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}
+\newcommand{\sect}[1]{\par\vspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\callout}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\medskip}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle #1|}\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\src}[1]{\href{https://github.com/zeugirdoR/QM_npde/blob/main/src/misfit_magnifier/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\com}[1]{\href{https://github.com/zeugirdoR/QM_npde/commit/#1}{\texttt{#1}}}
+\newtheorem{prop}{Proposition}
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{21}{25}\selectfont Magnifying the misfit of a fitted density\par}
+{\sffamily\small\color{quiet}QM\_npde research project \quad\textbullet\quad 30 December 2026\par}
+
+\callout{\textbf{Result.} Suppose the data come from a quantum circuit that we can also run backwards, and that we already have a good fit. Two reflections then make the angle between the source and the fit three times larger, and the small misfit is easier to measure. We tried this four times on three-qubit circuits on the IBM computer \texttt{ibm\_kingston}. The first test failed. The next three met criteria that were fixed and published before each run, two of them on 24 sources that were sealed until the estimates were saved. In the last test the squared error was $3.01\times10^{-5}$ from 30,000 uses of the source. Unbiased estimates from separate copies cannot do better than $5.83\times10^{-5}$, even on a perfect machine. If both sides are also told how the sources were made, the comparison is $1.80\times10^{-5}$ against $3.3\times10^{-5}$ (Section~4). This is not a gain for ordinary data, and the general scaling of such gains was known.}
+
+\sect{1\quad The idea}
+A density $f$ on $D=2^q$ cells is the state $\ket{\sqrt f}$ of $q$ qubits, with real amplitudes. A circuit $U$ prepares it from $\ket0$, and a circuit $V$ prepares the fit $\ket{\sqrt{f_0}}$. The \emph{misfit} is the vector $d_i=\bra iV^\dagger U\ket0$, $1\le i<D$, with the sign that makes $\bra0V^\dagger U\ket0\ge0$. Its length is $\sin\theta$, where $\theta$ is the angle between the two states, and $f$ follows from $d$. Let $S$ change the sign of $\ket0$ only, so that $USU^\dagger$ and $VSV^\dagger$ are, up to sign, the reflections about the source and the fit.
+\begin{prop}\label{p1} Let $m$ be odd. The state $V^\dagger\,(USU^\dagger\,VSV^\dagger)^{(m-1)/2}\,U\ket0$ equals
+\[\cos(m\theta)\ket0+\frac{\sin(m\theta)}{\sin\theta}\sum_{i\ge1}d_i\ket i\]
+up to sign. It takes $m$ uses of $U$ or $U^\dagger$. After a Hadamard gate on every qubit all $D$ amplitudes are positive if $m\theta<\arctan(1/\sqrt{D-1})$. Then the outcome probabilities determine $d$, signs included.\end{prop}
+\begin{proof} In the plane of the two states, reflecting about the fit takes the angle from $\theta$ to $-\theta$, and reflecting about the source takes it to $3\theta$. Each further round adds $2\theta$. The rest of the space is not involved. After the Hadamards each amplitude is $D^{-1/2}\bigl(\cos m\theta+\sin(m\theta)\sum_i\pm d_i/\sin\theta\bigr)$, and the sum is at most $\sqrt{D-1}$ in size. So the amplitudes are the square roots of the probabilities. Undo the Hadamards, read off $m\theta$ and the direction, and divide the angle by $m$.\end{proof}
+For three qubits the condition is $m\theta<0.361$. The better the fit, the larger $m$ can be. So one can refit with the new estimate and magnify again.
+
+\begin{minipage}{\linewidth}\includegraphics[width=\linewidth]{misfit_magnifier_tests.pdf}
+
+\smallskip{\small\color{quiet}\textbf{Figure.} Left: one round of the magnifier. Right: the four hardware tests. Each dot is one measurement of a misfit from 30,000 uses of the source. The diamond is the mean and the bar ends at its one-sided 95\% upper bound.\par}\end{minipage}
+
+\sect{2\quad What it has to beat}
+The score is the squared error $\n{\hat d-d}^2$. For small misfits it is about twice the squared Hellinger distance, taken as $1-\sum\sqrt{fg}$. For $N$ separate copies of a real pure state the quantum Fisher information is $4N$ in each of the $D-1$ directions, whatever is measured, on single copies or on all together \cite{bc}. So for small misfits unbiased estimates have
+\[\mathbb E\,\n{\hat d-d}^2\ge\frac{D-1}{4N}\qquad(=5.83\times10^{-5}\text{ for }D=8,\ N=30{,}000).\]
+With magnification there are $N/m$ runs, each with the angle $m$ times larger, so without noise the error is close to $(D-1)/(4Nm)$. On a real chip a run is clean only with probability $F$, the \emph{contrast}, and the error grows by about $1/F^2$. Longer circuits have a smaller $F$, which limits $m$. We used $m=3$, with 32 two-qubit gates, where plain sampling needs 4.
+
+\textbf{Ordinary data.} None of this helps when the data are recorded draws from $f$. The record already holds all the information, and an ordinary computer can use all of it. The gain comes from running the source itself, forwards and backwards.
+
+\textbf{Simulation without noise.} For three densities on 64 cells, refitting and magnifying in stages gave 1.5 to 2.5 times less squared error than the best that ordinary sampling could do at 3,000 uses of the source, 5 to 7 times less at 30,000 and 12 to 30 times less at 100,000 (\src{fair.py}). The degree of the polynomial fit was the best one in hindsight for both.
+
+\sect{3\quad Four tests on a real chip}
+The source is a product of three rotations with slightly wrong angles and two weak links between neighbouring qubits. The fit is the product alone. Every measured misfit got 30,000 uses of the source. The plan and the criteria of each test were committed to the repository before its first job.
+\begin{center}\small\setlength{\tabcolsep}{4.4pt}\begin{tabular}{lcccc}\toprule
+ & First test & Second attempt & First blind test & Second blind test\\\midrule
+Plan committed as & \com{9afa414} & \com{5ddaa4a} & \com{daa14e4} & \com{a876fd9}\\
+Sources & 1, known & 1, known & 24, sealed & 24, sealed\\
+Gates randomized & no & yes & yes & yes\\
+Calibration & misfit off & misfit off & from the source & from the source\\
+\quad counted in the 30,000 uses & no & no & yes & yes\\
+Source and fit exchanged in half the runs & no & no & no & yes\\
+Sets of three qubits & 1 & 1 & 1 & 4 at once\\
+Contrast $F$ & 0.84 & 0.90 & 0.88 & 0.88\\\midrule
+Mean squared error $\times10^5$ & 7.09 & 4.49 & 4.32 & \textbf{3.01}\\
+\quad 95\% upper bound, to be below 5.83 & 8.93 & 5.53 & 5.22 & \textbf{3.58}\\
+Plain sampling on the chip $\times10^5$ & 5.70 & 6.46 & 10.0 (4 sources) & not run\\
+Scale (3 or 1 expected) & 3.05 & 2.90 & 1.013 & 1.003\\
+Criteria met & 1 of 3 & 3 of 3 & 3 of 3 & 3 of 3\\
+Quantum computer time, seconds & 66 & 11 + 156 & 11 + 112 & 4 + 20\\
+\bottomrule\end{tabular}\end{center}
+The scale is the angle at $m=3$ over the angle at $m=1$ in the first two tests, and the slope of the estimates on the truth in the others. Where two times are given, the first is for a scouting job that chose the qubits. The first blind test ran plain sampling on four of its sources only. On these four the magnifier had 4.85, against 10.0.
+
+\textbf{The first test failed.} The angle was magnified 3.05 times, as designed, but the error stayed above the limit. About $2.6\times10^{-5}$ of it was systematic and survived the calibration, and only 84\% of the runs were clean, where the chip's own error rates promise 95\%.
+
+\textbf{Randomized gates.} Consistent gate errors look like a misfit. Random Pauli gates around every two-qubit gate, which cancel in an ideal circuit, turn them into random errors \cite{we}, which mostly lower the contrast. With this and a scouting job the second attempt met all criteria. If the true error had been at the limit, a mean this low would have come up with probability 0.019, or 0.038 allowing for two attempts.
+
+\textbf{A calibration from the source itself.} The first two tests used a copy of the source with its misfit switched off, which an unknown source does not offer. Instead, leave out the last Hadamards in a tenth of the runs. The share of these runs that return to $\ket0$ is $P_0=F\cos^2(m\theta)+(1-F)/D$. Solved together with the other runs this gives both $F$ and the misfit, and every use of the source is counted. The first blind test used this on 24 random sources with angles up to 0.115. They were kept in a sealed file whose fingerprint was published with the plan, and opened after the estimates were saved.
+
+\textbf{Exchanging source and fit.} That test still had a systematic error of about $1.4\times10^{-5}$, and $0.9\times10^{-5}$ of it was the same for every source. Such a shift looks exactly like a misfit, so one circuit cannot tell them apart. If $U$ and $V$ exchange roles in half of the runs, the misfit changes sign and a shift that comes from their common parts does not. Half the difference keeps the misfit, as in weighing twice with the pans exchanged. This adds an error of second order in the misfit, $6\times10^{-7}$ on average here. The runs were also shared among four separate sets of qubits, side by side in one circuit.
+
+\textbf{The second blind test} used both changes on 24 new sealed sources. The shared shift was zero within the noise, 23 of the 24 sources were below the limit one by one, and the finite number of runs alone explains $2.96\times10^{-5}$ of the $3.01\times10^{-5}$. If the true error had been at the limit, a mean this low would have had probability $10^{-8}$.
+
+\sect{4\quad If both sides know the family}
+The limit $5.83\times10^{-5}$ counts seven free amplitudes. The sources of the blind tests have only five free numbers, drawn in a way we know. Somebody who is told this can do better with separate copies. We asked this question only after the tests, while writing this note. The fair comparison tells both sides (\src{informed.py}). The table gives squared errors times $10^5$, with 95\% upper bounds in brackets.
+\begin{center}\small\setlength{\tabcolsep}{5pt}\begin{tabular}{lccc}\toprule
+What is known & Separate copies, at best & First blind test & Second blind test\\\midrule
+Nothing & 5.83 & 4.32 (5.22) & 3.01 (3.58)\\
+The family: five free numbers & 4.17 & 3.58 (4.46) & 2.04 (2.43)\\
+The family and how the sources were drawn & 3.3 & 3.07 (3.91) & 1.80 (2.15)\\
+\bottomrule\end{tabular}\end{center}
+The first two limits are for unbiased estimates. The third is a simulated average over sources, for large $N$, and no estimate can beat it, biased or not. The second blind test stays below the limit with its margin in every row, at about half of it. The first blind test does so only in the first row. The estimates of the magnifier that use nothing, 3.01, are not clearly below what a fully informed observer could reach with separate copies, 3.3.
+
+\sect{5\quad What this does not show}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{A gain for ordinary data.} There is none (Section~2).
+\item \emph{A useful application.} The sources are small circuits of our own, of one family, whose gates we know. The method would matter for a source whose output density is not known, such as a simulation that runs on the quantum computer itself. It must be possible to run it backwards.
+\item \emph{Larger circuits.} We tested three qubits, one chip, one day and $m=3$. With more qubits the circuits get longer and the contrast falls. The condition of Proposition~\ref{p1} also gets stricter in the worst case.
+\item \emph{A saving of time.} The comparison counts uses of the source, not seconds or gates. The scouting jobs ran a public source, and their runs are not counted.
+\item \emph{Which change removed the shared shift.} Single sets of qubits showed less of it in the second blind test even without the exchange. The cause of the shift is still unknown, and it may come back.
+\item \emph{A clear win over plain sampling on the chip.} It was compared directly with few repeats only. The chance of such a difference by luck was 0.09 in the second attempt and 0.12 in the first blind test. The strong evidence is against the theoretical limit.
+\end{itemize}
+
+\sect{6\quad Relation to earlier work}
+The two reflections are those of amplitude amplification \cite{bhmt}. Van Apeldoorn, Cornelissen, Gily\'en and Nannicini \cite{acgn} show that with a circuit that prepares the state, and its inverse, about $D/\varepsilon$ uses are enough to learn a pure state to accuracy $\varepsilon$, up to logarithms. Separate copies need about $D/\varepsilon^2$. So the gain and its growth with accuracy are known, and their method is optimal in this sense. What we add is a simple version that starts from a statistical fit, reads all directions and signs of the misfit at once, calibrates itself, and works on a present-day chip. We did not find this version in a short search. That was not a full literature search, so it may be known.
+
+\textbf{Limits.} Proposition~\ref{p1} is elementary and is not in Lean. No outside reader has checked the note. The second attempt kept the criteria of the first test, which had failed, and changed the method. Section~4 was not planned. \textbf{Records.} The raw counts, the opened sources and the estimates are in \src{results/}. The scores can be computed again without an IBM account, with \texttt{-{}-report} for each of \src{hardware.py}, \src{hardware2.py}, \src{hardware3.py} and \src{hardware4.py}. The files \src{diagnose.py} to \src{diagnose4.py} hold the analysis made after each run, \src{selfcal.py} and \src{balanced.py} the calibration and the exchange, and \src{figure.py} the figure. The text, analysis and code were produced by Claude (Anthropic) working with C.~C.~Rodr\'iguez.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{bc} S.~L.~Braunstein and C.~M.~Caves, Statistical distance and the geometry of quantum states, Phys.\ Rev.\ Lett.\ 72 (1994) 3439.
+\bibitem{bhmt} G.~Brassard, P.~H\o yer, M.~Mosca and A.~Tapp, \href{https://arxiv.org/abs/quant-ph/0005055}{Quantum amplitude amplification and estimation}, Contemp.\ Math.\ 305 (2002) 53--74.
+\bibitem{acgn} J.~van Apeldoorn, A.~Cornelissen, A.~Gily\'en and G.~Nannicini, \href{https://arxiv.org/abs/2207.08800}{Quantum tomography using state-preparation unitaries}, Proc.\ SODA 2023, 1265--1318.
+\bibitem{we} J.~J.~Wallman and J.~Emerson, \href{https://arxiv.org/abs/1512.01098}{Noise tailoring for scalable quantum computation via randomized compiling}, Phys.\ Rev.\ A 94 (2016) 052325.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,7 @@
 # Magnifying the misfit of a fitted density
 
+Code, counts and results for [the note](../../studies/misfit_magnifier.pdf), which gives the short version.
+
 Suppose the data come from a quantum circuit `U` that prepares `|√f⟩`, and a circuit `V` prepares the fitted `|√f₀⟩`. One round of two reflections, one about each state, turns the angle `θ` between them into `3θ`, and `(m-1)/2` rounds turn it into `mθ`. This costs `m` uses of `U` or its inverse. Then undo the fit, apply a Hadamard to every qubit, measure, refit and repeat with the new fit. The better the fit, the larger `m` can be.
 
 This needs a source that is itself a coherent circuit. It gives nothing for ordinary records of data, where no quantum circuit can improve the accuracy. The growth of the gain with accuracy is known: see van Apeldoorn, Cornelissen, Gilyén and Nannicini, [arXiv:2207.08800](https://arxiv.org/abs/2207.08800). We did not find this refit-and-magnify procedure in a short search, so it may be known.
@@ -21,6 +23,8 @@ python3 hardware3.py --report  # blind test: scores of the saved counts, NumPy o
 python3 diagnose3.py        # blind test: how solid the result is
 python3 hardware4.py --report  # second blind test: scores of the saved counts, NumPy only
 python3 diagnose4.py        # second blind test: how solid the result is
+python3 informed.py saved   # both blind tests when both sides know the family of the sources, NumPy only
+python3 figure.py           # the figure of the note, NumPy and Matplotlib only
 ~~~
 
 The first four need NumPy and SciPy. The others need Qiskit 2.6.3, qiskit-aer 0.18.4 and qiskit-ibm-runtime 0.53.0.
@@ -132,3 +136,15 @@ What limits this result (`diagnose4.py`, written after the run):
 - It does not show which change removed the shift. On single sets the ordinary circuit had a shared shift of 3.3e-6 with an uncertainty of 2.6e-6, less than in the first blind test. The set used there showed no clear shift this time, with a newly compiled circuit. The cause of that shift is still unknown.
 - This is the fourth hardware test of the magnifier. The first one failed and the last three met their criteria.
 - The sources are three-qubit circuits of one family that we can run backwards, with small misfits. This is not a gain for ordinary data.
+
+## If both sides know the family
+
+The limit 5.83e-5 counts seven free amplitudes, but the sources of the blind tests have only five free numbers, drawn in a known way. Somebody who is told this can do better with separate copies. `informed.py`, written after the tests, tells both sides. Squared errors, with 95% upper bounds in brackets:
+
+| What is known | Separate copies, at best | First blind test | Second blind test |
+|---|---|---|---|
+| Nothing | 5.83e-5 | 4.32e-5 (5.22e-5) | 3.01e-5 (3.58e-5) |
+| The family: five free numbers | 4.17e-5 | 3.58e-5 (4.46e-5) | 2.04e-5 (2.43e-5) |
+| The family and how the sources were drawn | 3.3e-5 | 3.07e-5 (3.91e-5) | 1.80e-5 (2.15e-5) |
+
+The second blind test stays below the limit with its margin in every row, the first one only in the first row. The magnifier's own estimate, which uses nothing, is not clearly below what a fully informed observer could reach with separate copies. The records are in `results/informed.txt`.

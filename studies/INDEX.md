@@ -36,6 +36,7 @@ Each **bundle** is a complete archived package for that study or check. **Code**
 | [Squared complex kernels near a Gaussian](squared_kernel_theorem.pdf) | [Checks and simulation](../src/squared_kernel_theorem/) · [Lean proof](../src/squared_kernel_theorem/lean/) · [TeX](squared_kernel_theorem.tex) |
 | [Squared complex kernels near a mixture](squared_kernel_mixtures.pdf) | [Checks and simulation](../src/squared_kernel_mixtures/) · [TeX](squared_kernel_mixtures.tex) |
 | [Correcting a fitted family](corrected_fit.pdf) | [Checks and simulation](../src/corrected_fit/) · [Lean proof](../src/corrected_fit/lean/) · [TeX](corrected_fit.tex) |
+| [Magnifying the misfit of a fitted density](misfit_magnifier.pdf) | [Code, hardware counts and results](../src/misfit_magnifier/) · [TeX](misfit_magnifier.tex) |
 | [Complex amplitudes in a Droplet walk](complex_droplet.pdf) | [Script](complex_droplet.py) · [TeX](complex_droplet.tex) |
 | [Interacting Droplets and classical simulation](interacting_droplets.pdf) | [Script](interacting_droplets.py) · [TeX](interacting_droplets.tex) |
 | [Collision-generated phase masks](droplet_collisions.pdf) | [Script](droplet_collisions.py) · [TeX](droplet_collisions.tex) |
