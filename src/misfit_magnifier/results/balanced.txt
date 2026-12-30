@@ -1,0 +1,17 @@
+balanced.py frame
+no noise, 1000 sources, squared error from the changed frame: mean 6.3e-07, largest 3.5e-06
+
+balanced.py test, 30,000 uses per source, runs stopped after a minute
+random error per CZ 0.004: 98 sources, contrast 0.864
+  1 set, ordinary   systematic error, mean 7.8e-06   mean score 3.88e-05   below the limit  96%
+  1 set, swap       systematic error, mean 3.7e-06   mean score 3.44e-05   below the limit 100%
+  4 sets, ordinary  systematic error, mean 2.2e-06   mean score 3.32e-05   below the limit 100%
+  4 sets, swap      systematic error, mean 1.7e-06   mean score 3.26e-05   below the limit 100%
+random error per CZ 0.008: 109 sources, contrast 0.770
+  1 set, ordinary   systematic error, mean 2.2e-05   mean score 6.14e-05   below the limit  51%
+  1 set, swap       systematic error, mean 8.0e-06   mean score 4.85e-05   below the limit  86%
+  4 sets, ordinary  systematic error, mean 7.2e-06   mean score 4.70e-05   below the limit  91%
+  4 sets, swap      systematic error, mean 4.2e-06   mean score 4.39e-05   below the limit  94%
+
+Saved counts of the blind test (hardware3.json): subtracting the mean residual of the other 23 sources, which have to be known,
+lowers the mean score from 4.32e-05 to 3.53e-05 (improvement 7.8e-06 +- 3.8e-06, 95% upper bound 4.08e-05). Found after the test.

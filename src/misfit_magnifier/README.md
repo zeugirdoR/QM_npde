@@ -17,6 +17,8 @@ python3 diagnose.py         # where the hardware error came from, NumPy only
 python3 hardware2.py --report  # second attempt: scores of the saved counts, NumPy only
 python3 diagnose2.py        # second attempt: how solid the result is
 python3 selfcal.py test 1 25 1   # calibration without switching the misfit off, simulated
+python3 hardware3.py --report  # blind test: scores of the saved counts, NumPy only
+python3 diagnose3.py        # blind test: how solid the result is
 ~~~
 
 The first four need NumPy and SciPy. The others need Qiskit 2.6.3, qiskit-aer 0.18.4 and qiskit-ibm-runtime 0.53.0.
@@ -68,7 +70,7 @@ What limits this result (`diagnose2.py`, written after the run):
 
 ## A calibration that leaves the source alone
 
-The test above needed a version of the source with its misfit switched off. `selfcal.py` replaces it, so far only in simulation.
+The test above needed a version of the source with its misfit switched off. `selfcal.py` replaces it. This section is about simulations. The hardware test is in the next one.
 
 1. Randomize the gates. This makes the fake misfit that the chip adds small. On Kingston it fell from about 4.4e-5 to about 3e-6 in squared error.
 2. What remains is one unknown number, the contrast `F`. In a tenth of the runs leave out the last Hadamards. The share of `000` is then `P0 = F cos²(3θ) + (1-F)/8`.
@@ -81,3 +83,30 @@ Use it while `mθ` is below about 0.35, which is `θ < 0.12` at `m = 3`. The bar
 ## Blind test of this calibration
 
 The plan, the criteria and the rule for stopping early are at the top of `hardware3.py`, committed before any job. It measures 24 random sources once each. Their true misfits are sealed in a file outside the repository, whose fingerprint is in `results/hardware3.json`, and they are opened only after the estimates are saved.
+
+**Result: all three criteria were met.** Scouting job `dcqibgm0csbc73fiai6g` (11 seconds) and main job `dcqibqfqvvas73aq1mig` (112 seconds) on ibm_kingston, 30 December 2026. Every source got 30,000 uses, calibration included:
+
+| Criterion | Result | |
+|---|---|---|
+| 1. Mean squared error over the 24 sources below 5.83e-5, with a 95% margin | 4.32e-5, upper bound 5.22e-5 | met |
+| 2. On the first 4 sources, below plain sampling at its best | 4.85e-5 against 1.00e-4 | met |
+| 3. Slope of the estimates on the truth within 0.95 to 1.05 | 1.013 | met |
+
+So the squared error was 26% below the limit for unbiased estimates from separate copies, on sources nobody had seen, without switching the misfit off. Without the calibration the error is 1.04e-4 and the slope 0.876.
+
+What limits this result (`diagnose3.py`, written after the run):
+
+- The chance of a mean score this low, if the true one were at the limit, is 0.004. 19 of the 24 sources are below the limit one by one.
+- About 1.4e-5 of the error is systematic, and about 9e-6 of that is the same for every source. It sits mostly in one of the seven directions. The calibration does not remove it, and more runs would not either.
+- Criterion 2 rests on four sources. The chance of such a difference by luck is 0.12. Plain sampling scored worse than its own noise predicts, 5.8e-5. Against that figure the gain is 1.34 times.
+- This is the third hardware test of the magnifier. The first one failed. This is the first test of this calibration.
+- The sources are small circuits of one family that we can run backwards. This is not a gain for ordinary data.
+
+## Removing the error that is the same for every source
+
+The blind test left a constant shift, mostly in the direction of the middle qubit. A constant shift looks exactly like a misfit, so one circuit cannot tell them apart. None of the gate errors tried in simulation explains its size. `balanced.py` removes it in simulation, without a reference source and without extra uses:
+
+1. Swap. In half of the runs the source and the fit exchange roles. The misfit changes sign and most of the shift does not, so half the difference of the two estimates keeps only the misfit. This adds an error of second order in the misfit, 6e-7 on average for these sources.
+2. Sets. The runs are shared among four separate sets of three qubits, whose shifts differ.
+
+Together they lower the systematic error from 7.8e-6 to 1.7e-6 at about the contrast seen on Kingston (`results/balanced.txt`). This has not been tested on hardware.
