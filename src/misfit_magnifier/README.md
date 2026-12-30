@@ -14,6 +14,8 @@ python3 noisy.py FakeKingston 1,3,5   # the same circuit with the noise model of
 python3 hardware.py         # the hardware test, simulated; the plan and the options are at the top of the file
 python3 hardware.py --report   # scores of the saved counts, NumPy only
 python3 diagnose.py         # where the hardware error came from, NumPy only
+python3 hardware2.py --report  # second attempt: scores of the saved counts, NumPy only
+python3 diagnose2.py        # second attempt: how solid the result is
 ~~~
 
 The first four need NumPy and SciPy. The others need Qiskit 2.6.3, qiskit-aer 0.18.4 and qiskit-ibm-runtime 0.53.0.
@@ -43,3 +45,22 @@ So the circuit does magnify the misfit by the expected factor, but on this chip 
 ## Second attempt
 
 The plan, the criteria and the rule for stopping early are at the top of `hardware2.py`, committed before any job. The gates are randomized so that consistent errors average out, a scouting job chooses the qubits, and there are more repeats. `rehearse2.py` is the rehearsal.
+
+**Result: all three criteria were met.** Scouting job `dcqhsa60csbc73fia1i0` (11 seconds) and main job `dcqhsm7qvvas73aq15n0` (156 seconds) on ibm_kingston, 30 December 2026, 30,000 uses of the source per repeat:
+
+| Criterion | First attempt | Second attempt | |
+|---|---|---|---|
+| 1. Mean squared error at `m = 3` below 5.83e-5, with a 95% margin | 7.09e-5, upper bound 8.93e-5 | 4.49e-5, upper bound 5.53e-5 | met |
+| 2. Below plain sampling at its best | 7.09e-5 against 5.70e-5 | 4.49e-5 against 6.46e-5 | met |
+| 3. The misfit is magnified 2.5 to 3.5 times | 3.05 times | 2.90 times | met |
+
+So on this chip the circuit measured a small known misfit with 23% less squared error than the limit for unbiased estimates from the same number of separate copies.
+
+What limits this result (`diagnose2.py`, written after the run):
+
+- It is the second of two attempts. The chance of a mean score this low, if the true one were at the limit, is 0.019, or 0.038 after doubling it for two attempts.
+- The 95% margin covers the scatter between repeats. All repeats share one calibration, and the margin does not cover its noise. With that included, about 66% of new attempts on the same chip state would meet criterion 1.
+- The gain needs the calibration. Without any, the error at `m = 3` is 2.0e-4, far above the limit. With only the fraction of clean runs it is 3.4e-5. The calibration runs do not use the source and are not counted in the 30,000. They need the same compiled circuit with the misfit switched off, which an unknown source may not offer.
+- The advantage over plain sampling is 1.4 times against the best of its three analyses (one-sided chance 0.09) and 2.0 times against the same analysis (0.015).
+- A systematic error of about 1.6e-5 remains, more than in the rehearsal. The calibration frequencies at `m = 3` drifted slightly during the job (chance 0.012).
+- The source is a small circuit of our own, with a known answer. This is not a gain for ordinary data.

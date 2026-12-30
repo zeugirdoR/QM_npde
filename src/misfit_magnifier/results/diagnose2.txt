@@ -1,0 +1,13 @@
+m = 1: per repeat, shots 6.3e-05, calibration 3.1e-05, systematic error left -6.1e-06; sum 9.4e-05, seen 9.1e-05
+m = 3: per repeat, shots 2.5e-05, calibration 4.1e-06, systematic error left 1.6e-05; sum 4.5e-05, seen 4.5e-05
+m = 3, calibrated: mean 4.49e-05, 95% upper bound 5.53e-05, chance of a mean this low if the true one were at the limit 0.019
+m = 3, F only: mean 3.43e-05, 95% upper bound 4.12e-05, chance of a mean this low if the true one were at the limit 9.4e-06
+m = 3, none: mean 2.04e-04, 95% upper bound 2.22e-04, chance of a mean this low if the true one were at the limit 1
+m = 3 calibrated against m = 1 calibrated (9.07e-05): ratio 2.02, one-sided p 0.015
+m = 3 calibrated against m = 1 F only (8.72e-05): ratio 1.94, one-sided p 0.019
+m = 3 calibrated against m = 1 none (6.46e-05): ratio 1.44, one-sided p 0.094
+new attempts on the same chip state: mean score 4.56e-05, 90% range 3.30e-05 to 6.09e-05, mean below the limit in 0.92, criterion 1 met in 0.66
+null3: change between circuits, chi2 108 for 77 degrees of freedom, chance 0.012
+source3: change between circuits, chi2 210 for 217 degrees of freedom, chance 0.62
+null1: change between circuits, chi2 101 for 77 degrees of freedom, chance 0.034
+source1: change between circuits, chi2 330 for 329 degrees of freedom, chance 0.47
