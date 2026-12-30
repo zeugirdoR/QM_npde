@@ -16,6 +16,7 @@ python3 hardware.py --report   # scores of the saved counts, NumPy only
 python3 diagnose.py         # where the hardware error came from, NumPy only
 python3 hardware2.py --report  # second attempt: scores of the saved counts, NumPy only
 python3 diagnose2.py        # second attempt: how solid the result is
+python3 selfcal.py test 1 25 1   # calibration without switching the misfit off, simulated
 ~~~
 
 The first four need NumPy and SciPy. The others need Qiskit 2.6.3, qiskit-aer 0.18.4 and qiskit-ibm-runtime 0.53.0.
@@ -64,3 +65,15 @@ What limits this result (`diagnose2.py`, written after the run):
 - The advantage over plain sampling is 1.4 times against the best of its three analyses (one-sided chance 0.09) and 2.0 times against the same analysis (0.015).
 - A systematic error of about 1.6e-5 remains, more than in the rehearsal. The calibration frequencies at `m = 3` drifted slightly during the job (chance 0.012).
 - The source is a small circuit of our own, with a known answer. This is not a gain for ordinary data.
+
+## A calibration that leaves the source alone
+
+The test above needed a version of the source with its misfit switched off. `selfcal.py` replaces it, so far only in simulation.
+
+1. Randomize the gates. This makes the fake misfit that the chip adds small. On Kingston it fell from about 4.4e-5 to about 3e-6 in squared error.
+2. What remains is one unknown number, the contrast `F`. In a tenth of the runs leave out the last Hadamards. The share of `000` is then `P0 = F cos²(3θ) + (1-F)/8`.
+3. Solve this together with the ordinary runs for `F` and the misfit. Every use of the source is counted, and every repeat has its own calibration.
+
+Use it while `mθ` is below about 0.35, which is `θ < 0.12` at `m = 3`. The bare runs show when the limit is passed.
+
+`results/selfcal.txt` has tests on 200 random sources and chips, each at three sizes of the misfit. Below `θ = 0.12` the error was under the limit for separate copies in 99.6% of the 562 cases. Running the source forwards and then backwards gives `F` about as well. Subtracting the offset seen when the fit is compared with itself makes the result worse.

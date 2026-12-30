@@ -1,0 +1,44 @@
+{'flat3': 32, 'bare3': 32, 'self3': 17, 'echo3': 36, 'flat1': 4}
+no noise, five random versions: estimate against the truth 6.5e-16, contrast 1.000000000, self away from flat 3.6e-16, echo returns 1.000000000
+
+Mean squared error of the misfit from 30,000 uses of the source, m = 3 unless stated. Random sources and random simulated chips.
+Limit for unbiased estimates from separate copies: 5.83e-05.   * uses calibration runs outside the 30,000
+
+misfits scaled by .5: 200 sources, angle 0.003 to 0.053
+  no calibration                   median 4.0e-05   90% of sources below 6.3e-05   worst 9.0e-05   below the limit  86%
+  misfit off, frequencies and F *  median 3.6e-05   90% of sources below 4.4e-05   worst 6.8e-05   below the limit 100%
+  misfit off, only F *             median 3.1e-05   90% of sources below 3.8e-05   worst 6.0e-05   below the limit 100%
+  echo, only F                     median 3.5e-05   90% of sources below 4.4e-05   worst 5.7e-05   below the limit 100%
+  bare (the design)                median 3.5e-05   90% of sources below 4.3e-05   worst 5.6e-05   below the limit 100%
+  bare and self *                  median 4.2e-05   90% of sources below 5.3e-05   worst 6.8e-05   below the limit  95%
+  plain sampling, m = 1            median 6.1e-05   90% of sources below 6.8e-05   worst 7.4e-05   below the limit  28%
+  F minus the true contrast: bare 0.003 +- 0.021; systematic error left with bare runs, median: 1.1e-06 with randomized gates, 2.8e-04 without
+
+misfits scaled by 1: 200 sources, angle 0.017 to 0.111
+  no calibration                   median 8.7e-05   90% of sources below 1.9e-04   worst 4.8e-04   below the limit  24%
+  misfit off, frequencies and F *  median 3.7e-05   90% of sources below 4.8e-05   worst 6.9e-05   below the limit  98%
+  misfit off, only F *             median 3.3e-05   90% of sources below 4.1e-05   worst 5.3e-05   below the limit 100%
+  echo, only F                     median 3.6e-05   90% of sources below 4.6e-05   worst 6.4e-05   below the limit  99%
+  bare (the design)                median 3.6e-05   90% of sources below 4.2e-05   worst 5.8e-05   below the limit 100%
+  bare and self *                  median 4.3e-05   90% of sources below 5.4e-05   worst 7.5e-05   below the limit  96%
+  plain sampling, m = 1            median 6.3e-05   90% of sources below 7.1e-05   worst 8.3e-05   below the limit  22%
+  F minus the true contrast: bare 0.001 +- 0.012; systematic error left with bare runs, median: 1.4e-06 with randomized gates, 2.1e-04 without
+
+misfits scaled by 1.5: 200 sources, angle 0.014 to 0.171
+  no calibration                   median 1.9e-04   90% of sources below 5.8e-04   worst 2.2e-03   below the limit  14%
+  misfit off, frequencies and F *  median 4.4e-05   90% of sources below 6.6e-05   worst 3.1e-04   below the limit  82%
+  misfit off, only F *             median 3.8e-05   90% of sources below 6.2e-05   worst 3.3e-04   below the limit  86%
+  echo, only F                     median 4.3e-05   90% of sources below 6.0e-05   worst 2.3e-04   below the limit  89%
+  bare (the design)                median 4.0e-05   90% of sources below 5.9e-05   worst 1.0e-03   below the limit  90%
+  bare and self *                  median 5.0e-05   90% of sources below 7.5e-05   worst 1.0e-03   below the limit  73%
+  plain sampling, m = 1            median 6.7e-05   90% of sources below 7.6e-05   worst 1.1e-04   below the limit  11%
+  F minus the true contrast: bare -0.001 +- 0.018; systematic error left with bare runs, median: 2.4e-06 with randomized gates, 3.0e-04 without
+
+all sources with angle below 0.12: 562, bare below the limit in 99.6%, below plain sampling in 99.8%; angle above 0.12: 38, below the limit in 50%
+
+Simulated hardware tests, 4 random sources with 4 repeats each: how often the 95% upper bound is below the limit
+  extra fixed error 0: mean score 3.6e-05, criterion met in 93% of 90
+  extra fixed error 1e-5: mean score 4.6e-05, criterion met in 64% of 90
+
+Kingston, second attempt: score of the saved m = 3 runs when corrected by one number F
+  F=0.84 8.4e-05   0.86 4.8e-05   0.88 3.2e-05   0.89 3.1e-05   0.90 3.4e-05   0.92 4.9e-05   0.94 7.5e-05
