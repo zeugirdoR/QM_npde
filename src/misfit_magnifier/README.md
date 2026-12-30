@@ -39,3 +39,7 @@ The plan and the criteria are at the top of `hardware.py`. They were committed b
 So the circuit does magnify the misfit by the expected factor, but on this chip the estimate was not better than separate copies allow.
 
 `diagnose.py` was written after the run and does not change the verdict. At `m = 3` the shots explain about 3.1e-5 of the error and the calibration about 1.0e-5. The rest, about 2.6e-5, is a systematic error that the calibration did not remove (chance 0.005 if it were noise). Only 84% of the runs were clean, against 95% expected from the error rates that the chip reports. Criterion 2 says little: plain sampling had only two repeats, and its score of 5.70e-5 is well below the 1.3e-4 that its own noise predicts.
+
+## Second attempt
+
+The plan, the criteria and the rule for stopping early are at the top of `hardware2.py`, committed before any job. The gates are randomized so that consistent errors average out, a scouting job chooses the qubits, and there are more repeats. `rehearse2.py` is the rehearsal.

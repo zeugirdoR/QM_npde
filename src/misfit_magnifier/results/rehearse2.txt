@@ -1,0 +1,25 @@
+Systematic error left after calibration at m = 3: median and 80% range over 100 random sets of gate errors
+random error per CZ 0.006
+  gate error 0.000: ordinary gates, clean runs 0.85, bias 1.0e-05 (1e-05 to 1e-05) | randomized gates, clean runs 0.85, bias 1.0e-05 (1e-05 to 1e-05)
+  gate error 0.010: ordinary gates, clean runs 0.85, bias 2.2e-05 (1e-05 to 4e-05) | randomized gates, clean runs 0.85, bias 1.1e-05 (1e-05 to 1e-05)
+  gate error 0.012: ordinary gates, clean runs 0.85, bias 2.4e-05 (1e-05 to 5e-05) | randomized gates, clean runs 0.85, bias 1.2e-05 (1e-05 to 1e-05)
+  gate error 0.015: ordinary gates, clean runs 0.85, bias 3.7e-05 (2e-05 to 7e-05) | randomized gates, clean runs 0.84, bias 1.4e-05 (1e-05 to 2e-05)
+  gate error 0.020: ordinary gates, clean runs 0.85, bias 5.6e-05 (2e-05 to 1e-04) | randomized gates, clean runs 0.84, bias 1.7e-05 (1e-05 to 2e-05)
+random error per CZ 0.0035
+  gate error 0.000: ordinary gates, clean runs 0.91, bias 2.7e-06 (3e-06 to 3e-06) | randomized gates, clean runs 0.91, bias 2.7e-06 (3e-06 to 3e-06)
+  gate error 0.010: ordinary gates, clean runs 0.90, bias 1.5e-05 (6e-06 to 3e-05) | randomized gates, clean runs 0.90, bias 3.8e-06 (3e-06 to 5e-06)
+  gate error 0.012: ordinary gates, clean runs 0.90, bias 1.9e-05 (7e-06 to 6e-05) | randomized gates, clean runs 0.90, bias 4.5e-06 (3e-06 to 6e-06)
+  gate error 0.015: ordinary gates, clean runs 0.90, bias 3.3e-05 (9e-06 to 9e-05) | randomized gates, clean runs 0.90, bias 5.7e-06 (4e-06 to 8e-06)
+  gate error 0.020: ordinary gates, clean runs 0.90, bias 5.2e-05 (1e-05 to 1e-04) | randomized gates, clean runs 0.89, bias 8.0e-06 (4e-06 to 1e-05)
+random error per CZ 0.0025
+  gate error 0.000: ordinary gates, clean runs 0.93, bias 1.1e-06 (1e-06 to 1e-06) | randomized gates, clean runs 0.93, bias 1.1e-06 (1e-06 to 1e-06)
+  gate error 0.010: ordinary gates, clean runs 0.93, bias 1.5e-05 (5e-06 to 4e-05) | randomized gates, clean runs 0.92, bias 2.0e-06 (1e-06 to 3e-06)
+  gate error 0.012: ordinary gates, clean runs 0.92, bias 1.9e-05 (6e-06 to 6e-05) | randomized gates, clean runs 0.92, bias 2.7e-06 (1e-06 to 5e-06)
+  gate error 0.015: ordinary gates, clean runs 0.92, bias 3.5e-05 (9e-06 to 1e-04) | randomized gates, clean runs 0.92, bias 3.6e-06 (2e-06 to 6e-06)
+  gate error 0.020: ordinary gates, clean runs 0.92, bias 5.4e-05 (2e-05 to 2e-04) | randomized gates, clean runs 0.91, bias 6.1e-06 (2e-06 to 1e-05)
+
+Simulated attempts, 120 for each row: how often the criteria hold
+random error 0.006, gate error 0.012: clean runs 0.847, mean score m = 3 5.0e-05, m = 1 7.0e-05, criteria 1, 2, 3 hold in 52%, 92%, 100%, all three in 50%
+random error 0.0035, gate error 0.012: clean runs 0.899, mean score m = 3 3.9e-05, m = 1 7.1e-05, criteria 1, 2, 3 hold in 88%, 100%, 100%, all three in 88%
+random error 0.0035, gate error 0.015: clean runs 0.893, mean score m = 3 4.5e-05, m = 1 7.2e-05, criteria 1, 2, 3 hold in 72%, 92%, 100%, all three in 72%
+random error 0.0025, gate error 0.012: clean runs 0.922, mean score m = 3 3.3e-05, m = 1 6.4e-05, criteria 1, 2, 3 hold in 98%, 100%, 100%, all three in 98%
