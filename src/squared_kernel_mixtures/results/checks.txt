@@ -1,0 +1,13 @@
+exact identity: squared kernel = fitted normal x |ratio|^2, one skewed sample of 60, largest relative gap 1e-15
+blend 2, width 1 has the influence function of the squared kernel: 1.8568998285672933e-06
+fitted          C 0.2500  bias/8th He3..He6: 1 1 1 1
+squared th=0.00  C 0.2845  8*bias He3..He6 [0.656 0.813 0.906 0.951]
+squared th=0.35  C 0.2819  8*bias He3..He6 [0.698 0.854 0.941 0.977]
+squared th=0.70  C 0.2783  8*bias He3..He6 [0.843 0.991 1.052 1.054]
+ordinary blends with C <= 0.2845, by worst-case advantage over all directions in He3..He12
+  min gap +0.0025  blend 0.60 width^2 0.30  C 0.2843  8*bias [0.538 0.636 0.715 0.778]
+  min gap +0.0021  blend 0.50 width^2 0.30  C 0.2738  8*bias [0.604 0.689 0.757 0.811]
+  min gap +0.0007  blend 0.70 width^2 0.40  C 0.2778  8*bias [0.57  0.685 0.771 0.834]
+  min gap +0.0006  blend 0.60 width^2 0.40  C 0.2704  8*bias [0.622 0.724 0.8   0.856]
+  min gap +0.0001  blend 0.90 width^2 0.50  C 0.2800  8*bias [0.564 0.7   0.796 0.862]
+largest (risk)/(bound) over 60 random mixtures: 0.466;  largest sup p_k * sqrt2 sd_k (real): 0.798

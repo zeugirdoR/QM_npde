@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scale=0.93]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\usepackage[left=22mm,right=22mm,top=21mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172F42}\definecolor{teal}{HTML}{006F69}\definecolor{quiet}{HTML}{405868}\definecolor{mist}{HTML}{EAF4F2}
+\hypersetup{pdftitle={Squared complex kernels near a mixture of Gaussians},pdfauthor={QM\string_npde project},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\linespread{1.0}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}QM\_npde}\fancyhead[R]{\sffamily\footnotesize\color{quiet}SQUARED COMPLEX KERNELS NEAR A MIXTURE}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}
+\newcommand{\sect}[1]{\par\vspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\callout}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\medskip}
+\newcommand{\ii}{\mathrm i}\newcommand{\E}{\mathbb E}\newcommand{\re}{\operatorname{Re}}\newcommand{\He}{\mathrm{He}}\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\ph}{\hat p}\newcommand{\ps}{\hat\psi}\newcommand{\fh}{\hat f}
+\newcommand{\src}[1]{\href{https://github.com/zeugirdoR/QM_npde/blob/main/src/squared_kernel_mixtures/#1}{\texttt{\detokenize{#1}}}}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}\newtheorem{prop}{Proposition}
+\begin{document}\color{ink}
+{\sffamily\bfseries\fontsize{21}{25}\selectfont Squared complex kernels near a mixture\par}
+{\sffamily\small\color{quiet}QM\_npde research project \quad\textbullet\quad 30 December 2026\par}
+
+\callout{\textbf{Result.} The gain of the squared kernel near a Gaussian carries over to mixtures. Give each observation a soft label for each component, build one amplitude per component, square each amplitude, then add. Near the mixture the risk is of order $1/n$, and every ordinary kernel average is worse for large $n$. The method also beats the fitted mixture when the components are slightly off Gaussian. The same algebra shows where the gain comes from: the squared kernel is a fitted Gaussian times a data correction. An ordinary corrected fit has the same gain, and with a better choice of width it does better than the squared kernel, already for one component.}
+
+\sect{1\quad The estimator}
+We use the notation of the first note \cite{one}. Let $f_0=\sum_{k\le K}w_k\varphi_k$ with $\varphi_k$ the $N(\mu_k,\sigma_k^2)$ density, and let $r_k=w_k\varphi_k/f_0$ be the probability that an observation belongs to component $k$. For $|\theta|<\pi/2$ put $K_k(u)=\exp(-u^2/2\sigma_k^2e^{\ii\theta})$ and
+\[\ps_k(x)=\frac1n\sum_i r_k(X_i)\,K_k(x-X_i),\qquad \ph=\sum_k w_k\,\frac{|\ps_k|^2}{\n{\ps_k}^2}.\]
+In practice $w_k,\mu_k,\sigma_k$ are fitted by maximum likelihood. A single squared sum over all observations fails, because the square of a sum of two bumps has the wrong heights and widths. In quantum terms $\ph$ is the position density of a mixed state of rank $K$: the label is a register of $\log_2K$ qubits that is measured or discarded. With one label the estimator is the squared kernel of \cite{one}. With one label per observation it is an ordinary kernel average, since $|K_k|^2$ is a Gaussian kernel.
+
+\begin{lem}[The labels keep the reproducing property]\label{m1} If $f=f_0$ then $\E\ps_k=w_k\,K_k*\varphi_k$, and its normalized square is exactly $\varphi_k$.\end{lem}
+\begin{proof} $\int r_k(y)f_0(y)K_k(x-y)\,dy=w_k\int\varphi_k(y)K_k(x-y)\,dy$. Apply Lemma~1 of \cite{one} in the units of component $k$.\end{proof}
+
+\sect{2\quad Risk of order $1/n$}
+Let $\gamma^2=2\cos(\theta/2)/\sqrt{2\cos\theta}$, $\Delta=\n{\sqrt f-\sqrt{f_0}}$ and $\underline w=\min w_k$. Here the labels are the true ones.
+\begin{thm}\label{mt1}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(a)] If $f=f_0$, then $\E\n{\sqrt{\ph}-\sqrt{f_0}}^2\le2(K\gamma^2-1)/n$ for every $n$.
+\item[(b)] For every density $f$ and every $n$, $\E\n{\sqrt{\ph}-\sqrt f}^2\le C(K,\theta,\underline w)\,(1/n+\Delta^2)$.
+\item[(c)] If $\theta=0$ and $f\le M$, then $\E\n{\ph-f}^2\le C(K,\underline w,\min\sigma_k,M)\,(1/n+\Delta^2)$.
+\end{itemize}\end{thm}
+\begin{proof} Let $\ph_k=|\ps_k|^2/\n{\ps_k}^2$ and $m_k=w_kK_k*\varphi_k$, so $\n{m_k}^2=w_k^2\n{K_k}^2/\gamma^2$. By the triangle inequality in $\ell^2$ at each $x$, and Lemma~2 of \cite{one},
+\[\n{\sqrt{\ph}-\sqrt{f_0}}^2\le\sum_kw_k\n{\sqrt{\ph_k}-\sqrt{\varphi_k}}^2\le\sum_k2w_k\,\frac{\n{\ps_k-m_k}^2}{\n{m_k}^2}.\]
+(a) $\E\n{\ps_k-m_k}^2=(\n{K_k}^2\,\E r_k^2-\n{m_k}^2)/n$ and $\E r_k^2\le\E r_k=w_k$. The sum is at most $\sum_k2w_k(\gamma^2/w_k-1)/n$.
+
+(b) Let $u_k=\int r_kf$ and $\Delta_k^2=\int r_k(\sqrt f-\sqrt{f_0})^2$, so $\sum_k\Delta_k^2=\Delta^2$ and $\sqrt{u_k}\le\sqrt{w_k}+\Delta_k$. The variance of $\ps_k$ is at most $\n{K_k}^2u_k/n$. Its mean differs from $m_k$ by at most $\n{K_k}\int r_k|f-f_0|\le\n{K_k}\,\Delta_k\sqrt{2u_k+2w_k}$. Since $u_k\le2w_k+2\Delta_k^2$ and $\Delta^2\le2$, the sum above has mean at most $2\gamma^2\bigl[(2K+2\Delta^2/\underline w)/n+(6+8/\underline w)\Delta^2\bigr]$. Finally $\n{\sqrt{\ph}-\sqrt f}\le\n{\sqrt{\ph}-\sqrt{f_0}}+\Delta$.
+
+(c) $\sup|\ps_k|^2\le\n{\ps_k}\n{\ps_k'}$. The inner product of two translates of $K_k$ at distance $d$ is $ce^{-d^2/4\sigma_k^2}$, that of their derivatives is $c\bigl(\frac1{2\sigma_k^2}-\frac{d^2}{4\sigma_k^4}\bigr)e^{-d^2/4\sigma_k^2}$, and the weights are nonnegative. So $\n{\ps_k'}^2\le\n{\ps_k}^2/2\sigma_k^2$ and $\ph\le A:=\max_k1/(\sqrt2\sigma_k)$. Hence $\n{\ph-f}^2\le(\sqrt A+\sqrt M)^2\n{\sqrt{\ph}-\sqrt f}^2$.\end{proof}
+
+\begin{thm}[Every ordinary kernel average is worse]\label{mt2} Let $\theta=0$, $f_n\le M$ and $\n{\sqrt{f_n}-\sqrt{f_0}}\le B/\sqrt n$. For all large $n$, $\ph$ has a smaller mean integrated squared error at $f_n$ than every average $\frac1n\sum_iG(x-X_i)$ with $G\in L^2$, even with $G$ chosen knowing $f_n$.\end{thm}
+\begin{proof} With $\chi_n$ the characteristic function of $f_n$, the smallest risk over $G$, times $n$, is \cite{wl}
+\[\frac1{2\pi}\int\frac{n|\chi_n|^2(1-|\chi_n|^2)}{1+(n-1)|\chi_n|^2}\,dt.\]
+As $\chi_n\to\chi_0$ uniformly, the integrand tends to $1-|\chi_0|^2$ wherever $\chi_0\ne0$. The zeros of $\chi_0$ are isolated, because it is analytic, and $\chi_0\to0$ at infinity. By Fatou's lemma the integrals tend to infinity, while $n$ times the risk of $\ph$ is bounded by Theorem~\ref{mt1}(c).\end{proof}
+
+\sect{3\quad Against the fitted mixture}
+With fitted parameters the error is, to first order, an average over the observations, and its limit is a double integral. We computed it by quadrature. This is a first-order calculation, not a proof. Along $f_n=f_0(1+\beta g/\sqrt n)$, with $\int g^2f_0=1$ and $g$ orthogonal to the scores of the parameters, $n\,\E H^2$ tends to $\frac{3K-1}8+\frac{\beta^2}8$ for the fitted mixture and to $C+\beta^2b$ for the labelled squared kernel ($\theta=0$).
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}\begin{tabular}{lcccccc}\toprule
+ & & & \multicolumn{2}{c}{skewed components} & \multicolumn{2}{c}{heavy-tailed components}\\\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Mixture & fitted & $C$ & $b$ & beats the fit if & $b$ & beats the fit if\\\midrule
+equal, distance $2\sigma$ & 0.625 & 0.633 & 0.114 & $\beta^2>0.67$ & 0.105 & $\beta^2>0.38$\\
+equal, distance $3\sigma$ & 0.625 & 0.645 & 0.105 & $\beta^2>0.99$ & 0.099 & $\beta^2>0.74$\\
+equal, distance $4\sigma$ & 0.625 & 0.661 & 0.097 & $\beta^2>1.28$ & 0.099 & $\beta^2>1.41$\\
+equal, distance $6\sigma$ & 0.625 & 0.686 & 0.086 & $\beta^2>1.56$ & 0.102 & $\beta^2>2.66$\\
+weights $.3$, $.7$, distance $3\sigma$ & 0.625 & 0.645 & 0.101 & $\beta^2>0.81$ & 0.099 & $\beta^2>0.75$\\
+three, spacing $3\sigma$ & 1.000 & 1.017 & 0.100 & $\beta^2>0.68$ & 0.107 & $\beta^2>1.00$\\
+\bottomrule\end{tabular}\end{center}
+So the window of \cite{one} survives. At the exact mixture the fitted mixture is slightly better. A little away from it the squared kernel wins, because $b<\frac18$.
+
+\sect{4\quad Where the gain comes from}
+\begin{prop}\label{mp} Let $K=1$, let $\fh$ be the $N(\bar X,\hat\sigma^2)$ density and $s=\hat\sigma^2e^{\ii\theta}$. Then exactly
+\[\ph=\frac{\fh\,|1+\delta|^2}{\int\fh\,|1+\delta|^2},\qquad\delta=\frac{\ps}{K_s*\fh}-1 .\]\end{prop}
+\begin{proof} By Lemma~1 of \cite{one}, $|K_s*\fh|^2$ is proportional to $\fh$.\end{proof}
+The same holds for each component of a mixture. Near the model $\delta$ is small, and $|1+\delta|^2=1+2\re\delta+|\delta|^2$. Without the last term this is an ordinary estimator: a fit, times a correction linear in the kernel average. So squaring by itself gives no first-order gain. The gain comes from starting at a good guess and correcting it only in part. The squared kernel does this without being told, because the guess is hidden in Lemma~1.
+
+An ordinary corrected fit can then choose the strength $\lambda$ and the width $c\,\hat\sigma^2$ of the correction, $\fh\,(1-\lambda+\lambda R)$ with $R$ the kernel average divided by its value under $\fh$. The squared kernel is $\lambda=2$, $c=1$ to first order. The choice $\lambda=0.5$, $c=0.3$ is better in every respect we computed: at the Gaussian its constant is $0.274$ against $0.284$, and its squared bias is smaller in every direction spanned by $\He_3,\dots,\He_{12}$.
+
+\sect{5\quad Simulation}
+All methods use the same fitted mixture, with random starts and the true number of components. The table gives $n\,\E H^2$ for $n=200$ and $500$, from 300 samples. Standard errors are at most $0.05$, and about $0.01$ for most differences between rows. The two ``best'' rows use the best fixed bandwidth in hindsight. The last row uses $\lambda=0.75$ and $c=0.3$ for each component, chosen on two other runs and then fixed.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.6pt}\begin{tabular}{lcccccccccccc}\toprule
+ & \multicolumn{2}{c}{two bumps} & \multicolumn{2}{c}{two, skew .3} & \multicolumn{2}{c}{three, skew .5} & \multicolumn{2}{c}{unequal, .6} & \multicolumn{2}{c}{mirrored, .5} & \multicolumn{2}{c}{two, Student 8}\\
+$n$ & 200 & 500 & 200 & 500 & 200 & 500 & 200 & 500 & 200 & 500 & 200 & 500\\\midrule
+Fitted mixture & 0.61 & 0.63 & 0.68 & 0.86 & 1.18 & 1.57 & 1.20 & 2.09 & 1.20 & 2.18 & 0.99 & 1.51 \\
+Squared kernel with labels & 0.65 & 0.66 & 0.69 & 0.85 & 1.18 & 1.49 & 1.09 & 1.77 & 1.04 & 1.76 & 0.91 & 1.28 \\
+Best kernel average & 0.98 & 1.31 & 1.01 & 1.41 & 1.41 & 1.87 & 1.41 & 1.93 & 1.21 & 1.68 & 1.24 & 1.66 \\
+Best mixture start & 0.81 & 0.96 & 0.85 & 1.08 & 1.31 & 1.57 & 1.18 & 1.53 & 1.25 & 1.71 & 1.48 & 1.96 \\
+\midrule Corrected fit, fixed rule & 0.68 & 0.69 & 0.70 & 0.83 & 1.17 & 1.41 & 1.00 & 1.50 & 0.97 & 1.49 & 0.91 & 1.17 \\
+\bottomrule\end{tabular}\end{center}
+The labelled squared kernel beats the fitted mixture and both kernel methods for the unequal, mirrored and Student mixtures at $n=200$, and for the three-component and Student mixtures at $n=500$. For two bumps with skewness $.3$ it is level with the fitted mixture. For the unequal and mirrored mixtures at $n=500$ a kernel method overtakes it. The corrected fit with a fixed rule is better than the squared kernel in most columns, and worse at the exact mixture. Choosing the number of components by BIC changes little.
+
+\sect{6\quad Other classes of densities}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Any density with a known guess.} Let $F_0$ be the distribution function of a positive density $f_0$, and $T=\Phi^{-1}\circ F_0$. Apply the squared kernel to $T(X_i)$ and map the result back. Hellinger distance does not change under $T$, so Theorems~1(a)--(c), 3 and 4 of \cite{one} hold as they stand near $f_0$. In Theorem~4 the competitor becomes the normal density fitted to the $T(X_i)$ and mapped back.
+\item \emph{Any fitted family.} Proposition~\ref{mp} suggests the corrected fit $\fh(1-\lambda+\lambda R)$ for any family that fits well. It needs no reproducing property.
+\item \emph{What limits both.} The gain is local. For a fixed $f$ outside the family, the width must shrink as $n$ grows.
+\end{itemize}
+
+\textbf{Limits.} The proofs in Section~2 are for true labels, and they have not been checked in Lean. The rest is quadrature and simulation. The estimator is a sum of $nK$ terms on an ordinary computer, so none of this is a quantum advantage. \textbf{Records.} \src{limits.py} gives the table of Section~3, \src{first_order.py} checks Section~4, \src{bound.py} checks Theorem~\ref{mt1}(a) and \src{simulate.cpp} gives the table of Section~5. The text, proofs and code were produced by Claude (Anthropic) working with C.~C.~Rodr\'iguez.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{one} \href{https://github.com/zeugirdoR/QM_npde/blob/main/studies/squared_kernel_theorem.pdf}{Squared complex kernels near a Gaussian}, QM\_npde, 2026.
+\bibitem{wl} G.~S.~Watson and M.~R.~Leadbetter, On the estimation of the probability density, I, Ann.\ Math.\ Statist.\ 34 (1963) 480--491. Cited from memory.
+\end{thebibliography}
+\end{document}

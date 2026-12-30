@@ -1,0 +1,37 @@
+one component: fitted 0.2500 squared 0.2845 (theory .25, .28446)
+equal, distance 1.5    exact 3e-16 | nEH2 fitted 0.625 (0.625) label 0.629 scores 0.626 label,known par 0.267
+      skew       bias fitted 0.1250 label 0.1172 scores 0.1231 | wins when b2 > label 0.56 scores 0.52
+      skew first bias fitted 0.1250 label 0.1096 scores 0.1203 | wins when b2 > label 0.28 scores 0.20
+      kurt       bias fitted 0.1250 label 0.1098 scores 0.1201 | wins when b2 > label 0.29 scores 0.19
+equal, distance 2      exact 4e-16 | nEH2 fitted 0.625 (0.625) label 0.633 scores 0.627 label,known par 0.304
+      skew       bias fitted 0.1250 label 0.1137 scores 0.1218 | wins when b2 > label 0.67 scores 0.63
+      skew first bias fitted 0.1250 label 0.1047 scores 0.1189 | wins when b2 > label 0.37 scores 0.34
+      kurt       bias fitted 0.1250 label 0.1052 scores 0.1185 | wins when b2 > label 0.38 scores 0.32
+equal, distance 2.5    exact 3e-16 | nEH2 fitted 0.625 (0.625) label 0.638 scores 0.628 label,known par 0.339
+      skew       bias fitted 0.1250 label 0.1096 scores 0.1199 | wins when b2 > label 0.82 scores 0.62
+      skew first bias fitted 0.1250 label 0.0999 scores 0.1170 | wins when b2 > label 0.51 scores 0.40
+      kurt       bias fitted 0.1250 label 0.1012 scores 0.1165 | wins when b2 > label 0.53 scores 0.38
+equal, distance 3      exact 2e-16 | nEH2 fitted 0.625 (0.625) label 0.645 scores 0.629 label,known par 0.371
+      skew       bias fitted 0.1250 label 0.1051 scores 0.1182 | wins when b2 > label 0.99 scores 0.61
+      skew first bias fitted 0.1250 label 0.0956 scores 0.1151 | wins when b2 > label 0.67 scores 0.42
+      kurt       bias fitted 0.1250 label 0.0987 scores 0.1147 | wins when b2 > label 0.74 scores 0.40
+equal, distance 4      exact 2e-16 | nEH2 fitted 0.625 (0.625) label 0.661 scores 0.631 label,known par 0.429
+      skew       bias fitted 0.1250 label 0.0968 scores 0.1164 | wins when b2 > label 1.28 scores 0.67
+      skew first bias fitted 0.1250 label 0.0892 scores 0.1132 | wins when b2 > label 1.01 scores 0.49
+      kurt       bias fitted 0.1250 label 0.0994 scores 0.1140 | wins when b2 > label 1.41 scores 0.52
+equal, distance 6      exact 2e-16 | nEH2 fitted 0.625 (0.625) label 0.686 scores 0.634 label,known par 0.494
+      skew       bias fitted 0.1250 label 0.0860 scores 0.1147 | wins when b2 > label 1.56 scores 0.83
+      skew first bias fitted 0.1250 label 0.0838 scores 0.1131 | wins when b2 > label 1.48 scores 0.72
+      kurt       bias fitted 0.1250 label 0.1021 scores 0.1190 | wins when b2 > label 2.66 scores 1.42
+weights .3/.7, d=3     exact 2e-16 | nEH2 fitted 0.625 (0.625) label 0.645 scores 0.630 label,known par 0.369
+      skew       bias fitted 0.1250 label 0.1006 scores 0.1134 | wins when b2 > label 0.81 scores 0.46
+      skew first bias fitted 0.1250 label 0.0969 scores 0.1174 | wins when b2 > label 0.70 scores 0.70
+      kurt       bias fitted 0.1250 label 0.0987 scores 0.1129 | wins when b2 > label 0.75 scores 0.44
+sd 1 and .5, d=3       exact 4e-16 | nEH2 fitted 0.625 (0.625) label 0.664 scores 0.631 label,known par 0.430
+      skew       bias fitted 0.1250 label 0.0956 scores 0.1161 | wins when b2 > label 1.32 scores 0.68
+      skew first bias fitted 0.1250 label 0.0911 scores 0.1138 | wins when b2 > label 1.14 scores 0.55
+      kurt       bias fitted 0.1250 label 0.1004 scores 0.1146 | wins when b2 > label 1.57 scores 0.58
+three, spacing 3       exact 1e-16 | nEH2 fitted 1.000 (1.000) label 1.017 scores 1.001 label,known par 0.553
+      skew       bias fitted 0.1250 label 0.0995 scores 0.1195 | wins when b2 > label 0.68 scores 0.27
+      skew first bias fitted 0.1250 label 0.1015 scores 0.1202 | wins when b2 > label 0.74 scores 0.31
+      kurt       bias fitted 0.1250 label 0.1075 scores 0.1208 | wins when b2 > label 1.00 scores 0.35

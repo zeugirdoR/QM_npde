@@ -1,0 +1,128 @@
+two4:0 (mass on grid 1.000000), reps 300
+n E H^2                              200           500
+fitted mixture, true K      0.612(0.022)  0.630(0.023)  | minus labels: -0.040(0.006) -0.028(0.007)
+squared, labels, real       0.652(0.023)  0.658(0.024)  | minus labels: +0.000(0.000) +0.000(0.000)
+squared, labels, th=.6      0.644(0.023)  0.649(0.024)  | minus labels: -0.008(0.001) -0.009(0.001)
+squared, normal scores      0.618(0.023)  0.634(0.023)  | minus labels: -0.033(0.004) -0.024(0.005)
+fitted mixture, BIC         0.612(0.022)  0.630(0.023)  | minus labels: -0.040(0.006) -0.028(0.007)
+squared, labels, BIC        0.652(0.023)  0.658(0.024)  | minus labels: +0.000(0.000) +0.000(0.000)
+ratio, labels, fixed rule   0.676(0.023)  0.691(0.024)  | minus labels: +0.025(0.003) +0.033(0.003)
+kernel average, oracle h    0.981(0.024)  1.306(0.031)  | minus labels: +0.330(0.021) h0.41 +0.648(0.024) h0.35
+mixture start (HG), oracle h  0.812(0.031)  0.957(0.032)  | minus labels: +0.161(0.021) h0.86 +0.299(0.023) h0.60
+mixture x ratio, oracle h   0.621(0.022)  0.634(0.023)  | minus labels: -0.031(0.004) h1.03 -0.024(0.004) h1.03
+  same with labels, orc. h  0.616(0.022)  0.630(0.023)  | minus labels: -0.036(0.005) h1.31 -0.028(0.005) h1.31
+squared, labels, orc. h     0.624(0.023)  0.634(0.023)  | minus labels: -0.028(0.003) h1.31 -0.024(0.003) h1.31
+BIC picks true K                    1.00          1.00
+
+two4:.3 (mass on grid 1.000000), reps 300
+n E H^2                              200           500
+fitted mixture, true K      0.684(0.023)  0.858(0.024)  | minus labels: -0.010(0.006) +0.013(0.008)
+squared, labels, real       0.694(0.023)  0.846(0.024)  | minus labels: +0.000(0.000) +0.000(0.000)
+squared, labels, th=.6      0.697(0.024)  0.864(0.025)  | minus labels: +0.003(0.001) +0.018(0.002)
+squared, normal scores      0.679(0.023)  0.851(0.024)  | minus labels: -0.014(0.004) +0.006(0.006)
+fitted mixture, BIC         0.689(0.023)  0.862(0.024)  | minus labels: -0.005(0.008) +0.017(0.009)
+squared, labels, BIC        0.700(0.024)  0.849(0.024)  | minus labels: +0.006(0.006) +0.004(0.004)
+ratio, labels, fixed rule   0.703(0.023)  0.828(0.024)  | minus labels: +0.009(0.004) -0.017(0.005)
+kernel average, oracle h    1.015(0.024)  1.406(0.030)  | minus labels: +0.321(0.021) h0.41 +0.560(0.025) h0.35
+mixture start (HG), oracle h  0.852(0.028)  1.076(0.037)  | minus labels: +0.159(0.021) h0.72 +0.230(0.032) h0.60
+mixture x ratio, oracle h   0.676(0.022)  0.829(0.024)  | minus labels: -0.017(0.004) h1.03 -0.017(0.003) h0.72
+  same with labels, orc. h  0.680(0.023)  0.827(0.024)  | minus labels: -0.014(0.003) h1.09 -0.019(0.003) h0.76
+squared, labels, orc. h     0.683(0.023)  0.845(0.024)  | minus labels: -0.011(0.003) h1.31 -0.000(0.001) h1.09
+BIC picks true K                    1.00          1.00
+
+two3:.5 (mass on grid 1.000000), reps 300
+n E H^2                              200           500
+fitted mixture, true K      0.719(0.023)  0.904(0.023)  | minus labels: -0.002(0.005) +0.016(0.006)
+squared, labels, real       0.720(0.023)  0.889(0.024)  | minus labels: +0.000(0.000) +0.000(0.000)
+squared, labels, th=.6      0.728(0.024)  0.912(0.024)  | minus labels: +0.007(0.001) +0.023(0.001)
+squared, normal scores      0.713(0.023)  0.894(0.023)  | minus labels: -0.007(0.003) +0.005(0.004)
+fitted mixture, BIC         0.771(0.034)  0.914(0.023)  | minus labels: +0.051(0.024) +0.025(0.009)
+squared, labels, BIC        0.768(0.033)  0.898(0.024)  | minus labels: +0.048(0.022) +0.009(0.007)
+ratio, labels, fixed rule   0.721(0.023)  0.858(0.023)  | minus labels: +0.001(0.003) -0.031(0.004)
+kernel average, oracle h    0.969(0.024)  1.352(0.027)  | minus labels: +0.248(0.021) h0.41 +0.464(0.024) h0.35
+mixture start (HG), oracle h  0.884(0.027)  1.092(0.030)  | minus labels: +0.164(0.018) h0.60 +0.203(0.022) h0.50
+mixture x ratio, oracle h   0.709(0.023)  0.871(0.023)  | minus labels: -0.011(0.003) h1.03 -0.018(0.004) h0.72
+  same with labels, orc. h  0.713(0.023)  0.862(0.024)  | minus labels: -0.008(0.002) h0.91 -0.027(0.003) h0.63
+squared, labels, orc. h     0.718(0.023)  0.886(0.024)  | minus labels: -0.002(0.002) h1.31 -0.003(0.001) h0.91
+BIC picks true K                    0.98          0.99
+
+uneq:.6 (mass on grid 1.000000), reps 300
+n E H^2                              200           500
+fitted mixture, true K      1.197(0.022)  2.090(0.026)  | minus labels: +0.105(0.011) +0.315(0.016)
+squared, labels, real       1.092(0.024)  1.775(0.031)  | minus labels: +0.000(0.000) +0.000(0.000)
+squared, labels, th=.6      1.152(0.024)  1.937(0.031)  | minus labels: +0.060(0.002) +0.162(0.003)
+squared, normal scores      1.139(0.023)  1.958(0.027)  | minus labels: +0.047(0.007) +0.183(0.011)
+fitted mixture, BIC         1.214(0.023)  2.068(0.028)  | minus labels: +0.122(0.012) +0.293(0.020)
+squared, labels, BIC        1.117(0.025)  1.813(0.033)  | minus labels: +0.025(0.008) +0.038(0.014)
+ratio, labels, fixed rule   0.999(0.024)  1.503(0.029)  | minus labels: -0.093(0.006) -0.272(0.009)
+kernel average, oracle h    1.408(0.028)  1.929(0.035)  | minus labels: +0.315(0.022) h0.29 +0.153(0.026) h0.24
+mixture start (HG), oracle h  1.175(0.030)  1.531(0.035)  | minus labels: +0.083(0.023) h0.41 -0.245(0.031) h0.35
+mixture x ratio, oracle h   1.006(0.024)  1.398(0.030)  | minus labels: -0.086(0.007) h0.50 -0.378(0.011) h0.41
+  same with labels, orc. h  0.991(0.025)  1.323(0.031)  | minus labels: -0.101(0.007) h0.52 -0.453(0.012) h0.44
+squared, labels, orc. h     1.046(0.026)  1.495(0.040)  | minus labels: -0.046(0.005) h0.76 -0.281(0.022) h0.63
+BIC picks true K                    0.96          0.83
+
+three:.5 (mass on grid 1.000000), reps 300
+n E H^2                              200           500
+fitted mixture, true K      1.182(0.029)  1.570(0.030)  | minus labels: +0.001(0.008) +0.079(0.010)
+squared, labels, real       1.181(0.030)  1.491(0.032)  | minus labels: +0.000(0.000) +0.000(0.000)
+squared, labels, th=.6      1.198(0.030)  1.546(0.032)  | minus labels: +0.017(0.002) +0.055(0.002)
+squared, normal scores      1.172(0.029)  1.550(0.030)  | minus labels: -0.010(0.007) +0.059(0.008)
+fitted mixture, BIC         1.197(0.032)  1.583(0.030)  | minus labels: +0.016(0.015) +0.092(0.012)
+squared, labels, BIC        1.195(0.033)  1.507(0.033)  | minus labels: +0.014(0.012) +0.017(0.009)
+ratio, labels, fixed rule   1.168(0.030)  1.411(0.031)  | minus labels: -0.013(0.004) -0.080(0.006)
+kernel average, oracle h    1.407(0.030)  1.866(0.035)  | minus labels: +0.226(0.020) h0.41 +0.375(0.025) h0.35
+mixture start (HG), oracle h  1.311(0.036)  1.569(0.035)  | minus labels: +0.129(0.022) h0.60 +0.078(0.026) h0.50
+mixture x ratio, oracle h   1.152(0.029)  1.418(0.032)  | minus labels: -0.030(0.004) h0.86 -0.073(0.006) h0.60
+  same with labels, orc. h  1.160(0.030)  1.414(0.032)  | minus labels: -0.022(0.003) h0.76 -0.077(0.005) h0.63
+squared, labels, orc. h     1.179(0.030)  1.464(0.034)  | minus labels: -0.002(0.001) h1.09 -0.027(0.005) h0.76
+BIC picks true K                    0.99          0.99
+
+mir4:.5 (mass on grid 1.000000), reps 300
+n E H^2                              200           500
+fitted mixture, true K      1.197(0.022)  2.182(0.023)  | minus labels: +0.156(0.012) +0.426(0.018)
+squared, labels, real       1.041(0.023)  1.756(0.030)  | minus labels: +0.000(0.000) +0.000(0.000)
+squared, labels, th=.6      1.101(0.023)  1.930(0.030)  | minus labels: +0.060(0.002) +0.175(0.004)
+squared, normal scores      1.142(0.022)  2.043(0.025)  | minus labels: +0.101(0.007) +0.288(0.010)
+fitted mixture, BIC         1.225(0.024)  2.163(0.024)  | minus labels: +0.184(0.014) +0.407(0.018)
+squared, labels, BIC        1.072(0.026)  1.797(0.029)  | minus labels: +0.031(0.010) +0.041(0.010)
+ratio, labels, fixed rule   0.968(0.023)  1.490(0.028)  | minus labels: -0.073(0.006) -0.266(0.010)
+kernel average, oracle h    1.213(0.026)  1.684(0.032)  | minus labels: +0.172(0.019) h0.41 -0.071(0.026) h0.35
+mixture start (HG), oracle h  1.245(0.031)  1.710(0.036)  | minus labels: +0.204(0.025) h0.50 -0.046(0.034) h0.41
+mixture x ratio, oracle h   0.954(0.024)  1.318(0.029)  | minus labels: -0.087(0.006) h0.60 -0.438(0.012) h0.50
+  same with labels, orc. h  0.957(0.024)  1.307(0.030)  | minus labels: -0.084(0.007) h0.52 -0.449(0.013) h0.44
+squared, labels, orc. h     0.972(0.025)  1.417(0.038)  | minus labels: -0.069(0.006) h0.76 -0.339(0.021) h0.63
+BIC picks true K                    0.96          0.82
+
+t4:8 (mass on grid 1.000000), reps 300
+n E H^2                              200           500
+fitted mixture, true K      0.992(0.026)  1.514(0.050)  | minus labels: +0.085(0.012) +0.239(0.020)
+squared, labels, real       0.907(0.026)  1.276(0.039)  | minus labels: +0.000(0.000) +0.000(0.000)
+squared, labels, th=.6      0.926(0.026)  1.358(0.043)  | minus labels: +0.019(0.002) +0.082(0.005)
+squared, normal scores      0.940(0.025)  1.401(0.044)  | minus labels: +0.033(0.007) +0.125(0.011)
+fitted mixture, BIC         0.994(0.026)  1.437(0.025)  | minus labels: +0.088(0.013) +0.162(0.033)
+squared, labels, BIC        0.936(0.027)  1.289(0.026)  | minus labels: +0.029(0.009) +0.013(0.030)
+ratio, labels, fixed rule   0.906(0.026)  1.172(0.034)  | minus labels: -0.000(0.004) -0.103(0.009)
+kernel average, oracle h    1.236(0.026)  1.663(0.031)  | minus labels: +0.329(0.023) h0.41 +0.388(0.041) h0.35
+mixture start (HG), oracle h  1.480(0.035)  1.964(0.044)  | minus labels: +0.573(0.028) h0.41 +0.688(0.051) h0.35
+mixture x ratio, oracle h   0.880(0.025)  1.124(0.025)  | minus labels: -0.027(0.004) h0.72 -0.152(0.029) h0.50
+  same with labels, orc. h  0.900(0.025)  1.145(0.030)  | minus labels: -0.007(0.003) h0.76 -0.131(0.015) h0.52
+squared, labels, orc. h     0.902(0.026)  1.200(0.042)  | minus labels: -0.005(0.002) h0.91 -0.076(0.031) h0.76
+BIC picks true K                    0.94          0.83
+
+one:.3 (mass on grid 1.000000), reps 300
+n E H^2                              200           500
+fitted mixture, true K      0.625(0.014)  1.238(0.017)  | minus labels: +0.096(0.010) +0.274(0.014)
+squared, labels, real       0.529(0.017)  0.963(0.024)  | minus labels: +0.000(0.000) +0.000(0.000)
+squared, labels, th=.6      0.574(0.017)  1.082(0.025)  | minus labels: +0.045(0.002) +0.118(0.003)
+squared, normal scores      0.529(0.017)  0.963(0.024)  | minus labels: +0.000(0.000) +0.000(0.000)
+fitted mixture, BIC         0.649(0.017)  1.244(0.018)  | minus labels: +0.120(0.013) +0.280(0.016)
+squared, labels, BIC        0.558(0.019)  0.998(0.025)  | minus labels: +0.029(0.010) +0.035(0.011)
+ratio, labels, fixed rule   0.465(0.016)  0.784(0.020)  | minus labels: -0.063(0.006) -0.179(0.009)
+kernel average, oracle h    0.753(0.021)  1.091(0.029)  | minus labels: +0.224(0.017) h0.35 +0.128(0.022) h0.29
+mixture start (HG), oracle h  0.615(0.026)  0.848(0.028)  | minus labels: +0.086(0.026) h0.50 -0.115(0.033) h0.41
+mixture x ratio, oracle h   0.456(0.016)  0.664(0.021)  | minus labels: -0.073(0.005) h0.60 -0.299(0.012) h0.41
+  same with labels, orc. h  0.456(0.017)  0.661(0.021)  | minus labels: -0.072(0.006) h0.52 -0.302(0.011) h0.44
+squared, labels, orc. h     0.495(0.019)  0.754(0.030)  | minus labels: -0.034(0.004) h0.76 -0.209(0.015) h0.63
+BIC picks true K                    0.97          0.91
+
