@@ -1,0 +1,15 @@
+Commitment and count checks passed. QPU charge including scout: 30 s.
+Correct graphs out of 24 (first stage, final, ideal BIC): 24 24 24
+Estimator                            mean H       mean H^2    mean infidelity
+individual pilot                0.033344784   0.0019357826      0.00386110559
+pooled pilot (retrospective)    0.017584693  0.00035525854     0.000710319655
+raw hardware                    0.003914951  1.6047497e-05    3.209469506e-05
+projected hardware              0.002998338  9.8682114e-06    1.973629393e-05
+ideal Z BIC                     0.003672986  1.4580358e-05    2.916043966e-05
+Frozen infidelity comparisons: 18/24, one-sided sign tail 0.011327922
+Mean H reduction vs ideal BIC: 18.368%
+Retrospective pooling, sources improved: 13
+Individual visibility at a boundary: 15
+Maximum individual first-stage angle in radians: 0.1206694
+Maximum pooled first-stage angle in radians: 0.0494220
+PASS

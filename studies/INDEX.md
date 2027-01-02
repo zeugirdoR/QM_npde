@@ -11,6 +11,8 @@ Each **bundle** is a complete archived package for that study or check. **Code**
 
 | Result | Implementation | Records |
 |---|---|---|
+| [Adaptive quantum estimation of unknown reversible sources](../paper/adaptive_reversible.pdf) | [Analysis and replay](../src/adaptive_reversible/) · [LaTeX](../paper/adaptive_reversible.tex) | [24-source pilot](../src/adaptive_reversible/pilot/) · [48-source blinded replication](../src/adaptive_reversible/K48/) · [Per-source scores](../src/adaptive_reversible/K48/scores.json) |
+| [Magnifying the misfit of a fitted density](misfit_magnifier.pdf) | [Implementation](../src/misfit_magnifier/) | [Four tests](misfit_magnifier_tests.pdf) · [Records](../src/misfit_magnifier/results/) |
 | [IBM Fez experiment](../hardware/IBM_Fez_Droplet_results.pdf) | [Benchmark](../hardware/benchmark.py) · [Classical controls](../hardware/independent.py) | [Measurements](../hardware/actual/hardware.json) · [Retrieval](../hardware/actual/ibm_verification.json) · [Bundle](../hardware/IBM_Fez_Droplet_experiment.zip) |
 | [The 1997 pairing sum on four qubits](pairing_sum.pdf) | [Circuits and fixed criteria](../src/pairing_sum/hardware.py) · [Commands](../src/pairing_sum/README.md) | [Counts](../src/pairing_sum/results/hardware.json) |
 | [Offline pilot](../hardware/OFFLINE.md) | [IBM layout check](../hardware/check_ibm_layout.py) | [Aer results](../hardware/results/offline.json) · [CPU repeat](../hardware/results/cpu_recheck.json) |

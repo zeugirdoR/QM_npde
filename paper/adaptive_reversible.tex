@@ -1,0 +1,411 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scale=.93]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=21mm,headheight=15pt,headsep=8mm,footskip=10mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162F43}\definecolor{teal}{HTML}{006B64}
+\definecolor{quiet}{HTML}{435E6C}\definecolor{mist}{HTML}{EAF5F1}
+\definecolor{line}{HTML}{C4D6D8}\definecolor{warm}{HTML}{99411B}
+\hypersetup{pdftitle={Adaptive quantum estimation of unknown reversible sources},
+ pdfauthor={QM\string_npde research project},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\linespread{1.045}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.3pt}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}QM\_npde \quad / \quad QUANTUM ESTIMATION}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}IBM KINGSTON \quad / \quad 2 JANUARY 2027}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Adaptive quantum estimation of unknown reversible sources}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\pagehead}[2]{\clearpage\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}#1\quad #2\par}\vspace{3pt}}
+\newcommand{\note}[1]{\par\begingroup\small\color{quiet}#1\par\endgroup}
+\newcommand{\boxnote}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\medskip}
+\newcommand{\repo}[2]{\href{https://github.com/zeugirdoR/QM_npde/#1}{#2}}
+\newcommand{\src}[2]{\repo{blob/main/src/adaptive_reversible/#1}{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\tabstart}{\par\smallskip\begingroup\centering\small}
+\newcommand{\tabend}{\par\endgroup\smallskip}
+\begin{document}\color{ink}
+\pdfbookmark[1]{Abstract and main finding}{abstract}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Adaptive quantum estimation of\\unknown reversible sources\par}
+{\sffamily\large\color{teal}A blinded replication on IBM Kingston\par}
+{\sffamily\small\color{quiet}QM\_npde research project \quad\textbullet\quad 2 January 2027
+\quad\textbullet\quad \repo{tree/main/src/adaptive_reversible}{Data and code}\par}
+
+\topic{Abstract}
+Can an experiment learn an unknown probability law more accurately by reversing its preparation? We studied three-qubit circuits with positive real amplitudes. An initial measurement supplied a fitted circuit. We then used the source, its inverse and the fit to triple the small angle between the two states. A second measurement recovered the signed discrepancy. A classical fit projected the result onto one of three possible graphs.
+
+After a 24-source development experiment, we fixed a pooled calibration rule and tested it on 48 fresh, blinded sources on \texttt{ibm\_kingston}. At 30,000 source calls per item, the projected estimator achieved mean Hellinger distance 0.002954. Bayesian graph averaging on 30,000 ideal independent observations achieved 0.003579. The relative reduction was 17.5\%, with lower error on 32 of 48 sources. Before graph projection the hardware estimate scored 0.004133. End-to-end elapsed times were 419.33 seconds for hardware and 0.281 seconds for the Bayesian calculation including synthetic observation generation.
+
+\boxnote{\textbf{The accuracy criterion passed. The joint criterion failed.}
+The accuracy gain belongs to a hybrid procedure with coherent inverse access and a well-specified statistical model. Neither a runtime advantage nor an advantage for ordinary stored observations follows from this experiment.}
+
+\topic{What the experiment asks}
+A sample reveals a random outcome. A reversible preparation also permits a reflection about the state that generated the outcome. If a pilot fit is already accurate, two reflections can magnify the remaining error while preserving its direction. We ask whether this extra access is useful on a noisy processor after paying for the pilot, contrast calibration and readout.
+
+The rotation is an instance of amplitude amplification \cite{bhmt}. Adaptive tomography uses earlier outcomes to choose later measurements \cite{mahler}, and tomography with preparation unitaries has a different query complexity from tomography on copies \cite{acgn}. We build on the project's \repo{blob/main/studies/misfit_magnifier.pdf}{earlier fitted-state experiments}. Our contribution is a finite-budget test combining a pooled pilot, exchanged circuit orders and graph fitting, with a recorded decision rule and a separate timing comparison. We also quantify a deterministic bias introduced by exchanging the circuit order.
+
+\topic{Reading the evidence}
+Sections 1--5 define the two observation models, derive the circuit and give a local prediction for its precision. Section 6 documents blinding and resource accounting. Sections 7--9 report paired accuracy, uncertainty and timing. Section 10 describes the physical control, limitations and offline checks.
+
+\pagehead{1}{What the estimator can observe}
+\topic{A family of reversible sources}
+Write $e=|000\rangle$ and label outcomes $x=(x_0,x_1,x_2)$ by $x_0+2x_1+4x_2$. A source is an unknown real unitary $U$ with $\psi=Ue=\sqrt p$, where roots are taken componentwise. For graph $g$ and rotation parameters $\alpha$, let
+\begin{equation}
+ U=G_g(\theta)\bigotimes_{\ell=0}^{2}R_y(\alpha_\ell),\qquad
+ G_\varnothing=I,\qquad G_{(i,j)}(\theta)=\exp(-\mathrm{i}\theta Y_iZ_j).
+\end{equation}
+Here $R_y(a)=\exp(-\mathrm{i}aY/2)$ and $g\in\{\varnothing,(0,1),(1,2)\}$. On an edge, bit $j=b$ sets the rotation of target $i$ to $\beta_b=\alpha_i+2(-1)^b\theta$. Thus $p(X_i=1\mid X_j=b)=\sin^2(\beta_b/2)$. The remaining bit is independent of the pair. There are three parameters without an edge and four with one.
+
+The publicly specified density for each independent angle was
+\[
+ w_{\mu,h}(a)=h^{-1}\cos^2\!\left(\frac{\pi(a-\mu)}{2h}\right)
+                 {\bf1}_{\{|a-\mu|\le h\}} .
+\]
+The centers of $\alpha$ were $(1.50,1.57,1.50)$ radians, each with $h=0.20$. The nonzero coupling magnitude had center $0.22$ and $h=0.08$, with an independent fair sign. These ranges keep the amplitudes positive. We randomly permuted 16 sources per graph. This is a balanced test of separated alternatives. It excludes arbitrarily weak edges.
+
+\topic{Two observation models}
+The hardware procedure could call $U$ and $U^\dagger$ coherently. A source process bound hidden angles into a common circuit template. The fitting code saw counts and fitted quantities. Classical procedures received independent computational-basis outcomes from the ideal $p$. Matching call counts leaves a real resource difference. Neither fitting procedure received the true graph or angles. The target was always the ideal source distribution, even when the device distorted it.
+
+\topic{Loss and the strongest prespecified comparator}
+For normalized distributions the primary loss was
+\begin{equation}
+ H(p,\widehat p)=\frac{\norm{\sqrt p-\sqrt{\widehat p}}_2}{\sqrt2},
+ \qquad H^2=1-\sum_x\sqrt{p_x\widehat p_x}.
+\end{equation}
+We averaged $H$ across sources. For positive real roots the pure-state infidelity is $2H^2-H^4$. Mean $H$, mean $H^2$ and mean infidelity can rank procedures differently.
+
+We compared a histogram, graph selection by the Bayesian information criterion (BIC), and prior-aware graph averaging. For counts $C$, set $a=\E[\sqrt p\mid C]$. The posterior expected squared distance of a unit root $v$ is $1-v\T a$, minimized at $a/\norm a_2$. We squared this vector to return probabilities. The Bayesian rule used the correct marginal priors and equal graph weights, treating each source separately. It did not enforce the fixed graph totals across the suite.
+
+For the BIC fit, the maximum likelihood estimate is the product of empirical one-bit marginals under the null, or an empirical pair table times the remaining marginal under an edge. We used $-2\log L+k_g\log n$ to choose a graph. All three classical fits consumed the same outcomes.
+
+\pagehead{2}{Learning a stable starting circuit}
+\topic{What the development experiment taught us}
+In an earlier 24-source experiment on Kingston, each source had its own fitted visibility. The final projected estimator won 18 of 24 infidelity comparisons against a fixed ideal BIC draw, exceeding the planned 17-win threshold. The corresponding mean Hellinger distances were 0.002998 and 0.003673. These Hellinger values are retrospective. The replication uses new sources, a revised pilot and a different primary endpoint.
+
+\tabstart
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+First-stage diagnostic & Development, 24 & Replication, 48\\
+\midrule
+Mean $H$, separate visibility & 0.033345 & 0.025435\\
+Mean $H$, pooled visibility & 0.017585 & 0.018083\\
+Fits improved by pooling & 13/24 & 26/48\\
+Separate visibility on a boundary & 15/24 & 26/48\\
+Largest angle, separate / pooled (rad) & 0.12067 / 0.04942 & 0.13022 / 0.05069\\
+\bottomrule
+\end{tabular*}\tabend
+\note{\textbf{Table 1.} Each column compares fits on the same initial counts. Only the separate fit drove the development refinement. Only the pooled fit drove the replication refinement.}
+
+\topic{Why visibility is hard to fit}
+The working model for pilot frequencies was $q=Fp+(1-F){\bf1}/8$. For two nonconstant parity functions $A,B$ on disjoint independent blocks of $p$, write $a=\E_p A$ and $b=\E_p B$. Under $q$, the three moments are $Fa,Fb,Fab$. Thus
+\[
+ F=\frac{\E_q A\,\E_q B}{\E_q(AB)}
+ \quad\text{when }Fab\ne0 .
+\]
+This identity illustrates weak identification when $a$ or $b$ is small. Even a genuine interaction can coexist with a nearly unbiased independent bit. The implementation used likelihood fits, avoiding direct division by a noisy moment.
+
+\topic{The rule fixed before replication}
+For each item $s$ we fit the three candidate graphs to 3,000 outcomes, constraining $0.70\le F_s\le1$. We minimized twice the negative log likelihood plus $k_g\log 3000$, with $k_g=3$ or $4$. The extra visibility parameter is common to all models. We kept the selected graph and formed
+\begin{equation}
+ \bar F_{-s}=\frac1{47}\sum_{t\ne s}\widehat F_t,\qquad
+ \widetilde p_s=\frac{\widehat q_s-(1-\bar F_{-s}){\bf1}/8}{\bar F_{-s}} .
+\end{equation}
+If a corrected cell was nonpositive the original fit would stand. This never occurred. For an edge, recover $\beta_b=2\operatorname{atan2}(\sqrt{\widetilde p_{1b}},\sqrt{\widetilde p_{0b}})$ from the pair marginal, then $\alpha_i=(\beta_0+\beta_1)/2$ and $\theta=(\beta_0-\beta_1)/4$. Other angles follow from their one-bit marginals. The resulting circuit $V$ sets the second measurement. Pooling assumes similar noise across items. It could introduce bias under appreciable drift.
+
+A retrospective check on the 24 development sources motivated this change. The replication fixed the rule before acquisition. Each fit excludes its own visibility estimate from the pool, while retaining its own observations for estimating the source.
+
+\pagehead{3}{How the circuit measures a signed error}
+Work in the coordinates of the fitted circuit. Put $W=V\T U$, $P=I-ee\T$, $S=I-2ee\T$, and write $We=\cos\phi\,e+\sin\phi\,u$ with $u\perp e$ a unit vector. Our target in these coordinates is the seven-component residual $d_+=PWe$. In the ideal ordinary order the measured state before the last basis change is
+\begin{equation}
+ z_+=WSW\T SWe=\cos(3\phi)\,e+\sin(3\phi)\,u .
+ \label{eq:three}
+\end{equation}
+Indeed $WSW\T$ reflects across the hyperplane perpendicular to $We$. In the plane spanned by $e,u$, its product with $S$ rotates by $2\phi$. Applying this product to $We$ gives (\ref{eq:three}). At $\phi=0$ the result follows by continuity. The exchanged order replaces $W$ by $W\T$ and measures $d_-=PW\T e$ with the same magnified angle.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,gate/.style={draw=line,rounded corners=1pt,fill=white,minimum width=1.02cm,minimum height=.72cm,inner sep=0pt},source/.style={gate,fill=mist,draw=teal,text=teal},font=\small]
+\foreach \y/\order in {0/Ordinary,-1.05/Exchanged}{
+ \node[anchor=east,font=\sffamily\small] at (1.75,\y) {\order};
+ \node at (2.33,\y) {$e$};
+ \draw[quiet,->] (2.62,\y)--(14.72,\y);
+ \foreach \a/\g in {5.86/S,9.94/S} {\node[gate] at (\a,\y) {$\g$};}
+ \node[gate] at (13.82,\y) {$B$ or $I$};
+ \node[anchor=west] at (14.72,\y) {$Z$};
+}
+\foreach \a/\g in {3.24/U,8.58/U^\dagger,11.26/U} {\node[source] at (\a,0) {$\g$};}
+\foreach \a/\g in {4.55/V^\dagger,7.22/V,12.45/V^\dagger} {\node[gate] at (\a,0) {$\g$};}
+\foreach \a/\g in {3.24/V,8.58/V^\dagger,11.26/V} {\node[gate] at (\a,-1.05) {$\g$};}
+\foreach \a/\g in {4.55/U^\dagger,7.22/U,12.45/U^\dagger} {\node[source] at (\a,-1.05) {$\g$};}
+\end{tikzpicture}
+\end{center}
+\note{\textbf{Figure 1.} Time runs to the right. Each box acts on a triplet. Green boxes use the hidden source. The final basis gives either a flat measurement ($B$) or a bare return measurement ($I$). The fitted gates are known to the controller.}
+
+\topic{Recovering signs from probabilities}
+Let $B=H_2^{\otimes3}$ be the normalized Walsh--Hadamard transform. Every component of $Be$ is $1/\sqrt8$, and $|(Bu)_x|\le\sqrt{7/8}$ by Cauchy--Schwarz. Hence a sufficient condition for all entries of $Bz_\pm$ to be positive is
+\[
+  3\phi<\arctan(1/\sqrt7),\qquad\text{or}\qquad \phi<0.12046\ \text{rad}\ \text{(rounded)}.
+\]
+On this branch, from ideal flat probabilities $f$ we recover $z=B\sqrt f$ and the signed residual
+\[
+ d=\frac{Pz}{\norm{Pz}_2}\sin\!\left[\tfrac13
+   \operatorname{atan2}(\norm{Pz}_2,e\T z)\right],
+\]
+with $d=0$ at zero. The measured probabilities encode the signs through interference with the known flat component. One individual pilot in the replication exceeded the sufficient angular bound. The largest pooled angle was 0.05069 rad.
+
+\topic{Calibration from the bare return}
+With scalar contrast $F$, the bare zero probability is $F\cos^2(3\phi)+(1-F)/8$. For each line and order we initialized at $\phi=0$ and alternated flat inversion and bare calibration six times. We constrained $F$ to $[0.35,1]$, updating only for $\cos^2(3\phi)-1/8>0.15$. We averaged corrected flat frequencies within each order with weights $F^2$, clipped cells to $[10^{-6},1]$, normalized and inverted again. This contrast is estimated anew in the refinement.
+
+The inverse transform uses the entire flat histogram. Bare outcomes determine the fraction of zero returns. No outcome is rejected for disagreeing with the pilot.
+
+\pagehead{4}{Balancing and statistical projection}
+\topic{What the exchange cancels}
+The decoder takes $\widehat d=(\widehat d_+-\widehat d_-)/2$. An additive offset common to both orders in the decoded coordinates cancels. There is also a cost. Even with perfect gates and infinite counts, orthogonality implies
+\begin{align}
+ d_{\rm bal}-d_+ &=-\tfrac12 P(W+W\T)e
+ =\tfrac12 P(W-I)\T(W-I)e, \label{eq:bias}\\
+ \norm{d_{\rm bal}-d_+}_2&\le\tfrac12\norm{W-I}_{\rm op}^2 .\nonumber
+\end{align}
+The identity follows from $(W-I)\T(W-I)=2I-W-W\T$ and $Pe=0$. For the same fitted and true graph, telescoping the factors in (1) gives
+\[
+ \norm{W-I}_{\rm op}=\norm{U-V}_{\rm op}
+ \le\tfrac12\sum_\ell|\alpha_\ell-\widehat\alpha_\ell|+|\theta-\widehat\theta|.
+\]
+Each rotation contributes at most its angle error times the norm of its generator. Thus fitting the entire operator makes the discrepancy second order in parameter error. A good fit of its first column alone gives no such guarantee. On the plane of $e$ and a tangent vector, take
+\[
+ W=\begin{pmatrix}\cos\phi&\sin\phi\\ \sin\phi&-\cos\phi\end{pmatrix}
+\]
+and extend by the identity. Then $W=W\T$ and the balanced residual vanishes at every angle, including arbitrarily small nonzero angles. The ordinary circuit still magnifies the discrepancy. This example limits the use of the balanced version for arbitrary reversible sources.
+
+\topic{What the estimator returns}
+Inserting the estimated residual into the fitted coordinates gives the raw reconstruction
+\[
+ \widehat\psi_{\rm raw}=V\big(\sqrt{1-\norm{\widehat d}_2^2}\,e+\widehat d\big).
+\]
+The implementation caps the squared residual norm at 0.999. It fits each candidate graph by minimizing infidelity to this reconstruction over its continuous parameters $\eta$, using bounded numerical optimization. The final graph minimizes
+\begin{equation}
+ 4N_{\rm eff}\min_\eta \big[1-|\psi_g(\eta)\T\widehat\psi_{\rm raw}|^2\big]
+       + k_g\log N_{\rm eff},\qquad
+ N_{\rm eff}=72{,}000\,\bar F^2 .
+\end{equation}
+Here $\bar F$ is the mean of eight refinement contrasts for that source. This is a BIC-style penalty based on local precision. It is not an exact likelihood for the noisy circuit. The eight squared amplitudes of the winning normalized state are the primary estimate.
+
+\topic{A check after the sources were revealed}
+We constructed $U$ and $V$ independently by matrix exponentiation and compared the analytic rotation with Qiskit statevectors for both orders and both readouts. Across 288 ideal circuits, the largest absolute amplitude discrepancy was below $3.5\times10^{-15}$. The smallest ideal flat amplitudes were $+0.17114$ in development and $+0.25008$ in replication.
+
+In replication, $\max\norm{W-I}_{\rm op}=0.08156$. With exact balanced residuals, the mean raw $H$ was 0.000226 and the maximum 0.000896. The corresponding development mean was 0.000775. These calculations isolate exchange bias with each actual pilot held fixed. They leave preparation noise and sampling error outside the calculation.
+
+\pagehead{5}{A local prediction for precision}
+\topic{Information per measurement}
+Why might 8,000 flat measurements outperform 30,000 direct observations? First condition on a good fit $V$. Use orthonormal tangent coordinates $d\in\R^7$ near $e$, with the zero component understood to be absent. To first order a magnification by $m$ gives $e+md$. For known contrast $F$ the flat probabilities satisfy
+\[
+ q_x(d)=\frac18+\frac{2mF}{\sqrt8}\sum_{j=1}^{7}B_{xj}d_j+O(\norm d_2^2).
+\]
+Since the columns of $B$ are orthonormal, the Fisher information at zero is
+\begin{equation}
+ {\cal I}_{ij}(0)=\sum_x\frac{\partial_iq_x(0)\partial_jq_x(0)}{q_x(0)}
+                =4m^2F^2\delta_{ij}.
+\end{equation}
+A direct computational-basis observation of a positive real unit root has information $4I$ in its orthonormal tangent coordinates. Indeed $\partial_jp_x=2\psi_x\partial_j\psi_x$, so the same sum gives four times the tangent Gram matrix. Magnification changes the experiment before measurement. For the chosen magnification the information gain per flat shot costs three uses of the reversible source.
+
+\topic{A finite-budget calculation}
+For equal contrast and approximately opposite signed responses, balancing the two orders combines $M=8{,}000$ flat shots. Matching local information gives $N_{\rm eff}=Mm^2F^2$. Compared with the full direct budget of 30,000, the implied break-even contrast is $\sqrt{30{,}000/72{,}000}=0.6455$. Substituting the observed mean contrast $0.88263$ gives about 56,090 effective observations, a ratio of 1.87. The comparison charges the pilot and bare shots to the quantum budget without crediting either with direct tangent information.
+
+For an efficient local Gaussian estimate in a known $r$-dimensional tangent space, $H$ is approximately $\chi_r/\sqrt{8N_{\rm eff}}$. Consequently
+\begin{equation}
+ \E H \simeq \frac{\Gamma((r+1)/2)}{2\sqrt{N_{\rm eff}}\ \Gamma(r/2)},
+ \qquad \E H^2 \simeq \frac{r}{8N_{\rm eff}} .
+\end{equation}
+\tabstart
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Procedure & Tangent dimension & Local mean $H$ & Observed mean $H$\\
+\midrule
+Ideal histogram & 7 & 0.005212 & 0.005283\\
+Ideal graph BIC & 3, 4, 4 & 0.003644 & 0.003733\\
+Kingston raw & 7 & 0.003812 & 0.004133\\
+Kingston projected & 3, 4, 4 & 0.002665 & 0.002954\\
+\bottomrule
+\end{tabular*}\tabend
+\note{\textbf{Table 2.} The graph prediction averages the three ranks with equal weight. The hardware prediction plugs in a measured contrast. This is a post-experiment diagnostic.}
+The approximation omits contrast uncertainty, gate-dependent errors, cross-line dependence, graph mistakes and exchange bias. Its main use is to separate two effects. Magnification increases sensitivity per measurement. Projection removes three or four noisy directions when the chosen graph is correct. Neither calculation bounds the risk of every classical estimator.
+
+\pagehead{6}{The blinded Kingston replication}
+\topic{Commitment and disclosure}
+On 2 January 2027 the source process generated 48 new circuits, separate from the 24 development sources. Before submitting a job we committed to the salted source file, protocol, layout, and core fitting and calibration code. A digest of the commitment record was attached to all three jobs. We saved and hashed the hardware and primary classical estimates before opening the source file for scoring. The file is now public.
+
+\tabstart
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Recorded event & Time on 2 January (UTC)\\
+\midrule
+Protocol and source commitment written & 17:19:25\\
+First job created at IBM & 17:20:26\\
+Refinement finished at IBM & 17:27:16\\
+Primary estimates recorded in the scoring manifest & 17:27:23\\
+\bottomrule
+\end{tabular*}\tabend
+\note{\textbf{Table 3.} Blinding was procedural on a single computer. The linked \src{K48/freeze.json}{commitment}, \src{K48/readback.json}{job verification} and \src{K48/locked-original.json}{original scoring manifest} document consistency and ordering. They cannot establish that nobody viewed a local file. There was no independent custodian.}
+
+\topic{Implementation and resource accounting}
+A public 38-CZ echo screened 14 disjoint, nonadjacent three-qubit lines in 5,000 parallel rounds. The four best lines had mean return 0.8799. They carried the adaptive estimates. The other ten supplied a simultaneous direct-copy control. We compiled the source symbolically with both possible edge slots present and bound hidden angles afterward. This prevented the true graph from changing the source gate layout. The fitted graph could change the known $V$.
+
+\tabstart
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Per source on four triplets & Measurements & Calls per shot & Calls\\
+\midrule
+Initial direct pilot & $4\times750$ & 1 & 3,000\\
+Flat, two orders & $4\times2\times1{,}000$ & 3 & 24,000\\
+Bare, two orders & $4\times2\times125$ & 3 & 3,000\\
+\midrule
+Total & 12,000 & & 30,000\\
+\bottomrule
+\end{tabular*}\tabend
+\note{\textbf{Table 4.} The adaptive arm used 16,500 forward calls and 13,500 inverse calls per source. Calibration by public echo is additional and included in elapsed time. The independent-copy arm used 30,000 forward samples per source. Each arm therefore had 1.44 million scored uses.}
+
+For the scored circuits we requested gate and measurement twirling in groups of five randomizations with 25 shots each \cite{we}. The common source template used four CZ gates per invocation. The refinement required 32 CZ gates per active triplet for a null fit or 38 for an edge fit. All sources and measurement outcomes contributed. There was no postselection or replacement. The experiment used a classical controller between stages and no quantum random-access memory.
+
+\pagehead{7}{Results on 48 fresh sources}
+The frozen decision rule required lower mean $H$ and shorter total runtime than each of the three ideal-copy baselines. All procedures returned eight probabilities for each of the 48 items. The final adaptive estimate had the lowest mean error. It took the longest time.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Estimator & Mean $H$ & $10^6\,\overline{H^2}$ & Paired wins & Total (s)\\
+\midrule
+\textbf{Kingston, projected} & \textbf{0.002954} & \textbf{10.67} & --- & 419.330\\
+Kingston, raw & 0.004133 & 18.96 & --- & Same run\\
+Histogram & 0.005283 & 30.24 & 41/48 & 0.240\\
+Graph BIC & 0.003733 & 16.24 & 33/48 & 0.244\\
+Bayesian graph average & 0.003579 & 14.67 & 32/48 & 0.281\\
+\bottomrule
+\end{tabular*}\tabend
+\note{\textbf{Table 5.} Wins count sources on which projected Kingston had strictly smaller $H$ than the row comparator. $\,\overline{H^2}$ is the mean of squared distances. Times cover the entire suite.}
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{adaptive_pairs.pdf}
+\end{center}
+\note{\textbf{Figure 2.} Each point represents one source, with $H$ in thousandths on both axes. Shading indicates a lower error for the vertical-axis estimate. Panel A has different axis ranges to show large individual misses. Panel B compares the final estimator with the strongest prespecified classical comparator.}
+
+\topic{Two distinct contributions}
+Pooling reduced mean initial error by 28.9\%. The five largest improvements accounted for 65.0\% of the net reduction. At 26 wins in 48 fits the improvement was far from uniform. No source needed the fallback. The first and final hardware fits each recovered all 48 graph labels.
+
+Graph projection reduced the raw mean distance by 28.5\% and improved every item. The raw estimate already beat the histogram on average, but both classical graph estimators beat it. After projection, the mean reduction against Bayesian averaging was 17.5\% in $H$ and 27.3\% in $H^2$. Reusing the same refinement counts permits this projection comparison. Changing the pilot would have changed the circuit itself.
+
+\pagehead{8}{How stable was the accuracy result?}
+\topic{Paired comparisons}
+For each comparator we subtracted its distance from the final Kingston distance on each source. We resampled the pairs within each true graph, retaining 16 items per stratum, for 20,000 bootstrap replicates. Negative differences favor the adaptive method.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Comparator & Mean difference & Paired 95\% interval & Redraw mean $H$\\
+\midrule
+Histogram & $-0.002330$ & $[-0.002943,-0.001726]$ & 0.005218\\
+Graph BIC & $-0.000780$ & $[-0.001389,-0.000168]$ & 0.003665\\
+Bayesian graph average & $-0.000625$ & $[-0.001174,-0.000059]$ & 0.003644\\
+\bottomrule
+\end{tabular*}\tabend
+\note{\textbf{Table 6.} The intervals are paired percentile summaries for the original comparison. The last column instead averages over new simulated classical observations, keeping the sources fixed.}
+
+The intervals condition on one acquisition and on fits already made. Sources share device noise and use overlapping sets of visibility estimates. Resampling fitted pairs does not reproduce these dependencies or variation across calibrations. The intervals are descriptive, without simultaneous coverage adjustment. Removing any one fitted pair leaves the mean improvement over Bayes between 0.000561 and 0.000737.
+
+\tabstart
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+True graph & Projected $H$ & BIC $H$ & Bayes $H$ & Wins vs Bayes\\
+\midrule
+No edge & 0.002511 & 0.003537 & 0.003159 & 11/16\\
+Edge 0--1 & 0.003479 & 0.003828 & 0.003759 & 9/16\\
+Edge 1--2 & 0.002871 & 0.003835 & 0.003818 & 12/16\\
+\bottomrule
+\end{tabular*}\tabend
+\note{\textbf{Table 7.} Mean distances by true graph. The smallest estimated benefit occurred for edge 0--1. These subgroups contain only 16 observations each.}
+
+\topic{Sensitivity to the classical sample and the loss}
+We generated 512 further suites of independent multinomial counts. Holding the hardware estimates and true laws fixed, the adaptive mean was lower than each classical mean in every suite. The central 95\% of Bayesian suite means ranged from 0.003281 to 0.004056. This checks sensitivity to the particular ideal draw. The experiment still contains only one hardware replication.
+
+The Bayesian benchmark used 112 Gauss--Legendre nodes per prior coordinate. Doubling the order changed fitted root components by at most $2.1\times10^{-11}$. Because its objective is posterior mean $H^2$, we also computed an exploratory approximate posterior geometric median on the positive unit sphere to target mean $H$ directly. The realized mean was 0.00357874, compared with 0.00357873 for the normalized posterior mean. This does not certify a global optimum or exhaust the possible classical strategies.
+
+\topic{Did the two orders cancel systematic errors?}
+In a further exploratory check let $a=\widehat d_+-d_+$ and $b=-\widehat d_--d_+$ denote the two errors relative to the same true forward residual. The mean squared error of their average is
+\[
+ \tfrac14\big(\overline{\norm a^2}+\overline{\norm b^2}\big)
+       +\tfrac12\overline{a\T b}
+ = (36.33+1.59)\times10^{-6}.
+\]
+The inner product was negative on 26 of 48 sources and positive on average. These data provide no evidence of net cancellation beyond averaging at the level of this diagnostic. Each order used half the refinement shots. A comparison with one order using the full budget still requires another experiment.
+
+\pagehead{9}{What the runtime comparison measures}
+\topic{Acquisition on IBM Kingston}
+The live clock began after source generation and protocol commitment. It ran from client startup through authentication, calibration, compilation, encoding, the three jobs, adaptive fitting, retrieval, decoding and production of 48 probability vectors. Evaluation against the revealed truth and sensitivity analyses were outside all estimator clocks.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Stage & IBM job identifier & Rounds & QPU s & Elapsed s\\
+\midrule
+Public scout & \texttt{dcsj3mcg8jsc738kg95g} & 5,000 & 4 & 141.60\\
+Initial pilot & \texttt{dcsj4psg8jsc738kga6g} & 36,000 & 13 & 124.57\\
+Refinement & \texttt{dcsj5sugl3tc73ehe1l0} & 108,000 & 35 & 143.78\\
+\midrule
+Job intervals & & 149,000 & 52 & 409.95\\
+\bottomrule
+\end{tabular*}\tabend
+\note{\textbf{Table 8.} One round can measure multiple triplets. Job intervals include submission, network and queue delays, execution and retrieval. The 52 charged QPU seconds are contained in those intervals. A separate retrieval verified the tags, charges and recorded marginal counts for all 61 circuit groups.}
+
+Outside the job intervals, layout, compilation and parameter encoding took 1.631 s, count unpacking 0.039 s, pilot fitting 1.229 s and final decoding and projection 0.399 s. Startup and administration accounted for the remaining 6.078 s. Physical state preparation and measurement took place inside the jobs. The records do not separate these two latencies.
+
+\topic{Independent observations on the local computer}
+A fresh process for each method evaluated source probabilities, generated the same 1.44 million categorical outcomes, encoded them as bytes, read the records, fit the distribution and returned the probability tables. All primary totals include process startup. We also timed 11 warm repetitions on an Intel Core i9-14900HX with single-threaded BLAS and OpenMP.
+
+\tabstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Method & Generate & Read/count & Fit/output & Warm total & Fresh total\\
+\midrule
+Histogram & 22.483 & 1.403 & 0.039 & 23.894 & 240.492\\
+Graph BIC & 22.116 & 1.390 & 0.158 & 23.707 & 243.583\\
+Bayesian average & 21.861 & 1.400 & 34.148 & 57.471 & 281.430\\
+\bottomrule
+\end{tabular*}\tabend
+\note{\textbf{Table 9.} Milliseconds for the full suite. Warm entries are separate medians, so columns need not add. Once records were available the warm Bayesian median was 35.570 ms.}
+
+The live workflow took about 1,490 times the full Bayesian time under these conditions. The timing comparison pits remote hardware against local synthetic sampling. It cannot price an unknown physical process that supplies classical observations. Even the recorded pilot fit and final decoding alone took 1.628 s in this implementation. Eliminating queue delays alone would leave the speed criterion unmet.
+
+\pagehead{10}{Interpretation and reproducibility}
+\topic{A simultaneous physical control}
+The other ten triplets prepared the source directly during both jobs. They yielded 30,000 measured words per source, analyzed without a noise correction. Mean $H$ was 0.018111 for the histogram, 0.017492 for BIC and 0.017293 for Bayesian averaging. The latter was nearly five times the corresponding ideal-copy mean. The direct lines ranked below the four adaptive lines in the echo test. Their shorter preparations could also incur idle errors while awaiting joint readout, with possible crosstalk. These shared jobs give no separate acquisition time or randomized comparison of the two measurement schemes.
+
+\topic{Where the result applies}
+This is a structured estimation experiment on eight outcomes. It requires a coherent, repeatable preparation, an inverse, a fitted circuit with a compatible action away from the initial state, and sufficiently high contrast. A table of past observations supplies none of those operations by itself. Learning a circuit from such a table would introduce a different statistical problem and additional costs. At larger dimension $D$, the sufficient sign condition becomes $m\phi<\arctan(1/\sqrt{D-1})$. Even in the positive real case, reading a full table requires $D$ outputs. A three-qubit result cannot establish scalable nonparametric advantage.
+
+A follow-up should randomize full-budget ordinary versus balanced refinement, separate versus pooled pilot fits, and direct measurement across the same lines and calibration blocks. It should include weak and misspecified edges. Replication across days would permit uncertainty estimates at the acquisition level. A speed claim would also require charging both arms for acquisition from the same physical source.
+
+\topic{Data, code and provenance}
+The \repo{tree/main/src/adaptive_reversible}{public archive} includes the \src{pilot/README.md}{24-source pilot}, \src{K48/protocol.md}{frozen replication protocol}, \src{K48/run.json}{counts and timing ledger}, \src{K48/scores.json}{source-level scores}, \src{K48/replay.py}{offline replay} and \src{geometry.py}{circuit audit}. The ledgers preserve marginal counts. Full joint shot strings were not retained. The public replication ledger omits account-wide usage snapshots. Both the original pre-scoring manifest and a separately labeled public replay manifest are supplied. No account or fresh hardware call is needed to check the analysis.
+
+\note{Prepared for the QM\_npde project with C.~C.~Rodr\'iguez and OpenAI Codex. The earlier \repo{blob/main/studies/misfit_magnifier.pdf}{misfit note} and the \src{pilot/README.md}{development records} document the origins of the circuit and pilot. IBM Quantum supplied hardware access through the Open Plan.}
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\large\color{teal}References}
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{bhmt} G.~Brassard, P.~H\o yer, M.~Mosca and A.~Tapp.
+\href{https://arxiv.org/abs/quant-ph/0005055}{Quantum amplitude amplification and estimation}. \emph{Contemporary Mathematics} 305, 53--74 (2002).
+\bibitem{mahler} D.~H.~Mahler et al.
+\href{https://arxiv.org/abs/1303.0436}{Adaptive quantum state tomography improves accuracy quadratically}. \emph{Physical Review Letters} 111, 183601 (2013).
+\bibitem{acgn} J.~van Apeldoorn, A.~Cornelissen, A.~Gily\'en and G.~Nannicini.
+\href{https://arxiv.org/abs/2207.08800}{Quantum tomography using state-preparation unitaries}. \emph{Proceedings of SODA}, 1265--1318 (2023).
+\bibitem{we} J.~J.~Wallman and J.~Emerson.
+\href{https://arxiv.org/abs/1512.01098}{Noise tailoring for scalable quantum computation via randomized compiling}. \emph{Physical Review A} 94, 052325 (2016).
+\end{thebibliography}
+\endgroup
+\end{document}

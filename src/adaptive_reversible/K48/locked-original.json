@@ -1,0 +1,19 @@
+{
+  "utc": "2027-01-02T17:27:23.351267+00:00",
+  "sha256": {
+    "ideal.json": "df4fdaecba6557b46fb505d1e28bc98474b0865264820ab44c423f87217996a0",
+    "direct.json": "0d5da347074206d4885250ed32cc5b0758bd3b0319adc3f1ff567b94d6b387bb",
+    "quantum.json": "a8c1b4abfbf672f4652e7656bb41a1ef1f4b4c988b87bc6dbd706ff64244d2d0",
+    "run.json": "292520208288ddb910a36b89ffe8b7a04cf62ca7383d3f855284756b5b1a5559",
+    "benchmark.py": "ca69577458972c7fa99067252c2441c4632d4077bd1dd41170651464feb5e21f",
+    "source_process.py": "f18ad2f6cece1a6415a15aa34b688d01522df993f804aa67fb2217b049fefee1",
+    "timedfit.py": "db825884830e5fe2d1ab8fb6a74c8c4bdc39b91aec053640ad84e788969ceefa",
+    "finish.py": "1489dd821968539afb796554aa1a3a7d038366988c7a4fab48c5d954f2db15f0",
+    "live.py": "a9ceaab42a13c48ec15122c92f9fcc2c94716b71c01ab3dd34d5c8e9e22a3d0e",
+    "available.py": "ed620fea4fdff8b16ee93096687addb763e46bfd9b69618be30a7a324ca3de77",
+    "freeze.json": "e3edbbe0a08033148e50fa4766818e6ffdf26c7a4457981d097ec911df39b827",
+    "geometric.json": "2646d14a2fa1bed9085b2383f2886119e4a27bbba88fd3d5a2239c228efe4b0a",
+    "extra_fit.py": "9512fcae5691abee21ee62fe82ff4857371495503c1b36095e80bba7558d3e77",
+    "extra/method.py": "a8b44d0f787a4413a1d0f5a2632253c89b1cbca8558ae457f8ae3c932d3a0309"
+  }
+}

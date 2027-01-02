@@ -1,0 +1,5 @@
+Old 24-source pooled pilot max absolute amplitude error vs audit 1.6653345369377348e-16
+Pooled pilot mean infidelity / max angle 0.000710319655035721 0.049422028127465684
+Old 24-source stage 2 maximum numeric deviation across fields 3.5708706547232794e-07
+Synthetic pooled N=7, graph matches 7
+PASS

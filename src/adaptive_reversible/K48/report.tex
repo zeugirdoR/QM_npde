@@ -1,0 +1,123 @@
+\input{top.tex}
+\overlinek{01\quad /\quad BLINDED HARDWARE RESULT}
+\Title{Pooled visibility on 48 fresh sources}
+The adaptive Kingston estimator reduced mean Hellinger distance by \textbf{17.5\%} relative to Bayesian graph averaging, the strongest of the three predeclared classical estimators. The quantum workflow took about seven minutes. The Bayesian workflow on simulated independent observations took less than a third of a second.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,text=ink]
+\fill[mist] (0,0) rectangle (16.3,2.3);
+\foreach \x/\lab/\value/\unit in {2.72/Mean Hellinger/0.002954/Kingston,8.15/Paired wins/32 of 48/against Bayes,13.58/Elapsed time/419.33 s/all hardware stages}{
+\node[font=\small\sffamily] at (\x,1.84) {\lab};
+\node[font=\LARGE\bfseries\sffamily,text=teal] at (\x,1.10) {\value};
+\node[font=\small\sffamily] at (\x,.39) {\unit};}
+\draw[line] (5.43,.23)--(5.43,2.07) (10.86,.23)--(10.86,2.07);
+\end{tikzpicture}
+\end{center}
+\Sub{The primary comparison}
+Each source defines a distribution on eight outcomes. Each estimator returned a complete probability vector. For source $i$ we used $H_i=\|\sqrt{p_i}-\sqrt{\hat p_i}\|_2/\sqrt{2}$. The primary score is the arithmetic mean of the 48 distances. Lower is better.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Estimator & Mean $H$ & Mean $H^2\times10^6$ & Kingston wins & Total s\\
+\midrule
+\input{primary.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Win counts compare the final projected Kingston estimate with each ideal classical method on the same sources. Both Kingston rows come from the same hardware run. Times cover the whole suite. Page 3 explains the different ways of acquiring observations.}
+\Sub{What produced the gain?}
+Before the final graph projection, mean distance was 0.004133. That exceeded the error of both classical graph estimators. Projecting the reconstructed state onto a fitted graph family reduced mean distance by 28.5\% and improved all 48 individual results. The evidence therefore supports the combined procedure of coherent refinement and classical statistical fitting.
+\Sub{How the comparison was blinded}
+We drew 16 sources from each of three graphs and shuffled them. All 48 stayed in the score. Each source estimator received measurement data without true angles or labels. The source process handled circuit binding and simulation of ideal independent copies. A single hash covering the protocol, estimators and salted source commitment was tagged on every IBM job. Estimates were saved and hashed before scoring.
+\Boxed{\textbf{Decision.} The combined accuracy and runtime criterion failed. This is evidence of improved accuracy on a controlled reversible three-qubit family. It leaves general density estimation from historical data and equal-access speedup unresolved.}
+
+\clearpage
+\overlinek{02\quad /\quad PAIRED ACCURACY}
+\Title{How stable was the advantage?}
+\begin{center}
+\input{paired.tex}
+\end{center}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+True graph & Kingston $H$ & BIC $H$ & Bayes $H$ & Wins vs Bayes\\
+\midrule
+\input{strata.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+Kingston had lower mean error in all three groups. The edge 0--1 group showed the smallest difference. Dropping any one pair leaves the mean Kingston gain over Bayes between 0.000561 and 0.000737.
+\Sub{Two distinct checks of uncertainty}
+The first two numeric columns below give the paired difference in mean $H$, Kingston minus comparator, and a descriptive 95\% bootstrap interval, both multiplied by 1,000. Negative values favor Kingston. The last two columns summarize fresh classical draws.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparator & Gap & Paired interval & Redraw mean $H$ & Lower Q mean\\
+\midrule
+\input{intervals.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+The bootstrap used 20,000 paired resamples within graph groups, holding the fitted values fixed. Shared hardware drift and pooled visibility create dependence. These intervals do not measure calibration-to-calibration uncertainty and have no simultaneous coverage guarantee.
+
+In the second check, only the ideal counts were redrawn 512 times. Every redrawn Bayesian suite had higher mean error than the observed Kingston suite. This tests sensitivity to the classical draw, with just one hardware realization. It cannot estimate a hardware replication probability.
+
+\clearpage
+\overlinek{03\quad /\quad END-TO-END RUNTIME}
+\Title{Where the seven minutes went}
+The timer started with the live client, after the common experimental design and source draw. It stopped when all projected probability vectors were ready. The measured total of 419.33 seconds was about 1,490 times the Bayesian comparator's 0.28143 seconds. The device run also collected an extra physical control in parallel.
+\Sub{IBM job ledger}
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Step & IBM job ID & Packed rounds & QPU s & Wall s\\
+\midrule
+\input{ibmtime.tex}
+\midrule
+Total & & 149,000 & 52 & 409.95\\
+\bottomrule
+\end{tabular}
+\end{center}
+Wall time here includes submission, waiting, execution and result retrieval. IBM charged 52 QPU seconds, already included in wall time. Separate retrieval of the 61 circuit groups reproduced every recorded marginal count, QPU charge and protocol tag. Only the Open Plan was used.
+
+Outside the job intervals, compilation, layout and parameter encoding took 1.631 s. Unpacking the returned counts took 0.039 s, pilot fitting 1.229 s, and final reconstruction and projection 0.399 s. The remaining 6.078 s include startup, authentication, usage checks and bookkeeping. Physical state preparation and measurement occur inside the jobs. The service does not break out those two latencies here.
+\Sub{Local computer with ideal observations}
+For each method a fresh Python process evaluated all source probabilities, generated 1,440,000 separate categorical observations, encoded them as bytes, read the records, formed counts and returned 48 normalized densities. The primary total on page 1 also includes process startup. All three estimators received identical observations. Timings below are medians of 11 warm repetitions, in milliseconds, on an Intel Core i9-14900HX with BLAS and OpenMP set to one thread.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Estimator & Simulate and encode & Read and count & Fit and output & Total ms\\
+\midrule
+\input{classictime.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Medians are taken separately and need not sum. Given existing records, the Bayesian median for reading through output was 35.57 ms. Neither timing includes the subsequent scoring or statistical checks.}
+\Boxed{The local benchmark simulates ideal independent observations. It does not time a separate laboratory source. Even excluding queue and network time, the 52 charged QPU seconds exceed the local benchmark. The simultaneous direct control cannot identify a standalone hardware acquisition time.}
+
+\clearpage
+\overlinek{04\quad /\quad WHAT POOLING CHANGED}
+\Title{A better starting estimate}
+On the same pilot observations, fitting visibility separately gave mean $H=0.025435$. Pooling brought it down to $0.018083$, a \textbf{28.9\% reduction}. Pooling improved 26 of 48 pilots. The largest initial state angle fell from 0.1302 to 0.0507 radians. The main benefit was limiting large misses.
+
+For each item the correction used the mean visibility of the other 47 pilot fits. Individual estimates hit a boundary in 26 cases. Pooled values ranged from 0.8816 to 0.8879. All adjusted cell probabilities stayed positive. Both stages identified all 48 graphs correctly. Mean refinement contrast was 0.8826.
+
+Only the pooled estimates drove the second hardware stage. A randomized parallel comparison of the two initial fits would be needed to measure the effect of pooling on final accuracy.
+\Sub{What the hardware received}
+Each source applies three $R_y$ rotations and at most one signed $\exp(-i\theta Y_i Z_j)$ interaction. The nonzero edge is 0--1 or 1--2. The public cosine-squared priors have rotation centers $(1.50,1.57,1.50)$ and half-width 0.20, with coupling magnitude centered at 0.22 and half-width 0.08. Both edge slots appear in each compiled source.
+
+Four of 14 nonadjacent triplets were selected by a public echo, with mean return 87.99\%. Each source received 3,000 pilot preparations and 9,000 refinement measurements at three calls each, totaling 30,000 uses of $U$ or $U^\dagger$. The decoder balanced both circuit orders, reconstructed the residual from flat and bare outputs, and projected onto a fitted graph.
+\Sub{A separate direct-copy control}
+Ten remaining triplets collected 30,000 ordinary measurements per source in the same jobs. The same three estimators used those counts without noise correction. Bayesian fitting took 35 ms after acquisition.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Ideal copies $H$ & Physical copies $H$ & Kingston wins\\
+\midrule
+\input{directtable.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+These direct copies used lower-ranked qubits and could experience idle errors and crosstalk. The primary comparison uses the stronger ideal observations. Matching the number of calls does not match the ability to apply the inverse source.
+
+\captext{Bayesian averaging used the public marginal prior and a 112-node quadrature for each parameter to minimize posterior expected $H^2$. An exploratory posterior median targeting $H$ directly gave 0.00357874 versus 0.00357873 for the Bayesian average. Both used the same counts. The tested set does not exhaust classical methods.}
+\end{document}

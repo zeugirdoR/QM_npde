@@ -2,6 +2,16 @@
 
 The [paper](paper/progress.pdf) synthesizes several lines of work. Each original experiment has its own source, reference outputs and assumptions. Files with identical names in different packages may implement different models. Extract each ZIP into a separate directory.
 
+## Adaptive quantum estimation on IBM Kingston
+
+The [standalone paper](paper/adaptive_reversible.pdf) covers a 24-source development experiment and a blinded 48-source replication. For a standard-library check of the published records, run the following command from the repository root.
+
+~~~sh
+python3 -I src/adaptive_reversible/verify_release.py
+~~~
+
+The [offline reproduction guide](src/adaptive_reversible/README.md) includes count-level refits, Qiskit statevector checks, the paired bootstrap, all 512 additional classical draws, the exchange-bias calculation, figure generation and the paper build. [The frozen protocol](src/adaptive_reversible/K48/protocol.md) defines the accuracy and timing criteria. No live device access is needed. The checks below apply to the earlier progress report.
+
 ## 1. Check the records without executing the study programs
 
 From the root of a clean checkout, use Python 3.10 or later. The three verification scripts use the standard library and read local files only. The optional first command checks file integrity on systems with GNU coreutils.

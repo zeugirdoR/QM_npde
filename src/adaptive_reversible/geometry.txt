@@ -1,0 +1,15 @@
+Development: 96 circuits, maximum error 3.44e-15
+  min flat amplitude 0.17113920, max operator mismatch 0.15530657
+  noiseless balanced raw H, mean 0.000775404, max 0.002930751
+K48: 192 circuits, maximum error 3.44e-15
+  min flat amplitude 0.25008406, max operator mismatch 0.08155547
+  noiseless balanced raw H, mean 0.000226462, max 0.000895845
+Order errors, mean squared tangent error 7.46368234e-05, 7.06848772e-05, balanced 3.79185312e-05
+  mean cross product 3.1762121e-06, zero-cross reference 3.63304251e-05
+  negative inner products 26 / 48
+Local model, F = 0.88262937, break-even F = 0.64549722
+  N = 30000.000, raw H 0.005211760, graph H 0.003644100
+  N = 56090.491, raw H 0.003811539, graph H 0.002665056
+pooled vs individual: 26 improved, mean gain 0.007352178, five largest gains / net gain 0.64956
+quantum vs raw: 48 improved, mean gain 0.001179601, five largest gains / net gain 0.26094
+quantum vs bayes: 32 improved, mean gain 0.000625055, five largest gains / net gain 0.58464

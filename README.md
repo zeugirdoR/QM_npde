@@ -6,6 +6,14 @@ Can a quantum circuit estimate an unknown joint density more accurately and in l
 
 **Our first hardware run used all 64 shots for each density estimate. Classical random swaps achieved lower mean Hellinger error in less time than either IBM job.** The separate empirical square-root estimator in section 1 is consistent at fixed dimension under grid refinement. The present hardware test used the seven-qubit hybrid estimator in section 7.
 
+## Adaptive quantum estimation of unknown reversible sources
+
+[Read the new paper](paper/adaptive_reversible.pdf) · [LaTeX](paper/adaptive_reversible.tex) · [Data and offline replay](src/adaptive_reversible/) · [Blinded protocol](src/adaptive_reversible/K48/protocol.md)
+
+On 2 January 2027 a blinded replication on `ibm_kingston` tested 48 fresh three-qubit sources. The adaptive circuit and classical graph projection achieved mean Hellinger distance **0.002954**, 17.5% below Bayesian graph averaging on ideal independent observations (0.003579). The projected estimate won 32 of 48 pairs. The raw reconstruction scored 0.004133, behind both classical graph estimators.
+
+**The joint accuracy and speed criterion failed.** Total elapsed time was 419.33 s for the remote hardware workflow and 0.281 s for the local Bayesian calculation including synthetic observation generation. Both arms had 30,000 uses per source. Only the adaptive procedure could reverse the source. This is a different experiment from estimating a density from stored observations.
+
 ## First hardware experiment on IBM Fez
 
 On 29 December 2026, we ran two jobs on `ibm_fez`. Both used the same seven physical qubits, circuit layout, classical pilot and decoder. The coherent job kept its phases. The dephased job drew fresh random Z masks before every exchange layer on each shot. We retained all 3,200 measured words and verified them by retrieving both jobs again.
@@ -57,10 +65,11 @@ In a synthetic density, a hidden interaction affected 4 to 10 coordinates. Every
 
 [Read the bound and discovery tests](studies/growing_order_droplets.md). An independent implementation of the summary calculation checks the parity identity for each fit.
 
-## Three different experiments
+## Four different observation models
 
 | What the estimator receives | What the evidence supports |
 |---|---|
+| [An unknown reversible preparation](paper/adaptive_reversible.pdf) | In a [blinded 48-source replication](src/adaptive_reversible/), the hybrid estimator had lower mean Hellinger error than all three specified independent-copy methods. It took longer. |
 | [Stored independent observations](studies/full_root_derivation.md) | A general joint estimator. In [two-split](studies/weak_memory.md) and [three-split](studies/three_sample.md) tests, simpler classical controls obtained lower mean Hellinger error and shorter CPU times than the coherent simulations. |
 | [Coherent indexed access to rows](studies/general_entangled.pdf) | A reduction in ideal query count for one fitted value on a specified family. [Loading, memory and readout](studies/droplet_memory.pdf) still cost time. |
 | [A fresh physical displacement](studies/oscillator_lab.pdf) | Conditional advantages in worst-case integrated squared error per sensing budget. The [independent squeezed-probe comparison](studies/squeezed_benchmark.pdf) depends on the directions, photon budget and access to the source. |

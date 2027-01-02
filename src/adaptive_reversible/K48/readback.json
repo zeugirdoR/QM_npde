@@ -1,0 +1,32 @@
+{
+  "scout": {
+    "job": "dcsj3mcg8jsc738kg95g",
+    "backend": "ibm_kingston",
+    "status": "DONE",
+    "verified_digest": "e3edbbe0a08033148e50fa4766818e6ffdf26c7a4457981d097ec911df39b827",
+    "PUBs": 1,
+    "rounds": 5000,
+    "quantum_seconds": 4.0,
+    "all_marginals_match": true
+  },
+  "pilot": {
+    "job": "dcsj4psg8jsc738kga6g",
+    "backend": "ibm_kingston",
+    "status": "DONE",
+    "verified_digest": "e3edbbe0a08033148e50fa4766818e6ffdf26c7a4457981d097ec911df39b827",
+    "PUBs": 6,
+    "rounds": 36000,
+    "quantum_seconds": 13.0,
+    "all_marginals_match": true
+  },
+  "refine": {
+    "job": "dcsj5sugl3tc73ehe1l0",
+    "backend": "ibm_kingston",
+    "status": "DONE",
+    "verified_digest": "e3edbbe0a08033148e50fa4766818e6ffdf26c7a4457981d097ec911df39b827",
+    "PUBs": 54,
+    "rounds": 108000,
+    "quantum_seconds": 35.0,
+    "all_marginals_match": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "protocol_version": "v3_blinded_engineering_pilot",
+  "backend": "ibm_kingston",
+  "n_sources": 24,
+  "n_sets": 4,
+  "pub_shots": 125,
+  "twirling_stage1_stage2": {
+    "num_randomizations": 5,
+    "shots_per_randomization": 25
+  },
+  "keep_threshold": 0.85,
+  "comparator_seed": 2027010299,
+  "exact_projector_van_trees": {
+    "N_total": 30000,
+    "nonparam_7d_reference": 5.833333333333333e-05,
+    "nonparam_7d_limit": 5.833333333333333e-05,
+    "van_trees_projector_none": 2.4538262773774258e-05,
+    "van_trees_projector_edge01": 3.263335226662213e-05,
+    "van_trees_projector_edge12": 3.263229793779788e-05,
+    "van_trees_projector_suite_avg": 2.993463765939809e-05,
+    "van_trees_state_suite_avg": 2.993463765939809e-05,
+    "van_trees_state_null_3p": 2.4538262773774258e-05,
+    "van_trees_state_coupled_4p": 3.263282510221001e-05,
+    "local_quadratic_heuristic_suite": 3.0280843611720334e-05,
+    "van_trees_theta_mse_edge01": 8.227605137616253e-06,
+    "van_trees_theta_mse_edge12": 8.267901183276763e-06,
+    "van_trees_theta_mse_coupled": 8.247753160446508e-06
+  },
+  "seal": "bee0bef551b7f41add4d30f30a98ddb364cf387776652ddbac2f82a4b42f88ac",
+  "failed_jobs": []
+}
